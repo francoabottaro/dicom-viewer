@@ -28,7 +28,16 @@ type Options struct {
 	Cancel        func(string)
 }
 
-func Show(opts Options, title string, folder bool, accept func([]string)) {
+type Mode uint8
+
+const (
+	Files Mode = iota
+	Folders
+	ZIP
+)
+
+func Show(opts Options, title string, mode Mode, accept func([]string)) {
+	folder := mode == Folders
 	selectorTitle := strings.TrimSuffix(title, "…")
 	tr := opts.Text
 	if tr == nil {
@@ -99,7 +108,7 @@ func Show(opts Options, title string, folder bool, accept func([]string)) {
 		activity.Show()
 		activity.Start()
 		opts.Submit("picker", true, func(ctx context.Context) {
-			ds, e := Entries(path, folder)
+			ds, e := Entries(path, mode)
 			if ctx.Err() != nil {
 				return
 			}
@@ -239,14 +248,18 @@ func Show(opts Options, title string, folder bool, accept func([]string)) {
 }
 
 // ReadDir already sorts by name. Keep that order inside each group.
-func Entries(dir string, foldersOnly bool) ([]os.DirEntry, error) {
+func Entries(dir string, mode Mode) ([]os.DirEntry, error) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return nil, err
 	}
 	visible := entries[:0]
 	for _, entry := range entries {
-		if (foldersOnly && !entry.IsDir()) || platform.HiddenEntry(entry) {
+		if platform.HiddenEntry(entry) {
+			continue
+		}
+		if !entry.IsDir() && (mode == Folders ||
+			mode == ZIP && (!entry.Type().IsRegular() || !strings.EqualFold(filepath.Ext(entry.Name()), ".zip"))) {
 			continue
 		}
 		visible = append(visible, entry)

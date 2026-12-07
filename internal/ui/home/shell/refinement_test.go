@@ -735,8 +735,8 @@ func TestFolderModalLayoutAndSelection(t *testing.T) {
 	}
 }
 
-// UI-055 and UI-063 / REQ-004,005,006,036. All file routes use the folder
-// modal chrome and keep the file-selection rules.
+// UI-055, UI-063 and UI-078 / REQ-004,005,006,036. File routes share the
+// modal chrome, with ZIP filtering applied only to the archive browser.
 func TestFileAndZIPModalLayout(t *testing.T) {
 	a, idle := optimizationDesktop(t)
 	a.win.Resize(fyne.NewSize(674, 462))
@@ -814,7 +814,36 @@ func TestFileAndZIPModalLayout(t *testing.T) {
 					t.Fatal("the selected files were not returned in order", accepted)
 				}
 			} else {
-				test.Tap(close)
+				root := t.TempDir()
+				subdir := filepath.Join(root, "Carpeta.zip")
+				if err := os.Mkdir(subdir, 0700); err != nil {
+					t.Fatal(err)
+				}
+				archives := []string{filepath.Join(root, "Estudio.ZIP"), filepath.Join(root, "Otro.zip")}
+				for _, name := range []string{"Estudio.ZIP", "Otro.zip", "IM01", "Muestra.zip.txt"} {
+					if err := os.WriteFile(filepath.Join(root, name), nil, 0600); err != nil {
+						t.Fatal(err)
+					}
+				}
+				entry.OnSubmitted(root)
+				idle()
+				if list.Length() != 3 {
+					t.Fatalf("expected one directory and two ZIPs, got %d entries", list.Length())
+				}
+				list.Select(0)
+				list.OnOpen()
+				idle()
+				if entry.Text != subdir || list.Length() != 0 {
+					t.Fatal("the ZIP picker must allow folder navigation", entry.Text)
+				}
+				entry.OnSubmitted(root)
+				idle()
+				list.Select(2)
+				list.Select(1)
+				test.Tap(open)
+				if !reflect.DeepEqual(accepted, archives) {
+					t.Fatal("the selected ZIPs were not returned in order", accepted)
+				}
 			}
 			if a.win.Canvas().Overlays().Top() != nil {
 				t.Fatal("the file picker remained open")

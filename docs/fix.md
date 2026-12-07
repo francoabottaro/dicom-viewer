@@ -4,10 +4,11 @@ La V1 es la primera entrega pública del programa. En GitHub se publicó con la 
 
 ## Tareas cerradas
 
-132 tareas completadas con sus requisitos y resultados.
+133 tareas completadas con sus requisitos y resultados.
 
 |ID|REQ|Tarea|Prio.|Estado|Depende|Criterio y pruebas requeridas|Resultado / observaciones|
 |---|---|---|---|---|---|---|---|
+|UI-078|004–006,036|Filtrar archivos en el navegador Abrir ZIP|P1|DONE|UI-055|Verificar carpetas navegables, extensiones ZIP sin distinción de mayúsculas y apertura normal de otros archivos desde su diálogo.|Pruebas del selector en Bienvenida y Archivo, multi-selección `.zip`/`.ZIP`, exclusión de DICOM y doble extensión. Suite y vet nativos, detector de carreras focal, compilación de las pruebas Windows 386 y arranque Linux en Xvfb.|
 |REL-002|021,024–026|Verificar cambios localmente sin ejecutar GitHub Actions|P0|DONE|REL-001|Comprobar que el push falla con pruebas fallidas y que main exige un estado del commit probado localmente.|Actions desactivado y ejecuciones pendientes canceladas. Se comprobó el rechazo local de un push fallido y pasaron Go, vet, el detector de carreras y 20 pruebas de scripts.|
 |REL-001|002–003,021,024–026|Publicar ejecutables de Linux y Windows con pruebas obligatorias|P0|DONE|TASK-004|Verificar protección de la rama principal, control local de push, descargas por sistema y publicación sólo tras superar la matriz.|[Versión v0.1.0](https://github.com/francoabottaro/dicom-viewer/releases/tag/v0.1.0) publicada con cinco ZIP y SHA-256 tras superar las [pruebas obligatorias](https://github.com/francoabottaro/dicom-viewer/actions/runs/47905669173). macOS permanece pendiente de validación gráfica.|
 |UI-073|009,015,063,067,070|Añadir la medición 2D de área rectangular|P1|DONE|QA-005, UI-041|Verificar espaciado anisótropo, unidades, trazado, transformaciones, navegación y eliminación.|Pruebas Go y vet nativas y CI correctas, race focal, arranque Linux en Xvfb y compilación windows/386 con `-tags ci`.|
