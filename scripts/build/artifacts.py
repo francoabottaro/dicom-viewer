@@ -20,14 +20,14 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def source_digest():
+def source_digest(root=ROOT):
     result = hashlib.sha256()
-    paths = [ROOT / 'go.mod', ROOT / 'go.sum', ROOT / 'license.go', ROOT / 'LICENSE']
+    paths = [root / 'go.mod', root / 'go.sum', root / 'license.go', root / 'LICENSE']
     for directory in ('cmd', 'internal', 'assets'):
-        paths.extend(p for p in (ROOT / directory).rglob('*')
+        paths.extend(p for p in (root / directory).rglob('*')
                      if p.is_file() and p.suffix != '.syso')
     for path in sorted(paths):
-        result.update(path.relative_to(ROOT).as_posix().encode() + b'\0')
+        result.update(path.relative_to(root).as_posix().encode() + b'\0')
         result.update(bytes.fromhex(digest(path)))
     return result.hexdigest()
 

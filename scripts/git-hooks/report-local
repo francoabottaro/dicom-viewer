@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ ! "${1:-}" =~ ^[1-9][0-9]*$ ]]; then
+  echo "Uso: $0 <número de pull request>" >&2
+  exit 2
+fi
+
+repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+pull=$(gh pr view "$1" -R "$repo" --json state,baseRefOid,headRefOid)
+sha=$(jq -er 'select(.state == "OPEN") | .headRefOid' <<< "$pull")
+base=$(jq -er .baseRefOid <<< "$pull")
+git merge-base --is-ancestor "$base" "$sha" || {
+  echo 'Actualice la rama del pull request con su base remota antes de probarla.' >&2
+  exit 1
+}
+
+report() {
+  gh api --method POST "repos/$repo/statuses/$sha" \
+    -f context='Pruebas locales' -f state="$1" -f description="$2" \
+    --jq '{state,context,description}'
+}
+
+report pending 'Ejecutando la verificación local'
+if "$(dirname "$0")/test-revision" "$sha"; then
+  report success 'Go, vet, carreras y scripts verificados localmente'
+else
+  report failure 'Falló la verificación local'
+  exit 1
+fi

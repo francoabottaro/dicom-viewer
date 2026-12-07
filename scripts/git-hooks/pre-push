@@ -14,14 +14,5 @@ if [[ ! -s "$work/commits" ]]; then
 fi
 
 while read -r sha; do
-  tree="$work/$sha"
-  mkdir "$tree"
-  git archive "$sha" | tar -xf - -C "$tree"
-  printf 'Verificando %s antes del push.\n' "$sha"
-  (
-    cd "$tree"
-    go test -tags ci ./...
-    go vet -tags ci ./...
-    make test-scripts
-  )
+  "$(dirname "$0")/test-revision" "$sha"
 done < <(sort -u "$work/commits")
