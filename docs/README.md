@@ -45,6 +45,6 @@
 
 ## Control del proyecto
 
-En la raíz permanecen [AGENTS.md](../AGENTS.md), [boards.md](../boards.md) y los README de entrada. Las [reglas técnicas](development/rules.md), la [especificación](development/specify.md), el [catálogo de scripts](development/SCRIPTS.md) y el [historial de cambios](CHANGELOG.md) están dentro de docs. Cada documento conserva su función.
+El [tablero](../boards.md) reúne las tareas abiertas. Las [tareas completadas de la V1](fix.md) conservan sus requisitos, resultados e historial de pruebas. Consulte también las [reglas de trabajo](../AGENTS.md), las [reglas técnicas](development/rules.md), la [especificación](development/specify.md), el [catálogo de scripts](development/SCRIPTS.md) y el [historial de cambios](CHANGELOG.md).
 
 Compilar una plataforma no implica haber ejecutado la aplicación en ella. Wine, QEMU y ejecución nativa se identifican por separado; los informes históricos no certifican automáticamente una revisión posterior del código.

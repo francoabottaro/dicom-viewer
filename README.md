@@ -1,4 +1,4 @@
-# DICOM Portable Viewer & Study Library
+# DICOM Portable Viewer & Study Library · V1
 
 Visor de radiografías y biblioteca transportable de originales DICOM, escrito en Go y Fyne. Funciona localmente y abre los originales en sólo lectura. Esta versión carece de validación para diagnóstico clínico.
 
@@ -31,6 +31,6 @@ El visor está disponible para uso, modificación y redistribución gratuita con
 - [Plataformas verificadas y limitaciones](docs/reference/COMPATIBILITY.md).
 - [Portabilidad, biblioteca y medios de sólo lectura](docs/reference/PORTABILITY.md).
 - [Pruebas y evidencias](docs/development/TESTING.md).
-- [Estado de las tareas](boards.md) · [Historial de cambios](docs/CHANGELOG.md).
+- [Tareas abiertas](boards.md) · [Tareas completadas de la V1](docs/fix.md) · [Historial de cambios](docs/CHANGELOG.md).
 
 Los paquetes de Windows de 32 y 64 bits pasaron las pruebas nativas en GitHub Actions. Los requisitos de desarrollo y los de ejecución se detallan en las guías enlazadas.

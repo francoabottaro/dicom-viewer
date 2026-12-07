@@ -1,4 +1,4 @@
-# DICOM Portable Viewer & Study Library
+# DICOM Portable Viewer & Study Library · V1
 
 Portable offline DICOM viewer and study library written in Go and Fyne. Original medical files are opened read-only. This software is not validated for clinical diagnosis.
 
@@ -31,6 +31,6 @@ The viewer is available for noncommercial use, modification, and free redistribu
 - [Verified platforms and limitations](docs/reference/COMPATIBILITY.md).
 - [Portability, library and read-only media](docs/reference/PORTABILITY.md).
 - [Tests and evidence](docs/development/TESTING.md).
-- [Task board](boards.md) · [Change history](docs/CHANGELOG.md).
+- [Open tasks](boards.md) · [Completed V1 tasks](docs/fix.md) · [Change history](docs/CHANGELOG.md).
 
 The 32-bit and 64-bit Windows packages passed native tests in GitHub Actions. The linked guides distinguish development dependencies from runtime requirements. Technical reference documents are in Spanish.
