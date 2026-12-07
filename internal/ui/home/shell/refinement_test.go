@@ -8,6 +8,8 @@ import (
 import ()
 
 import (
+	"archive/zip"
+	"bytes"
 	"fmt"
 	"image/color"
 	"math"
@@ -820,8 +822,24 @@ func TestFileAndZIPModalLayout(t *testing.T) {
 					t.Fatal(err)
 				}
 				archives := []string{filepath.Join(root, "Estudio.ZIP"), filepath.Join(root, "Otro.zip")}
-				for _, name := range []string{"Estudio.ZIP", "Otro.zip", "IM01", "Muestra.zip.txt"} {
-					if err := os.WriteFile(filepath.Join(root, name), nil, 0600); err != nil {
+				var contents bytes.Buffer
+				w := zip.NewWriter(&contents)
+				if _, err := w.Create("Corte.dcm"); err != nil {
+					t.Fatal(err)
+				}
+				if err := w.Close(); err != nil {
+					t.Fatal(err)
+				}
+				for _, file := range []struct {
+					name string
+					data []byte
+				}{
+					{"Estudio.ZIP", contents.Bytes()}, {"Otro.zip", contents.Bytes()},
+					{"IM01", nil}, {"Muestra.zip.txt", contents.Bytes()},
+					{"Estudio-renombrado.zip", []byte("DICOM renombrado")},
+					{"Danado.zip", []byte("PK\x03\x04")},
+				} {
+					if err := os.WriteFile(filepath.Join(root, file.name), file.data, 0600); err != nil {
 						t.Fatal(err)
 					}
 				}
@@ -838,9 +856,24 @@ func TestFileAndZIPModalLayout(t *testing.T) {
 				}
 				entry.OnSubmitted(root)
 				idle()
+				list.Select(1)
+				if err := os.WriteFile(archives[0], []byte("contenido reemplazado"), 0600); err != nil {
+					t.Fatal(err)
+				}
+				test.Tap(open)
+				idle()
+				if len(accepted) != 0 || list.Length() != 2 {
+					t.Fatal("the picker must reject and hide a selected ZIP that became invalid", accepted)
+				}
+				if err := os.WriteFile(archives[0], contents.Bytes(), 0600); err != nil {
+					t.Fatal(err)
+				}
+				entry.OnSubmitted(root)
+				idle()
 				list.Select(2)
 				list.Select(1)
 				test.Tap(open)
+				idle()
 				if !reflect.DeepEqual(accepted, archives) {
 					t.Fatal("the selected ZIPs were not returned in order", accepted)
 				}

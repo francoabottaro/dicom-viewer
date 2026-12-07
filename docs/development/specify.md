@@ -268,6 +268,8 @@ UI-055 / REQ-004,005,006,036 extiende a Abrir ZIP, desde Bienvenida y el menú A
 
 UI-078 / REQ-004,005,006,036 filtra el navegador de Abrir ZIP en Bienvenida y Archivo. Las carpetas visibles siguen disponibles para navegar. El selector admite archivos regulares con extensión `.zip` sin distinguir mayúsculas y mantiene la selección múltiple. El filtro pertenece a ese navegador. El lector sigue detectando el formato por contenido al abrir la selección.
 
+UI-079 / REQ-004,005,006,036 comprueba la firma y el directorio del ZIP con los límites configurados al listar y al confirmar la selección. Las carpetas se mantienen navegables. Los archivos renombrados a `.zip` y los ZIP inválidos se ocultan. Si un archivo deja de ser válido después de seleccionarlo, el navegador lo retira y solicita una selección válida. Las comprobaciones se ejecutan en segundo plano y no descomprimen entradas.
+
 UI-056 / REQ-005,009,010,065,069 añade iconos sólo al menú contextual del visor. El nivel principal muestra Ajustar a pantalla, Escala original, Transformar, Mediciones, Expandir visor y Exportar selección. Tras un divisor, Más opciones agrupa Información del estudio, Mostrar ubicación, LUT, VOI, Sincronización, Opciones avanzadas y Atajos. Las cascadas conservan sus acciones y se adaptan al borde de la ventana. Los menús específicos de anotaciones conservan sus acciones.
 
 UI-057 / REQ-005,010,053,063 comparte el marco modal de UI-054 en Atajos de imagen. Las teclas compactas capturan letras al pulsarlas, Escape cancela la captura y Suprimir o Retroceso desactiva el atajo. La validación existente impide duplicados y letras reservadas. Restablecer recupera I, R, W y A y desmarca la inversión del gesto en el borrador. Guardar sigue persistiendo en display.json.
