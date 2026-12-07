@@ -28,9 +28,9 @@ En una consola PowerShell de desarrollo con los cross-compilers en PATH puede ej
 
 Active el control local en cada clon con `git config core.hooksPath scripts/git-hooks`. Antes de subir una rama o etiqueta, el hook prueba la copia limpia de cada commit de destino con `go test -tags ci ./...`, `go vet -tags ci ./...` y `make test-scripts`.
 
-La rama principal se integra por pull request y exige el control **Pruebas obligatorias**. Éste verifica toda la matriz, incluidas las pruebas de escritorio y el empaquetado. Para distribuir una versión, ejecute **Verificar visor** en Actions desde la rama principal e ingrese una versión estable como `v0.1.0`. La misma ejecución debe superar las pruebas antes de crear la publicación; una ejecución sin versión sólo verifica.
+La rama principal se integra por pull request y exige el control **Pruebas obligatorias**. Éste verifica la matriz de publicación de Linux y Windows, incluidas las pruebas de escritorio y el empaquetado. Para distribuir una versión, ejecute **Verificar visor** en Actions desde la rama principal e ingrese una versión estable como `v0.1.0`. La misma ejecución debe superar las pruebas antes de crear la publicación; una ejecución sin versión sólo verifica.
 
-Cada descarga se arma a partir de los binarios de esa ejecución y el manifiesto verificado. Los ZIP llevan la licencia y avisos de terceros. Se publica una suma SHA-256 por ZIP. Las descargas de macOS siguen sin firma ni notarización.
+Cada descarga se arma a partir de los binarios de esa ejecución y el manifiesto verificado. Los ZIP llevan la licencia y avisos de terceros. Se publica una suma SHA-256 por ZIP. **Validar macOS** ejecuta por separado las pruebas y la compilación nativa del bundle en Apple Silicon e Intel. La descarga de macOS queda pendiente de esa validación gráfica.
 
 Los scripts de compilación y `make run` aplican `-tags no_animations` para usar el cursor fijo y evitar repintados en reposo. Los indicadores de carga muestran tres puntos estáticos y el texto de la operación. Para reproducir este comportamiento con `go run` o `go build` directos, use el mismo tag.
 

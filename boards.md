@@ -6,7 +6,7 @@ Estados permitidos: BACKLOG, TODO, IN PROGRESS, TESTING, BLOCKED, DONE. P0 crít
 
 |ID|REQ|Tarea|Prio.|Estado|Depende|Criterio y pruebas requeridas|Resultado / observaciones|
 |---|---|---|---|---|---|---|---|
-|REL-001|002–003,021,024–026|Publicar ejecutables con pruebas obligatorias|P0|IN PROGRESS|TASK-004|Verificar protección de la rama principal, control local de push, descargas por sistema y publicación sólo tras superar la matriz.|En configuración.|
+|REL-001|002–003,021,024–026|Publicar ejecutables de Linux y Windows con pruebas obligatorias|P0|TESTING|TASK-004|Verificar protección de la rama principal, control local de push, descargas por sistema y publicación sólo tras superar la matriz.|Fuentes públicas y rama protegida. macOS tiene verificación independiente y descarga pendiente por el fallo de arranque OpenGL en el ejecutor Intel.|
 |UI-074|009,015,063,067,070|Añadir medición de área con elipses y círculos|P1|TODO|UI-023|Verificar geometría con distinto espaciado por eje, selección, transformaciones y conservación por corte.|Pendiente.|
 |UI-075|015,017,047,054,067|Mostrar estadísticas de píxeles dentro de una región|P1|TODO|UI-074|Verificar mínimo, máximo, media y desviación estándar con muestras conocidas, unidades correctas y exclusión del padding.|Pendiente.|
 |UI-076|009,033–036,063|Exportar la vista activa en PNG y JPEG|P1|TODO|UI-023|Verificar coincidencia con la presentación visible, selección de destino, cancelación y tratamiento explícito de las anotaciones.|Nuevo formato de salida por especificar.|
