@@ -4,10 +4,11 @@ La V1 es la primera entrega pública del programa. En GitHub se publicó con la 
 
 ## Tareas cerradas
 
-140 tareas completadas con sus requisitos y resultados.
+141 tareas completadas con sus requisitos y resultados.
 
 |ID|REQ|Tarea|Prio.|Estado|Depende|Criterio y pruebas requeridas|Resultado / observaciones|
 |---|---|---|---|---|---|---|---|
+|DOC-006|007,009,022,036,040,042|Publicar las muestras DICOM y acreditar su procedencia|P1|DONE|DOC-005|Verificar las citas originales de los ZIP, las referencias y los PNG de ambos README.|Ambos README enlazan el catálogo de Saga IT y preservan las vistas del fantoma. El origen, los DOI y las licencias de las tres muestras se contrastaron con sus archivos CITATION.txt. Pasaron 22 referencias locales y nueve PNG por README. Se publican capturas y créditos.|
 |DOC-005|007,009,036,040,042|Capturar estudios DICOM y documentar MPR con el fantoma|P1|DONE|DOC-004|Comprobar los ZIP locales, guardar sus capturas y verificar las vistas MPR del fantoma.|Tres ZIP locales íntegros con capturas privadas. En Linux/Xvfb se capturaron 2D, MPR 2D y MPR 3D de una misma serie sintética a 1200 × 760 para los README en ES/EN.|
 |UI-081|001,024,036,063|Dejar el aviso de validación clínica en la licencia|P1|DONE|UI-071|Comprobar la barra ES/EN, el archivo LICENSE del paquete portable y las capturas vigentes.|Se retira el aviso visible por pedido del usuario. El LICENSE conserva el texto original y se incluye por separado en los paquetes. Pruebas Go y vet nativas, detector de carreras focal, compilación Windows 386 y pruebas de exportación de los cinco destinos. Capturas sintéticas actualizadas en Linux y Windows mediante Wine.|
 |UI-080|004–006,024,036|Actualizar el lanzador local con el filtro ZIP vigente|P1|DONE|UI-079|Reproducir con el ejecutable de Escritorio y comprobar Bienvenida y Archivo con archivos mezclados.|El acceso local apuntaba a un binario de la publicación anterior. En Fedora/Xvfb, la revisión `53f569f` mostró dos ZIP válidos y una carpeta en ambos selectores y abrió el fantoma. Se actualizó el enlace de Escritorio y se verificó su ejecutable. Pruebas del selector y Bienvenida en verde.|
