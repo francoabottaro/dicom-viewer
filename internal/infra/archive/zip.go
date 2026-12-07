@@ -69,6 +69,14 @@ func ValidName(name string) bool {
 func Open(r io.ReaderAt, size int64, l Limits) (*Archive, error) {
 	return OpenContext(context.Background(), r, size, l)
 }
+
+// HasSignature recognizes the local file header or the end record of an empty ZIP.
+func HasSignature(r io.ReaderAt) bool {
+	var signature [4]byte
+	_, err := r.ReadAt(signature[:], 0)
+	return err == nil && (string(signature[:]) == "PK\x03\x04" || string(signature[:]) == "PK\x05\x06")
+}
+
 func OpenContext(ctx context.Context, r io.ReaderAt, size int64, l Limits) (*Archive, error) {
 	count, e := directory(ctx, r, size, l)
 	if e != nil {

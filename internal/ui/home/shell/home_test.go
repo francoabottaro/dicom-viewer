@@ -234,6 +234,8 @@ func TestHomeRecentsAndFavorites(t *testing.T) {
 				}
 			}
 			test.Tap(dialogButton(t, a, "Abrir"))
+			// ZIP validation queues the scan only after its UI callback.
+			wait()
 		} else {
 			a.Open([]string{source})
 		}

@@ -264,9 +264,7 @@ func (s *scanner) file(root *os.Root, name string, follow bool) {
 		return
 	}
 	defer f.Close()
-	var sig [4]byte
-	_, _ = f.ReadAt(sig[:], 0)
-	if follow && (string(sig[:]) == "PK\x03\x04" || string(sig[:]) == "PK\x05\x06") {
+	if follow && archive.HasSignature(f) {
 		z, e := archive.OpenContext(s.ctx, f, st.Size(), s.limits)
 		if e != nil {
 			s.skip(e)

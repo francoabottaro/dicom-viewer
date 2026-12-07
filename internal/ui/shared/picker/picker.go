@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -13,7 +14,9 @@ import (
 	"fyne.io/fyne/v2/theme"
 	"fyne.io/fyne/v2/widget"
 
+	"dicomviewer/internal/infra/archive"
 	"dicomviewer/internal/infra/platform"
+	"dicomviewer/internal/infra/source"
 	"dicomviewer/internal/ui/shared/components"
 )
 
@@ -21,6 +24,7 @@ import (
 type Options struct {
 	Window        fyne.Window
 	Recursive     bool
+	ZIPLimits     archive.Limits
 	SaveRecursive func(bool)
 	Text          func(string) string
 	NewButton     func(string, func()) *widget.Button
@@ -108,7 +112,7 @@ func Show(opts Options, title string, mode Mode, accept func([]string)) {
 		activity.Show()
 		activity.Start()
 		opts.Submit("picker", true, func(ctx context.Context) {
-			ds, e := Entries(path, mode)
+			ds, e := entriesForMode(ctx, path, mode, opts.ZIPLimits)
 			if ctx.Err() != nil {
 				return
 			}
@@ -198,6 +202,11 @@ func Show(opts Options, title string, mode Mode, accept func([]string)) {
 	})
 	places.PlaceHolder = tr("Ubicaciones")
 	recursive := opts.Recursive
+	acceptSelection := func(paths []string) {
+		opts.SaveRecursive(recursive)
+		modal.Hide()
+		accept(paths)
+	}
 	open = opts.NewButton("Abrir", func() {
 		var paths []string
 		if folder {
@@ -215,14 +224,53 @@ func Show(opts Options, title string, mode Mode, accept func([]string)) {
 				return
 			}
 		}
-		opts.SaveRecursive(recursive)
-		modal.Hide()
-		accept(paths)
+		if mode != ZIP {
+			acceptSelection(paths)
+			return
+		}
+		if open.Disabled() {
+			return
+		}
+		open.Disable()
+		opts.Submit("picker-zip", true, func(ctx context.Context) {
+			var invalid []string
+			for _, path := range paths {
+				if ctx.Err() != nil {
+					return
+				}
+				if !validZIP(ctx, path, opts.ZIPLimits) {
+					invalid = append(invalid, path)
+				}
+			}
+			fyne.Do(func() {
+				if ended {
+					return
+				}
+				open.Enable()
+				if len(invalid) == 0 {
+					acceptSelection(paths)
+					return
+				}
+				for _, path := range invalid {
+					delete(chosen, path)
+				}
+				entries = slices.DeleteFunc(entries, func(entry os.DirEntry) bool {
+					return slices.Contains(invalid, filepath.Join(current, entry.Name()))
+				})
+				selectedID = -1
+				list.UnselectAll()
+				list.Refresh()
+				note.SetText(tr("Seleccione archivos ZIP válidos"))
+			})
+		})
 	})
 	closed := func() {
 		ended = true
 		activity.Stop()
 		opts.Cancel("picker")
+		if mode == ZIP {
+			opts.Cancel("picker-zip")
+		}
 	}
 	list.HideSeparators = true
 	up := components.NewPillButton("", components.ModalUpIcon, func() { load(filepath.Dir(current)) })
@@ -249,21 +297,46 @@ func Show(opts Options, title string, mode Mode, accept func([]string)) {
 
 // ReadDir already sorts by name. Keep that order inside each group.
 func Entries(dir string, mode Mode) ([]os.DirEntry, error) {
+	return entriesForMode(context.Background(), dir, mode, archive.Default())
+}
+
+func entriesForMode(ctx context.Context, dir string, mode Mode, limits archive.Limits) ([]os.DirEntry, error) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return nil, err
 	}
 	visible := entries[:0]
 	for _, entry := range entries {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
 		if platform.HiddenEntry(entry) {
 			continue
 		}
 		if !entry.IsDir() && (mode == Folders ||
-			mode == ZIP && (!entry.Type().IsRegular() || !strings.EqualFold(filepath.Ext(entry.Name()), ".zip"))) {
+			mode == ZIP && (!entry.Type().IsRegular() ||
+				!validZIP(ctx, filepath.Join(dir, entry.Name()), limits))) {
 			continue
 		}
 		visible = append(visible, entry)
 	}
 	sort.SliceStable(visible, func(i, j int) bool { return visible[i].IsDir() && !visible[j].IsDir() })
 	return visible, nil
+}
+
+func validZIP(ctx context.Context, path string, limits archive.Limits) bool {
+	if !strings.EqualFold(filepath.Ext(path), ".zip") {
+		return false
+	}
+	descriptor := source.Descriptor{Root: filepath.Dir(path), Name: filepath.Base(path)}
+	file, info, err := descriptor.OpenPhysical()
+	if err != nil {
+		return false
+	}
+	defer file.Close()
+	if !archive.HasSignature(file) {
+		return false
+	}
+	_, err = archive.OpenContext(ctx, file, info.Size(), limits)
+	return err == nil
 }

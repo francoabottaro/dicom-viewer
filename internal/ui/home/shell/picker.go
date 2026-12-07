@@ -21,7 +21,7 @@ func (a *Desktop) choose(title string, folder bool, accept func([]string)) {
 	} else if strings.TrimSuffix(title, "…") == "Abrir ZIP" {
 		mode = picker.ZIP
 	}
-	picker.Show(picker.Options{Window: a.win, Recursive: a.prefs.Recursive,
+	picker.Show(picker.Options{Window: a.win, Recursive: a.prefs.Recursive, ZIPLimits: a.prefs.ZIP,
 		SaveRecursive: func(recursive bool) { a.prefs.Recursive = recursive; a.save() },
 		Text:          a.tr, NewButton: a.newButton, Submit: a.submitBackground, Cancel: a.cancelBackground}, title, mode, accept)
 }

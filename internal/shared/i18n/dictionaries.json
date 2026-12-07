@@ -37,6 +37,7 @@
   "Abrir DICOMDIR": "Open DICOMDIR",
   "Abrir archivo DICOM…": "Open DICOM file…",
   "Seleccione al menos un archivo": "Select at least one file",
+  "Seleccione archivos ZIP válidos": "Select valid ZIP files",
   "Carpeta inaccesible": "Folder unavailable",
   "%d seleccionados": "%d selected",
   "Incluir subcarpetas": "Include subfolders",
