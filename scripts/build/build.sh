@@ -34,7 +34,9 @@ case "$os" in
   go build "${flags[@]}" -ldflags '-s -w' -o "$dir/dicom-viewer" ./cmd/viewer
   fynebin=${FYNE_CLI:-$(go env GOPATH)/bin/fyne}
   icon_file="$root/assets/icon.png"
-  (cd "$dir" && "$fynebin" package -os darwin -executable ./dicom-viewer -name "DICOM Viewer" -app-id org.dicomviewer.desktop -app-version 0.1.0 -app-build 1 -icon "$icon_file" --use-raw-icon)
+  (cd "$dir" && "$fynebin" package -os darwin --source-dir "$root/cmd/viewer" \
+    -executable "$dir/dicom-viewer" -name "DICOM Viewer" -app-id org.dicomviewer.desktop \
+    -app-version 0.1.0 -app-build 1 -icon "$icon_file" --use-raw-icon)
   rm "$dir/dicom-viewer"
   ;;
  *) exit 2;;
