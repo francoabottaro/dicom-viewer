@@ -32,6 +32,24 @@ The macOS release is pending native graphics validation. [All releases and SHA-2
 
 Window/level, presets, pseudocolor, 2D measurements, comparison and orthogonal MPR are available within the supported format limits. [User guide](docs/user/GUIDE.en.md) · [Español](README.md).
 
+## Screenshots
+
+These screenshots show the viewers from the ZIPs in `DICOM/` with the synthetic phantom included in each package.
+
+**Linux x64**
+
+**Linux x64**
+
+![DICOM viewer welcome screen](screenshots/bienvenida.png)
+
+![DICOM viewer in 2D mode with a synthetic phantom](screenshots/visor-2d.png)
+
+**Windows x64 (running under Wine)**
+
+**Windows x64 (running under Wine)**
+
+![Windows DICOM viewer in 2D mode with the same synthetic phantom](screenshots/visor-windows.png)
+
 ## Documentation
 
 The viewer is available for noncommercial use, modification, and free redistribution. [Viewer license](LICENSE).

@@ -4,10 +4,11 @@ La V1 es la primera entrega pública del programa. En GitHub se publicó con la 
 
 ## Tareas cerradas
 
-134 tareas completadas con sus requisitos y resultados.
+135 tareas completadas con sus requisitos y resultados.
 
 |ID|REQ|Tarea|Prio.|Estado|Depende|Criterio y pruebas requeridas|Resultado / observaciones|
 |---|---|---|---|---|---|---|---|
+|DOC-003|036,040|Tomar las capturas de los README desde los ZIP locales de DICOM|P1|DONE|DOC-002|Extraer ambos ZIP y capturar el visor con el fantoma incluido.|Tres PNG en ambos README. Los visores extraídos de los ZIP de `DICOM/` mostraron las dos series del fantoma en Fedora/Xvfb, Linux nativo y Windows mediante Wine.|
 |DOC-002|024–026,036,040|Separar instrucciones por sistema y preparar demostraciones portables|P1|DONE|REL-001|Comprobar los ejecutables dentro de los ZIP y abrir el fantoma desde el paquete extraído.|README en ES/EN con instrucciones por sistema y dos capturas sintéticas. Los dos ZIP locales incluyen el ejecutable oficial x64 y 53 cortes. Integridad y ejecutables verificados. Probado en Fedora con Xvfb desde Mi biblioteca en Linux y Windows mediante Wine, y desde Abrir carpeta en Linux.|
 |UI-078|004–006,036|Filtrar archivos en el navegador Abrir ZIP|P1|DONE|UI-055|Verificar carpetas navegables, extensiones ZIP sin distinción de mayúsculas y apertura normal de otros archivos desde su diálogo.|Pruebas del selector en Bienvenida y Archivo, multi-selección `.zip`/`.ZIP`, exclusión de DICOM y doble extensión. Suite y vet nativos, detector de carreras focal, compilación de las pruebas Windows 386 y arranque Linux en Xvfb.|
 |REL-002|021,024–026|Verificar cambios localmente sin ejecutar GitHub Actions|P0|DONE|REL-001|Comprobar que el push falla con pruebas fallidas y que main exige un estado del commit probado localmente.|Actions desactivado y ejecuciones pendientes canceladas. Se comprobó el rechazo local de un push fallido y pasaron Go, vet, el detector de carreras y 20 pruebas de scripts.|

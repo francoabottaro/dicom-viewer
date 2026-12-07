@@ -32,6 +32,20 @@ La publicación para macOS sigue pendiente de validación gráfica. [Todas las v
 
 La aplicación ofrece ventana/nivel, presets, pseudocolor, mediciones 2D, comparación y MPR ortogonal dentro de los formatos admitidos. [Guía de uso](docs/user/GUIDE.es.md) · [English](README.en.md).
 
+## Capturas del visor
+
+Las capturas muestran los visores incluidos en los ZIP de `DICOM/` con el fantoma sintético del propio paquete.
+
+**Linux x64**
+
+![Pantalla de Bienvenida del visor DICOM](screenshots/bienvenida.png)
+
+![Visor DICOM en modo 2D con un fantoma sintético](screenshots/visor-2d.png)
+
+**Windows x64 (ejecutado con Wine)**
+
+![Visor DICOM de Windows en modo 2D con el mismo fantoma sintético](screenshots/visor-windows.png)
+
 ## Documentación
 
 El visor está disponible para uso, modificación y redistribución gratuita con fines no comerciales. [Licencia del visor](LICENSE).
