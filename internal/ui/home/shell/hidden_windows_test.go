@@ -48,11 +48,11 @@ func TestWindowsHiddenEntries(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(root, "folder", "nested"), raw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	entries, err := picker.Entries(root, false)
+	entries, err := picker.Entries(root, picker.Files)
 	if err != nil || len(entries) != 1 || entries[0].Name() != "visible" {
 		t.Fatal("file picker exposed hidden Windows entries", err)
 	}
-	entries, err = picker.Entries(root, true)
+	entries, err = picker.Entries(root, picker.Folders)
 	if err != nil || len(entries) != 0 {
 		t.Fatal("folder picker exposed a hidden Windows folder", err)
 	}

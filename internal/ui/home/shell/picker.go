@@ -1,6 +1,8 @@
 package shell
 
 import (
+	"strings"
+
 	"dicomviewer/internal/ui/shared/picker"
 )
 
@@ -13,7 +15,13 @@ func (a *Desktop) picker(folder bool) {
 	a.choose(title, folder, a.Open)
 }
 func (a *Desktop) choose(title string, folder bool, accept func([]string)) {
+	mode := picker.Files
+	if folder {
+		mode = picker.Folders
+	} else if strings.TrimSuffix(title, "…") == "Abrir ZIP" {
+		mode = picker.ZIP
+	}
 	picker.Show(picker.Options{Window: a.win, Recursive: a.prefs.Recursive,
 		SaveRecursive: func(recursive bool) { a.prefs.Recursive = recursive; a.save() },
-		Text:          a.tr, NewButton: a.newButton, Submit: a.submitBackground, Cancel: a.cancelBackground}, title, folder, accept)
+		Text:          a.tr, NewButton: a.newButton, Submit: a.submitBackground, Cancel: a.cancelBackground}, title, mode, accept)
 }
