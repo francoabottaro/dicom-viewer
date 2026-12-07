@@ -26,11 +26,11 @@ En una consola PowerShell de desarrollo con los cross-compilers en PATH puede ej
 
 ## Pruebas obligatorias y publicación
 
-Active el control local en cada clon con `git config core.hooksPath scripts/git-hooks`. Antes de subir una rama o etiqueta, el hook prueba la copia limpia de cada commit de destino con `go test -tags ci ./...`, `go vet -tags ci ./...` y `make test-scripts`.
+Active el control local en cada clon con `git config core.hooksPath scripts/git-hooks`. Antes de subir una rama o etiqueta, el hook verifica una copia limpia de cada commit de destino con `go test ./...`, `go vet ./...`, `go test -race -tags ci ./...` y `make test-scripts`. Se necesitan Go, Python, Make y las dependencias de compilación del sistema.
 
-La rama principal se integra por pull request y exige el control **Pruebas obligatorias**. Éste verifica la matriz de publicación de Linux y Windows, incluidas las pruebas de escritorio y el empaquetado. Para distribuir una versión, ejecute **Verificar visor** en Actions desde la rama principal e ingrese una versión estable como `v0.1.0`. La misma ejecución debe superar las pruebas antes de crear la publicación; una ejecución sin versión sólo verifica.
+La rama principal se integra por pull request y exige el estado **Pruebas locales**. Con `gh` autenticado y `jq` instalado, ejecute `scripts/git-hooks/report-local <número-de-PR>` después de subir la rama. El script prueba el commit exacto del pull request e informa el resultado a GitHub. GitHub Actions está desactivado. Sólo debe informar estados una cuenta de confianza con permiso de escritura.
 
-Cada descarga se arma a partir de los binarios de esa ejecución y el manifiesto verificado. Los ZIP llevan la licencia y avisos de terceros. Se publica una suma SHA-256 por ZIP. **Validar macOS** ejecuta por separado las pruebas y la compilación nativa del bundle en Apple Silicon e Intel. La descarga de macOS queda pendiente de esa validación gráfica.
+Para publicar, verifique localmente la revisión de la rama principal y compile los cinco destinos de Linux y Windows. Ejecute `make audit-deps package TARGETS='linux-amd64 linux-386 linux-arm64 windows-386 windows-amd64'` y luego `python3 scripts/build/release.py dist dist/downloads`. Compruebe las sumas SHA-256 y suba únicamente los ZIP y el listado de sumas a una publicación de GitHub. Los ZIP incluyen la licencia y los avisos de terceros. La validación nativa por plataforma se realiza en equipos o entornos locales compatibles. macOS permanece pendiente de validación gráfica.
 
 Los scripts de compilación y `make run` aplican `-tags no_animations` para usar el cursor fijo y evitar repintados en reposo. Los indicadores de carga muestran tres puntos estáticos y el texto de la operación. Para reproducir este comportamiento con `go run` o `go build` directos, use el mismo tag.
 

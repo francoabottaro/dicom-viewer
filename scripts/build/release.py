@@ -1,4 +1,4 @@
-"""Prepare the public downloads from this run's verified artifacts."""
+"""Prepare public downloads from a verified local package manifest."""
 
 import argparse
 import hashlib
@@ -7,14 +7,9 @@ import shutil
 import zipfile
 from pathlib import Path
 
+from artifacts import source_digest
 
-TARGETS = {
-    "linux-amd64": "linux-windows",
-    "windows-386": "linux-windows",
-    "windows-amd64": "linux-windows",
-    "linux-386": "experimental-linux-386",
-    "linux-arm64": "experimental-linux-arm64",
-}
+TARGETS = ("linux-amd64", "windows-386", "windows-amd64", "linux-386", "linux-arm64")
 
 
 def sha256(path):
@@ -22,20 +17,17 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def prepare(artifacts, destination, checkout):
+def prepare(dist, destination, checkout):
+    packages = dist / "packages"
+    manifest = json.loads((packages / "manifest.json").read_text(encoding="utf-8"))
+    if manifest["version"] != 1 or manifest["source_sha256"] != source_digest(checkout):
+        raise ValueError("Package manifest does not match the local sources")
     destination.mkdir()
     notices = [checkout / "LICENSE", checkout / "assets/THIRD_PARTY.txt"]
     downloads = []
-    source_digest = None
-    for target, artifact in TARGETS.items():
-        packages = artifacts / artifact / "packages"
-        manifest = json.loads((packages / "manifest.json").read_text(encoding="utf-8"))
-        if manifest["version"] != 1 or target not in manifest["builds"]:
+    for target in TARGETS:
+        if target not in manifest["builds"]:
             raise ValueError(f"Missing verified build for {target}")
-        if source_digest is None:
-            source_digest = manifest["source_sha256"]
-        if source_digest != manifest["source_sha256"]:
-            raise ValueError(f"Source snapshot differs for {target}")
         name = f"dicom-viewer-{target}"
         suffix = ".exe" if target.startswith("windows-") else ""
         binary = packages / (name + suffix)
@@ -60,7 +52,7 @@ def prepare(artifacts, destination, checkout):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("artifacts", type=Path)
+    parser.add_argument("dist", type=Path)
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
-    prepare(args.artifacts, args.destination, Path(__file__).resolve().parents[2])
+    prepare(args.dist, args.destination, Path(__file__).resolve().parents[2])
