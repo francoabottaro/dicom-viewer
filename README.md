@@ -24,27 +24,50 @@ El visor usa las bibliotecas gráficas del sistema. [Requisitos de ejecución en
 
 La publicación para macOS sigue pendiente de validación gráfica. [Todas las versiones y sumas SHA-256](https://github.com/francoabottaro/dicom-viewer/releases).
 
-## Abrir estudios y probar el visor
+## Funciones básicas
 
-- Para sus propios estudios, ejecute el visor y elija **Abrir carpeta** o **Abrir ZIP**.
-- Los ejemplos locales `DICOM/Visor-Windows-x64-Fantoma-V1.zip` y `DICOM/Visor-Linux-x64-Fantoma-V1.zip` traen el ejecutable y un estudio sintético de 53 cortes. Extraiga el ZIP completo y ejecute el visor dentro de la carpeta extraída. Desde Bienvenida, use **Abrir carpeta** y seleccione `studies/DICOM` dentro del paquete. El fantoma también aparece en **Mi biblioteca** del visor.
-- Para llevarse el visor junto con sus propios estudios, use **Archivo → Crear paquete portable…**. Las copias conservan los datos identificables del DICOM.
+### Abrir un estudio
 
-La aplicación ofrece ventana/nivel, presets, pseudocolor, mediciones 2D, comparación y MPR ortogonal dentro de los formatos admitidos. [Guía de uso](docs/user/GUIDE.es.md) · [English](README.en.md).
+Desde la pantalla de bienvenida, elija **Abrir carpeta** para leer un estudio descomprimido o **Abrir ZIP** para abrirlo directamente desde el archivo comprimido. El selector muestra únicamente ZIP válidos, aunque su extensión esté en mayúsculas, y carpetas para navegar. Los estudios abiertos aparecen en **Recientes**, donde se pueden buscar y marcar como favoritos.
 
-## Capturas del visor
+![Bienvenida del visor con un estudio sintético en Recientes](screenshots/bienvenida.png)
 
-Las capturas muestran los visores incluidos en los ZIP de `DICOM/` con el fantoma sintético del propio paquete.
+![Navegador de ZIP con la carpeta Series y dos archivos ZIP válidos](screenshots/selector-zip.png)
 
-**Linux x64**
+### Explorar series y revisar cortes
 
-![Pantalla de Bienvenida del visor DICOM](screenshots/bienvenida.png)
+El **Explorador DICOM** de la izquierda reúne las series y muestra sus miniaturas y cantidades de cortes. Seleccione una serie y recórrala con la rueda o con la tira de miniaturas de la derecha. Use el control inferior para acercar o alejar. El botón **Pacientes y estudios** permite cambiar la selección cuando hay varios estudios abiertos.
 
-![Visor DICOM en modo 2D con un fantoma sintético](screenshots/visor-2d.png)
+![Visor 2D con las dos series del ZIP de ejemplo a la izquierda y los cortes de la serie activa a la derecha](screenshots/explorador-zip.png)
 
-**Windows x64 (ejecutado con Wine)**
+### Ajustar la imagen, medir y comparar
+
+- **Ventana y nivel** ajusta brillo y contraste al arrastrar sobre la imagen. Los presets aplican ajustes predefinidos y **LUT** cambia la paleta de visualización. **REST** recupera la presentación inicial.
+- **Mediciones** permite marcar distancias, ángulos y áreas rectangulares, además de añadir flechas y texto. Las marcas confirmadas se conservan por corte durante la sesión. **Suprimir** borra las marcas del corte activo.
+- **Paneles** permite poner varias series lado a lado. Seleccione un panel y luego una serie del explorador para cargarla allí.
+
+### Reconstruir planos con MPR
+
+Con una serie compatible, **MPR 2D** muestra los planos axial, coronal y sagital con líneas de referencia sincronizadas. **MPR 3D** ofrece una vista experimental de esos tres planos en perspectiva isométrica.
+
+![MPR 2D del estudio sintético con los planos axial, coronal y sagital](screenshots/mpr-zip.png)
+
+### Guardar y transportar estudios
+
+**Mi biblioteca** reúne los estudios almacenados localmente. Desde **Archivo** puede agregar originales a la biblioteca, exportar una selección o crear un **paquete portable** que incluye el visor para el sistema elegido y los estudios seleccionados. Las copias conservan los datos identificables del DICOM.
+
+### Probar con un ZIP de ejemplo
+
+Las capturas 2D y MPR se tomaron en Linux con el visor extraído de `dicom-viewer-linux-amd64.zip`. El visor abrió `Fantoma-sintetico-demo.zip` directamente y mostró sus dos series con 53 cortes en total. En la copia local, ambos ZIP están en `DICOM/`.
+
+<details>
+<summary>Captura adicional en Windows x64, ejecutado con Wine</summary>
 
 ![Visor DICOM de Windows en modo 2D con el mismo fantoma sintético](screenshots/visor-windows.png)
+
+</details>
+
+[Guía de uso](docs/user/GUIDE.es.md) · [English](README.en.md)
 
 ## Documentación
 
