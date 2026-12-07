@@ -1,0 +1,15 @@
+{"MappedMS": 424.7009269965929, "FirstDisplayedMS": 1550.1641180017032, "NavigationMedianMS": 74.85936850207509, "NavigationMaxMS": 152.29231299599633, "IdleCPUOneCorePercent": 0.33331293124883266, "Samples": 20, "RSSKiB": 222164, "PeakRSSKiB": 222820, "ContinuityChecked": true, "ContinuitySamples": 487, "Source": "native", "Run": 1}
+{"MappedMS": 580.6144779999158, "FirstDisplayedMS": 1224.4458090062835, "NavigationMedianMS": 49.87296149920439, "NavigationMaxMS": 133.30218299961416, "IdleCPUOneCorePercent": 0.6666258918275033, "Samples": 20, "RSSKiB": 219996, "PeakRSSKiB": 219996, "ContinuityChecked": true, "ContinuitySamples": 449, "Source": "Store", "Run": 1}
+{"MappedMS": 303.28304499562364, "FirstDisplayedMS": 817.3386249982286, "NavigationMedianMS": 70.68034049734706, "NavigationMaxMS": 113.59053399792174, "IdleCPUOneCorePercent": 0.6666239649570481, "Samples": 20, "RSSKiB": 222128, "PeakRSSKiB": 222128, "ContinuityChecked": true, "ContinuitySamples": 482, "Source": "Deflate", "Run": 1}
+Fantoma NATIVE8 verificado en viewport: [0, 0, 20, 64, 143, 144, 236, 255]
+Traceback (most recent call last):
+  File "/ruta-local/scripts/qa/run_gui.py", line 91, in <module>
+    main()
+    ~~~~^^
+  File "/ruta-local/scripts/qa/run_gui.py", line 69, in main
+    wait_for(displayed,process,'NATIVE8 in clinical viewport',seconds=45,interval=.2)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ruta-local/scripts/qa/desktop.py", line 28, in wait_for
+    raise TimeoutError(description)
+TimeoutError: NATIVE8 in clinical viewport
+GUI_VERIFY_EXIT=1

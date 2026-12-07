@@ -1,0 +1,226 @@
+name: Verificar visor
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión para publicar, por ejemplo v0.1.0. Vacío ejecuta sólo las pruebas.'
+        required: false
+        type: string
+permissions:
+  contents: read
+env:
+  GOAMD64: v1
+  GOFLAGS: -trimpath
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    container: golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Dependencias de compilación y pruebas
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends xorg-dev libgl1-mesa-dev libwayland-dev libxkbcommon-dev libgl1-mesa-dri xvfb xauth xdotool imagemagick unzip gcc-mingw-w64-i686 gcc-mingw-w64-x86-64 file python3-pydicom python3-numpy
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Preparar radiografía pública para la prueba de fidelidad
+        run: |
+          go mod download github.com/suyashkumar/dicom@v1.1.0
+          sample="$(go env GOMODCACHE)/github.com/suyashkumar/dicom@v1.1.0/testdata/4.dcm"
+          printf '%s  %s\n' 421e44fded1054b19be582688b7359a39b33d59fc6fbb630c9e9dd45e0ef1c7d "$sample" | sha256sum -c -
+          printf 'DICOM_PUBLIC_CR=%s\n' "$sample" >> "$GITHUB_ENV"
+      - name: Formato, análisis y pruebas
+        run: |
+          test -z "$(gofmt -l cmd internal assets)"
+          make test-scripts
+          go vet ./...
+          xvfb-run -a go test ./...
+          xvfb-run -a go test -race ./...
+          xvfb-run -a make coverage
+          make fuzz
+          go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      - name: Artefactos y validación independiente
+        run: |
+          make build-linux-amd64 build-windows-386 build-windows-amd64 audit-deps package
+          mkdir -p dist/examples
+          DICOM_VIEWER_BINARY="$PWD/dist/linux-amd64/dicom-viewer" DICOM_VALIDATE_FILESET="$RUNNER_TEMP/file-set" DICOM_VALIDATE_PACKAGE="$PWD/dist/examples/Visor-Linux-x64-fantoma.zip" go test -count=1 ./internal/infra/transfer
+          DICOM_VIEWER_TARGET=windows/386 DICOM_VIEWER_BINARY="$PWD/dist/windows-386/dicom-viewer.exe" DICOM_VALIDATE_PACKAGE="$PWD/dist/examples/Visor-Windows-x86-fantoma.zip" go test -count=1 -run '^TestPortablePackage$' ./internal/infra/transfer
+          make checksums CHECKSUM_ARGS=--include-examples
+          /usr/bin/python3 scripts/qa/check-fileset.py "$RUNNER_TEMP/file-set"
+          xvfb-run -a bash scripts/qa/smoke.sh "$PWD/dist/linux-amd64/dicom-viewer" "$PWD/testdata/dicom/NATIVE16"
+          unzip -q dist/examples/Visor-Linux-x64-fantoma.zip -d "$RUNNER_TEMP/USB Ñ"
+          xvfb-run -a -s '-screen 0 1024x768x24' bash scripts/qa/smoke-library.sh "$RUNNER_TEMP/biblioteca.png" "$RUNNER_TEMP/USB Ñ/DICOMViewer/DICOMViewer"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-windows
+          path: dist/
+  fat32:
+    needs: linux
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-go@7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5
+        with:
+          go-version: '1.27.4'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: linux-windows
+          path: dist
+      - name: Volumen FAT32 desechable
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends dosfstools unzip
+          CGO_ENABLED=0 go test -c ./internal/infra/transfer -o "$RUNNER_TEMP/transfer.test"
+          sudo bash scripts/qa/test-fat32.sh "$RUNNER_TEMP/transfer.test" "$PWD/dist/examples/Visor-Linux-x64-fantoma.zip"
+  windows:
+    needs: linux
+    runs-on: windows-2022
+    strategy:
+      matrix:
+        arch: ['386', amd64]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-go@7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5
+        with:
+          go-version: '1.27.4'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: linux-windows
+          path: dist
+      - name: Pruebas Go y ventana nativa
+        shell: pwsh
+        env:
+          GOARCH: ${{ matrix.arch }}
+          CGO_ENABLED: '0'
+        run: |
+          go test -tags ci ./...
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $vol = New-Item -ItemType Directory (Join-Path $env:RUNNER_TEMP "portable-volume")
+          if (!(Test-Path R:\) -and !(Test-Path S:\)) {
+            subst R: $vol.FullName
+            subst S: $vol.FullName
+            try {
+              $env:DICOM_TEST_DRIVE_A = "R:/"
+              $env:DICOM_TEST_DRIVE_B = "S:/"
+              $env:DICOM_TEST_MAPPED_PATH = "R:/"
+              go test -run 'TestDriveLetter|TestMappedExecutableLocation' -count=1 ./internal/infra/config
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            } finally { subst R: /d; subst S: /d }
+          }
+          $p = Start-Process "dist/windows-$env:GOARCH/dicom-viewer.exe" -ArgumentList "testdata/dicom/NATIVE8" -PassThru
+          try {
+            if (-not $p.WaitForInputIdle(20000)) { throw 'La ventana no respondió' }
+            $p.Refresh()
+            if ($p.HasExited -or !$p.MainWindowHandle) { throw 'Falta la ventana del visor' }
+          } finally { if (!$p.HasExited) { $p.CloseMainWindow(); $p.WaitForExit(5000) } }
+  macos:
+    strategy:
+      matrix:
+        include:
+          - { runner: macos-15-intel, arch: amd64 }
+          - { runner: macos-15, arch: arm64 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-go@7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5
+        with:
+          go-version: '1.27.4'
+      - name: Pruebas y bundle nativo
+        run: |
+          go test ./...
+          make tools build-macos-${{ matrix.arch }} audit-deps
+          app="dist/macos-${{ matrix.arch }}/DICOM Viewer.app"
+          plutil -lint "$app/Contents/Info.plist"
+          open -n "$app" --args "$PWD/testdata/dicom/NATIVE16"
+          sleep 3
+          pgrep -f "$app/Contents/MacOS/"
+          make package
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: macos-${{ matrix.arch }}
+          path: |
+            dist/packages/
+            dist/SHA256SUMS.txt
+  linux-secondary:
+    runs-on: ubuntu-24.04
+    container: golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34
+    strategy:
+      matrix:
+        include:
+          - { arch: '386', deb: i386, cc: i686-linux-gnu, pkg: i386-linux-gnu }
+          - { arch: arm64, deb: arm64, cc: aarch64-linux-gnu, pkg: aarch64-linux-gnu }
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Preparar bibliotecas del destino
+        env:
+          ARCH_DEB: ${{ matrix.deb }}
+          TRIPLET: ${{ matrix.cc }}
+        run: |
+          dpkg --add-architecture "$ARCH_DEB"
+          apt-get update -qq
+          apt-get install -y --no-install-recommends "gcc-$TRIPLET" "libc6-dev-$ARCH_DEB-cross" file pkg-config \
+            "libgl-dev:$ARCH_DEB" "libegl-dev:$ARCH_DEB" "libwayland-dev:$ARCH_DEB" \
+            "libxkbcommon-dev:$ARCH_DEB" "libx11-dev:$ARCH_DEB" "libxcursor-dev:$ARCH_DEB" \
+            "libxinerama-dev:$ARCH_DEB" "libxrandr-dev:$ARCH_DEB" "libxi-dev:$ARCH_DEB" \
+            "libxxf86vm-dev:$ARCH_DEB"
+      - name: Compilar y auditar arquitectura secundaria
+        env:
+          CC: ${{ matrix.cc }}-gcc
+          PKG_CONFIG_LIBDIR: /usr/lib/${{ matrix.pkg }}/pkgconfig:/usr/share/pkgconfig
+        run: |
+          make build-linux-${{ matrix.arch }} audit-deps package
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: experimental-linux-${{ matrix.arch }}
+          path: dist/
+  gate:
+    name: Pruebas obligatorias
+    if: ${{ always() }}
+    needs: [linux, fat32, windows, macos, linux-secondary]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Comprobar todos los resultados
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          jq -e 'length == 5 and all(.[]; . == "success")' <<< "$RESULTS"
+  release:
+    name: Publicar ejecutables
+    needs: gate
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.version != '' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: publicar-ejecutables
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: "${{ runner.temp }}/verified-builds"
+      - name: Preparar paquetes de descarga
+        run: python3 scripts/build/release.py "$RUNNER_TEMP/verified-builds" "$RUNNER_TEMP/downloads"
+      - name: Publicar la versión probada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$VERSION" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo 'Se necesita una versión estable con formato v0.1.0.' >&2
+            exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$VERSION" --silent 2>"$RUNNER_TEMP/tag-error"; then
+            echo 'La etiqueta ya existe.' >&2
+            exit 1
+          elif ! grep -q 'HTTP 404' "$RUNNER_TEMP/tag-error"; then
+            cat "$RUNNER_TEMP/tag-error" >&2
+            exit 1
+          fi
+          gh release create "$VERSION" "$RUNNER_TEMP/downloads/"* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "$VERSION" --generate-notes --draft
+          gh release edit "$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false --latest

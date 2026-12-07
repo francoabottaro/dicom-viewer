@@ -1,0 +1,5 @@
+package desktop
+import("testing";"fmt";"dicomviewer/internal/filesystem";"dicomviewer/internal/dicom";"dicomviewer/internal/ui/browser")
+func reviewCatalog(n int) []filesystem.Item {items:=make([]filesystem.Item,n);for i:=range items{items[i]=filesystem.Item{Root:"/synthetic",Name:fmt.Sprintf("IM%06d",i),Info:dicom.Info{PatientID:"P",Issuer:"I",Study:"S",Series:"R",UID:fmt.Sprint(i),Instance:i+1}}};return items}
+func BenchmarkReviewNextSeries(b *testing.B){for _,n:=range []int{100,1000,10000}{b.Run(fmt.Sprint(n),func(b *testing.B){items:=reviewCatalog(n);a:=&Desktop{catalog:items};current:=items[n/2];b.ReportAllocs();b.ResetTimer();for b.Loop(){_,_=a.nextSeriesItem(current,1)}})}}
+func BenchmarkReviewBuildSeries(b *testing.B){for _,n:=range []int{100,1000,10000}{b.Run(fmt.Sprint(n),func(b *testing.B){items:=reviewCatalog(n);b.ReportAllocs();b.ResetTimer();for b.Loop(){_=browser.BuildSeriesItems(items)}})}}

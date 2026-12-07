@@ -1,0 +1,99 @@
+{
+  "system": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+  "gomaxprocs": 2,
+  "scope": "Go engine benchmark process; excludes Fyne/GPU. Synthetic native12-in16.",
+  "results": [
+    {
+      "case": "gray4096",
+      "run": 1,
+      "wall_seconds": 0.47637765699619194,
+      "cpu_user_seconds": 0.30491599999999996,
+      "cpu_system_seconds": 0.052378,
+      "peak_rss_kib_linux": 103368,
+      "command": [
+        "/var/tmp/visor-carpetas.sJz0JlJA/build/maint004-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayRender/4096/Gray$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "metrics": {
+        "name": "BenchmarkDisplayRender/4096/Gray-2",
+        "iterations": 5,
+        "ns_op": 67321045.0,
+        "bytes_op": 16785472.0,
+        "allocs_op": 3.0
+      },
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayRender/4096/Gray-2         \t       5\t  67321045 ns/op\t 498.42 MB/s\t16785472 B/op\t       3 allocs/op\nPASS\n"
+    },
+    {
+      "case": "rgba4096",
+      "run": 1,
+      "wall_seconds": 0.5747404049980105,
+      "cpu_user_seconds": 0.361131,
+      "cpu_system_seconds": 0.106333,
+      "peak_rss_kib_linux": 234608,
+      "command": [
+        "/var/tmp/visor-carpetas.sJz0JlJA/build/maint004-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayRender/4096/RGBA$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "metrics": {
+        "name": "BenchmarkDisplayRender/4096/RGBA-2",
+        "iterations": 5,
+        "ns_op": 95901135.0,
+        "bytes_op": 67117145.0,
+        "allocs_op": 3.0
+      },
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayRender/4096/RGBA-2         \t       5\t  95901135 ns/op\t 349.89 MB/s\t67117145 B/op\t       3 allocs/op\nPASS\n"
+    },
+    {
+      "case": "four1024",
+      "run": 1,
+      "wall_seconds": 0.0816345330022159,
+      "cpu_user_seconds": 0.056498,
+      "cpu_system_seconds": 0.006997,
+      "peak_rss_kib_linux": 16084,
+      "command": [
+        "/var/tmp/visor-carpetas.sJz0JlJA/build/maint004-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayMultipleViews/4$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "metrics": {
+        "name": "BenchmarkDisplayMultipleViews/4-2",
+        "iterations": 5,
+        "ns_op": 11569371.0,
+        "bytes_op": 4227353.0,
+        "allocs_op": 12.0
+      },
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayMultipleViews/4-2 \t       5\t  11569371 ns/op\t 4227353 B/op\t      12 allocs/op\nPASS\n"
+    },
+    {
+      "case": "series512",
+      "run": 1,
+      "wall_seconds": 0.02024290599365486,
+      "cpu_user_seconds": 0.007656,
+      "cpu_system_seconds": 0.005033,
+      "peak_rss_kib_linux": 16084,
+      "command": [
+        "/var/tmp/visor-carpetas.sJz0JlJA/build/maint004-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplaySeries$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "metrics": {
+        "name": "BenchmarkDisplaySeries-2",
+        "iterations": 5,
+        "ns_op": 949405.0,
+        "bytes_op": 283920.0,
+        "allocs_op": 25.0
+      },
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplaySeries-2   \t       5\t    949405 ns/op\t  283920 B/op\t      25 allocs/op\nPASS\n"
+    }
+  ]
+}

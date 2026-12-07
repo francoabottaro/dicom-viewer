@@ -1,0 +1,26 @@
+{
+  "after_gc": {
+    "alloc_bytes": 103145224,
+    "gc_cycles": 15,
+    "idle_bytes": 77864960,
+    "in_use_bytes": 114089984,
+    "released_bytes": 14901248,
+    "system_bytes": 200804664
+  },
+  "after_scavenge": {
+    "alloc_bytes": 103140680,
+    "gc_cycles": 16,
+    "idle_bytes": 77873152,
+    "in_use_bytes": 114081792,
+    "released_bytes": 77217792,
+    "system_bytes": 200804664
+  },
+  "before_gc": {
+    "alloc_bytes": 113300704,
+    "gc_cycles": 14,
+    "idle_bytes": 69525504,
+    "in_use_bytes": 122396672,
+    "released_bytes": 14901248,
+    "system_bytes": 200804664
+  }
+}

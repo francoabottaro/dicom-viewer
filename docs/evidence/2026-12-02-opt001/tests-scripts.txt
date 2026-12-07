@@ -1,0 +1,22 @@
+python3 -B -m unittest discover -s scripts/tests -v
+test_deadline_kills_and_reaps_an_unresponsive_child (test_scripts.Benchmarks.test_deadline_kills_and_reaps_an_unresponsive_child) ... ok
+test_metrics_require_the_expected_measured_benchmark (test_scripts.Benchmarks.test_metrics_require_the_expected_measured_benchmark) ... ok
+test_pass_only_binary_is_rejected_without_overwriting_report (test_scripts.Benchmarks.test_pass_only_binary_is_rejected_without_overwriting_report) ... ok
+test_timeout_retires_descendants_after_parent_exits (test_scripts.Benchmarks.test_timeout_retires_descendants_after_parent_exits) ... ok
+test_verification_remains_active_under_python_optimization (test_scripts.FileSets.test_verification_remains_active_under_python_optimization) ... ok
+test_current_and_legacy_launchers (test_scripts.GUIContracts.test_current_and_legacy_launchers) ... ok
+test_window_selection_never_attaches_to_an_existing_viewer (test_scripts.GUIContracts.test_window_selection_never_attaches_to_an_existing_viewer) ... ok
+test_clean_preserves_distribution_and_distclean_preserves_studies (test_scripts.Outputs.test_clean_preserves_distribution_and_distclean_preserves_studies) ... ok
+test_empty_outputs_and_missing_explicit_target_fail (test_scripts.Outputs.test_empty_outputs_and_missing_explicit_target_fail) ... ok
+test_manifest_tracks_only_selected_build_and_rejects_changes (test_scripts.Outputs.test_manifest_tracks_only_selected_build_and_rejects_changes) ... ok
+test_paths_cannot_escape_distribution_root (test_scripts.Outputs.test_paths_cannot_escape_distribution_root) ... ok
+test_unrecorded_build_and_source_snapshot_mismatch_fail (test_scripts.Outputs.test_unrecorded_build_and_source_snapshot_mismatch_fail) ... ok
+test_main_viewport_and_wrong_level (test_scripts.Pixels.test_main_viewport_and_wrong_level) ... ok
+test_region_bounds (test_scripts.Pixels.test_region_bounds) ... ok
+test_sidebar_and_central_thumbnails_are_not_evidence (test_scripts.Pixels.test_sidebar_and_central_thumbnails_are_not_evidence) ... ok
+test_requires_complete_successful_nonempty_measurement (test_scripts.SourceMetricsTests.test_requires_complete_successful_nonempty_measurement) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.494s
+
+OK

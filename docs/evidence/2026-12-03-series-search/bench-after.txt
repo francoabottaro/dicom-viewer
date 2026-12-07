@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/ui/browser
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkSeriesSearch-4   	     216	   2550971 ns/op	  963149 B/op	    1542 allocs/op
+BenchmarkSeriesSearch-4   	     127	   3839331 ns/op	  960202 B/op	    1538 allocs/op
+BenchmarkSeriesSearch-4   	     165	   2733854 ns/op	  962014 B/op	    1541 allocs/op
+PASS
+ok  	dicomviewer/internal/ui/browser	1.608s

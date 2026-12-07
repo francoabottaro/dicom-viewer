@@ -1,0 +1,9 @@
+    Accelerated: yes
+OpenGL renderer string: Mesa Intel(R) UHD Graphics 610 (CML GT1)
+scope=empty
+stage=idle cycle=0 seconds=3.470 rss_KiB=146800 peak_KiB=146800 pss_KiB=90430 graphics_pss_KiB=5950 binary_pss_KiB=13476 anon_pss_KiB=70164 other_pss_KiB=840
+idle_ticks_over_5s=4
+scope=single
+stage=idle cycle=0 seconds=4.503 rss_KiB=191664 peak_KiB=191664 pss_KiB=135063 graphics_pss_KiB=5890 binary_pss_KiB=13668 anon_pss_KiB=114668 other_pss_KiB=837
+idle_ticks_over_5s=2
+exit=0

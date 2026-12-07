@@ -1,0 +1,6 @@
+signal=user defined signal 1 heap=100893720 inuse=107823104 idle=67420160 released=18432000 sys=183568696
+Rss:              315524 kB
+signal=user defined signal 1 heap=105823816 inuse=121479168 idle=91414528 released=3915776 sys=222038328
+Rss:              385180 kB
+signal=user defined signal 2 heap=106790616 inuse=124624896 idle=88203264 released=87982080 sys=222300472
+Rss:              308148 kB

@@ -1,0 +1,27 @@
+?   	dicomviewer/assets	[no test files]
+?   	dicomviewer/cmd/viewer	[no test files]
+ok  	dicomviewer/internal/archive	(cached)
+ok  	dicomviewer/internal/cache	(cached)
+ok  	dicomviewer/internal/config	(cached)
+ok  	dicomviewer/internal/dicom	(cached)
+ok  	dicomviewer/internal/filesystem	(cached)
+ok  	dicomviewer/internal/help	(cached)
+ok  	dicomviewer/internal/i18n	(cached)
+ok  	dicomviewer/internal/imaging	(cached)
+ok  	dicomviewer/internal/measurement	(cached)
+ok  	dicomviewer/internal/mpr	(cached)
+ok  	dicomviewer/internal/platform	(cached)
+ok  	dicomviewer/internal/presets	(cached)
+ok  	dicomviewer/internal/session	(cached)
+ok  	dicomviewer/internal/source	(cached)
+ok  	dicomviewer/internal/transfer	(cached)
+?   	dicomviewer/internal/ui	[no test files]
+ok  	dicomviewer/internal/ui/browser	(cached)
+?   	dicomviewer/internal/ui/components	[no test files]
+ok  	dicomviewer/internal/ui/desktop	7.432s
+?   	dicomviewer/internal/ui/mprview	[no test files]
+?   	dicomviewer/internal/ui/picker	[no test files]
+?   	dicomviewer/internal/ui/theme	[no test files]
+ok  	dicomviewer/internal/ui/viewer	(cached)
+ok  	dicomviewer/internal/ui/welcome	(cached)
+ok  	dicomviewer/internal/viewport	(cached)

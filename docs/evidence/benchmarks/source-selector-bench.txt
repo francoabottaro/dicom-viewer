@@ -1,0 +1,16 @@
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/ui
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkSeriesChoices-4   	       1	3797451737 ns/op	581972432 B/op	10809879 allocs/op
+PASS
+ok  	dicomviewer/internal/ui	3.815s
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/ui
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkSeriesChoices-4   	       1	   6748491 ns/op	 7305952 B/op	   25097 allocs/op
+BenchmarkSeriesChoices-4   	       1	   5987348 ns/op	 7288184 B/op	   25057 allocs/op
+BenchmarkSeriesChoices-4   	       1	   3900460 ns/op	 7288184 B/op	   25057 allocs/op
+PASS
+ok  	dicomviewer/internal/ui	0.038s

@@ -1,0 +1,4 @@
+ventana=960x640
+3D_cambio_pixeles=6383
+3D_regreso_conserva_region=true
+2D_cambio_pixeles=34906

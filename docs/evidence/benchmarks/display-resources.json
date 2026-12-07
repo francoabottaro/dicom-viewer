@@ -1,0 +1,199 @@
+{
+  "system": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+  "gomaxprocs": 2,
+  "scope": "Go engine benchmark process; excludes Fyne/GPU. Synthetic native12-in16.",
+  "results": [
+    {
+      "case": "gray4096",
+      "run": 1,
+      "wall_seconds": 0.3633599579989095,
+      "cpu_user_seconds": 0.235313,
+      "cpu_system_seconds": 0.054988999999999996,
+      "peak_rss_kib_linux": 103288,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayRender/4096/Gray$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayRender/4096/Gray-2         \t       5\t  52408111 ns/op\t 640.25 MB/s\t16785472 B/op\t       3 allocs/op\nPASS\n"
+    },
+    {
+      "case": "gray4096",
+      "run": 2,
+      "wall_seconds": 0.27779915400606114,
+      "cpu_user_seconds": 0.22136499999999998,
+      "cpu_system_seconds": 0.04283,
+      "peak_rss_kib_linux": 103344,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayRender/4096/Gray$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayRender/4096/Gray-2         \t       5\t  44583815 ns/op\t 752.61 MB/s\t16785472 B/op\t       3 allocs/op\nPASS\n"
+    },
+    {
+      "case": "gray4096",
+      "run": 3,
+      "wall_seconds": 0.2861717489940929,
+      "cpu_user_seconds": 0.217277,
+      "cpu_system_seconds": 0.044631,
+      "peak_rss_kib_linux": 103532,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayRender/4096/Gray$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayRender/4096/Gray-2         \t       5\t  45366549 ns/op\t 739.63 MB/s\t16785472 B/op\t       3 allocs/op\nPASS\n"
+    },
+    {
+      "case": "rgba4096",
+      "run": 1,
+      "wall_seconds": 0.5109242140024435,
+      "cpu_user_seconds": 0.35467,
+      "cpu_system_seconds": 0.093665,
+      "peak_rss_kib_linux": 234596,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayRender/4096/RGBA$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayRender/4096/RGBA-2         \t       5\t  84925438 ns/op\t 395.10 MB/s\t67117123 B/op\t       3 allocs/op\nPASS\n"
+    },
+    {
+      "case": "rgba4096",
+      "run": 2,
+      "wall_seconds": 0.4854421470008674,
+      "cpu_user_seconds": 0.329389,
+      "cpu_system_seconds": 0.093432,
+      "peak_rss_kib_linux": 234584,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayRender/4096/RGBA$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayRender/4096/RGBA-2         \t       5\t  84929809 ns/op\t 395.08 MB/s\t67117142 B/op\t       3 allocs/op\nPASS\n"
+    },
+    {
+      "case": "rgba4096",
+      "run": 3,
+      "wall_seconds": 0.40912325699900975,
+      "cpu_user_seconds": 0.320748,
+      "cpu_system_seconds": 0.07034599999999999,
+      "peak_rss_kib_linux": 234860,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayRender/4096/RGBA$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayRender/4096/RGBA-2         \t       5\t  67071333 ns/op\t 500.28 MB/s\t67117142 B/op\t       3 allocs/op\nPASS\n"
+    },
+    {
+      "case": "four1024",
+      "run": 1,
+      "wall_seconds": 0.06314962499891408,
+      "cpu_user_seconds": 0.052669999999999995,
+      "cpu_system_seconds": 0.009153,
+      "peak_rss_kib_linux": 15476,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayMultipleViews/4$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayMultipleViews/4-2 \t       5\t  10989396 ns/op\t 4227350 B/op\t      12 allocs/op\nPASS\n"
+    },
+    {
+      "case": "four1024",
+      "run": 2,
+      "wall_seconds": 0.07844016000308329,
+      "cpu_user_seconds": 0.055673,
+      "cpu_system_seconds": 0.003953,
+      "peak_rss_kib_linux": 15476,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayMultipleViews/4$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayMultipleViews/4-2 \t       5\t  13145733 ns/op\t 4227331 B/op\t      12 allocs/op\nPASS\n"
+    },
+    {
+      "case": "four1024",
+      "run": 3,
+      "wall_seconds": 0.08887430199683877,
+      "cpu_user_seconds": 0.060848,
+      "cpu_system_seconds": 0.0041849999999999995,
+      "peak_rss_kib_linux": 15476,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplayMultipleViews/4$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplayMultipleViews/4-2 \t       5\t  12097382 ns/op\t 4227350 B/op\t      12 allocs/op\nPASS\n"
+    },
+    {
+      "case": "series512",
+      "run": 1,
+      "wall_seconds": 0.01430354700278258,
+      "cpu_user_seconds": 0.006514,
+      "cpu_system_seconds": 0.006464999999999999,
+      "peak_rss_kib_linux": 15476,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplaySeries$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplaySeries-2   \t       5\t    959632 ns/op\t  283920 B/op\t      25 allocs/op\nPASS\n"
+    },
+    {
+      "case": "series512",
+      "run": 2,
+      "wall_seconds": 0.011942187004024163,
+      "cpu_user_seconds": 0.007810999999999999,
+      "cpu_system_seconds": 0.003913,
+      "peak_rss_kib_linux": 15476,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplaySeries$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplaySeries-2   \t       5\t    885292 ns/op\t  283920 B/op\t      25 allocs/op\nPASS\n"
+    },
+    {
+      "case": "series512",
+      "run": 3,
+      "wall_seconds": 0.013248739000118803,
+      "cpu_user_seconds": 0.011027,
+      "cpu_system_seconds": 0.001004,
+      "peak_rss_kib_linux": 15604,
+      "command": [
+        "/var/tmp/dicom-display-viewport.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDisplaySeries$",
+        "-test.benchmem",
+        "-test.benchtime=5x"
+      ],
+      "benchmark": "goos: linux\ngoarch: amd64\npkg: dicomviewer/internal/viewport\ncpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz\nBenchmarkDisplaySeries-2   \t       5\t    993434 ns/op\t  283920 B/op\t      25 allocs/op\nPASS\n"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"MappedMS": 313.4202000001096, "FirstDisplayedMS": 815.111440999317, "NavigationMedianMS": 67.95518750004703, "NavigationMaxMS": 127.87720000051195, "IdleCPUOneCorePercent": 0.33331301523788537, "Samples": 20, "RSSKiB": 221944, "PeakRSSKiB": 221944, "ContinuityChecked": true, "ContinuitySamples": 484, "Source": "native", "Run": 1}
+{"MappedMS": 535.0148029974662, "FirstDisplayedMS": 1084.0878390008584, "NavigationMedianMS": 68.97425599890994, "NavigationMaxMS": 116.12277600215748, "IdleCPUOneCorePercent": 0.3333065608167349, "Samples": 20, "RSSKiB": 227196, "PeakRSSKiB": 227196, "ContinuityChecked": true, "ContinuitySamples": 511, "Source": "Store", "Run": 1}
+{"MappedMS": 290.53981699689757, "FirstDisplayedMS": 809.0340439957799, "NavigationMedianMS": 49.75377500159084, "NavigationMaxMS": 67.43601600464899, "IdleCPUOneCorePercent": 0.33331235132030296, "Samples": 20, "RSSKiB": 225000, "PeakRSSKiB": 225000, "ContinuityChecked": true, "ContinuitySamples": 360, "Source": "Deflate", "Run": 1}
+Fantoma NATIVE8 verificado en viewport: [0, 0, 20, 64, 143, 144, 236, 255]
+Fantoma NATIVE8 verificado en viewport: [0, 0, 20, 64, 143, 144, 236, 255]
+GUI_VERIFY_EXIT=0

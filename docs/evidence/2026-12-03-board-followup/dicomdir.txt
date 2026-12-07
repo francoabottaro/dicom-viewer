@@ -1,0 +1,2 @@
+Warning - </DirectoryRecordSequence(0004,1220)[1]/PatientName(0010,0010)[1]> - Value dubious for this VR [PN] = <SINTETICO> - Retired Person Name form
+BasicDirectory

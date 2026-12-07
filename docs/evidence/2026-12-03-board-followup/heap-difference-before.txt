@@ -1,0 +1,34 @@
+File: viewer
+Build ID: 84658fc8d61d94ba80da3d74045102c6fdec7c78
+Type: inuse_space
+Time: 2026-12-03 06:27:52 -03
+Showing nodes accounting for 36856.25kB, 100% of 36856.25kB total
+      flat  flat%   sum%        cum   cum%
+         0     0%     0% 36307.41kB 98.51%  fyne.io/fyne/v2/app.(*fyneApp).Run
+         0     0%     0% 36307.41kB 98.51%  fyne.io/fyne/v2/internal/driver/glfw.(*gLDriver).Run
+         0     0%     0% 36307.41kB 98.51%  fyne.io/fyne/v2/internal/driver/glfw.(*gLDriver).runGL
+         0     0%     0% 36307.41kB 98.51%  fyne.io/fyne/v2/internal/driver/glfw.(*window).ShowAndRun
+         0     0%     0% 36307.41kB 98.51%  main.main
+         0     0%     0% 36307.41kB 98.51%  runtime.main
+         0     0%     0% 33747.04kB 91.56%  fyne.io/fyne/v2/internal/driver/glfw.(*gLDriver).pollEvents (inline)
+         0     0%     0% 33747.04kB 91.56%  github.com/go-gl/glfw/v3.4/glfw.PollEvents
+         0     0%     0% 33747.04kB 91.56%  github.com/go-gl/glfw/v3.4/glfw._Cfunc_glfwPollEvents
+         0     0%     0% 33747.04kB 91.56%  runtime.cgocall
+         0     0%     0% 33747.04kB 91.56%  runtime.cgocallback
+         0     0%     0% 33747.04kB 91.56%  runtime.cgocallbackg
+         0     0%     0% 33747.04kB 91.56%  runtime.cgocallbackg1
+         0     0%     0% 33747.04kB 91.56%  runtime.systemstack_switch
+         0     0%     0% 32210.87kB 87.40%  fyne.io/fyne/v2/canvas.(*Image).Refresh
+         0     0%     0% 31689.46kB 85.98%  _cgoexp_aab3bd21ad33_goCharCB
+         0     0%     0% 31689.46kB 85.98%  dicomviewer/internal/ui/browser.(*SeriesSidebar).RebuildModels
+         0     0%     0% 31689.46kB 85.98%  dicomviewer/internal/ui/desktop.(*Desktop).buildViewer.func3
+         0     0%     0% 31689.46kB 85.98%  dicomviewer/internal/ui/desktop.(*Desktop).filter
+         0     0%     0% 31689.46kB 85.98%  fyne.io/fyne/v2/internal/driver/glfw.(*window).charInput
+         0     0%     0% 31689.46kB 85.98%  fyne.io/fyne/v2/internal/driver/glfw.(*window).processCharInput
+         0     0%     0% 31689.46kB 85.98%  fyne.io/fyne/v2/widget.(*Entry).TypedRune
+         0     0%     0% 31689.46kB 85.98%  github.com/go-gl/glfw/v3.4/glfw.goCharCB
+         0     0%     0% 31186.62kB 84.62%  fyne.io/fyne/v2/canvas.(*Image).renderSVG
+         0     0%     0% 31186.62kB 84.62%  fyne.io/fyne/v2/internal/svg.(*Decoder).Draw
+31186.62kB 84.62% 84.62% 31186.62kB 84.62%  image.NewNRGBA
+         0     0% 84.62% 30665.25kB 83.20%  dicomviewer/internal/ui/browser.(*SeriesCard).SetThumbnail
+         0     0% 84.62%  2893.32kB  7.85%  dicomviewer/internal/ui/desktop.(*Desktop).requestSeriesThumbnails

@@ -1,0 +1,124 @@
+{
+  "study": {
+    "studies": 1,
+    "series": 9,
+    "objects": 1164,
+    "bytes": 615342166,
+    "counts": [
+      361,
+      361,
+      91,
+      68,
+      68,
+      67,
+      50,
+      49,
+      49
+    ],
+    "syntax": {
+      "Explicit VR Little Endian": 1164
+    },
+    "matrices": {
+      "512×512": 1164
+    },
+    "invalid": 0
+  },
+  "runs": [
+    {
+      "mode": "legacy",
+      "run": 1,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 3717.7,
+      "image_ms": 5780.6,
+      "rss_kib": 354732,
+      "peak_kib": 354732,
+      "cpu_pct_one_core": 0.0,
+      "wheel_count": 10,
+      "wheel_median_ms": 85.0,
+      "wheel_max_ms": 97.4
+    },
+    {
+      "mode": "go",
+      "run": 2,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 387.8,
+      "image_ms": 1286.8,
+      "rss_kib": 239988,
+      "peak_kib": 239988,
+      "cpu_pct_one_core": 0.67,
+      "wheel_count": 10,
+      "wheel_median_ms": 63.5,
+      "wheel_max_ms": 114.1
+    },
+    {
+      "mode": "go",
+      "run": 3,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 381.2,
+      "image_ms": 917.0,
+      "rss_kib": 241176,
+      "peak_kib": 241176,
+      "cpu_pct_one_core": 0.67,
+      "wheel_count": 10,
+      "wheel_median_ms": 59.1,
+      "wheel_max_ms": 157.2
+    },
+    {
+      "mode": "legacy",
+      "run": 4,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 3126.5,
+      "image_ms": 4645.3,
+      "rss_kib": 360904,
+      "peak_kib": 360904,
+      "cpu_pct_one_core": 0.0,
+      "wheel_count": 10,
+      "wheel_median_ms": 58.4,
+      "wheel_max_ms": 91.6
+    },
+    {
+      "mode": "legacy",
+      "run": 5,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 2694.3,
+      "image_ms": 4027.8,
+      "rss_kib": 356508,
+      "peak_kib": 356508,
+      "cpu_pct_one_core": 0.33,
+      "wheel_count": 10,
+      "wheel_median_ms": 33.0,
+      "wheel_max_ms": 111.2
+    },
+    {
+      "mode": "go",
+      "run": 6,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 384.7,
+      "image_ms": 973.6,
+      "rss_kib": 239616,
+      "peak_kib": 239616,
+      "cpu_pct_one_core": 0.33,
+      "wheel_count": 10,
+      "wheel_median_ms": 72.8,
+      "wheel_max_ms": 77.6
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+/dist/
+/profiles/
+/coverage.out
+/portable-data/
+/studies/
+/config/
+/exports/
+/cache/
+/.dicom-stage-*/
+/.dicom-import.lock/
+*.syso
+__pycache__/
+*.pyc

@@ -1,0 +1,5 @@
+ok  	dicomviewer/internal/mpr	1.133s
+ok  	dicomviewer/internal/dicom	1.046s [no tests to run]
+ok  	dicomviewer/internal/transfer	1.041s
+ok  	dicomviewer/internal/ui/browser	1.197s
+ok  	dicomviewer/internal/ui/desktop	2.594s

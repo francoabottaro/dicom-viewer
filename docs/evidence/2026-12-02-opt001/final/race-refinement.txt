@@ -1,0 +1,3 @@
+ok  	dicomviewer/internal/session	1.050s
+ok  	dicomviewer/internal/ui/browser	1.048s [no tests to run]
+ok  	dicomviewer/internal/ui/desktop	5.286s

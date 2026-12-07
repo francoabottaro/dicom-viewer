@@ -1,0 +1,28 @@
+stage=ready cycle=0 seconds=2.848 rss_KiB=315804 peak_KiB=315804 pss_KiB=272168 graphics_pss_KiB=34918 binary_pss_KiB=26904 anon_pss_KiB=208124 other_pss_KiB=2222
+stage=active cycle=10 seconds=27.303 rss_KiB=368268 peak_KiB=368268 pss_KiB=310226 graphics_pss_KiB=20663 binary_pss_KiB=26904 anon_pss_KiB=260588 other_pss_KiB=2071
+stage=active cycle=20 seconds=53.127 rss_KiB=387332 peak_KiB=387332 pss_KiB=329185 graphics_pss_KiB=20565 binary_pss_KiB=26968 anon_pss_KiB=279588 other_pss_KiB=2064
+stage=active cycle=30 seconds=83.596 rss_KiB=393436 peak_KiB=393436 pss_KiB=349634 graphics_pss_KiB=34776 binary_pss_KiB=26968 anon_pss_KiB=285692 other_pss_KiB=2198
+stage=active cycle=40 seconds=102.054 rss_KiB=397468 peak_KiB=397484 pss_KiB=353827 graphics_pss_KiB=34918 binary_pss_KiB=26968 anon_pss_KiB=289724 other_pss_KiB=2217
+stage=active cycle=50 seconds=121.175 rss_KiB=403992 peak_KiB=403992 pss_KiB=360351 graphics_pss_KiB=34918 binary_pss_KiB=26968 anon_pss_KiB=296248 other_pss_KiB=2217
+stage=active cycle=60 seconds=144.098 rss_KiB=408992 peak_KiB=408992 pss_KiB=365351 graphics_pss_KiB=34918 binary_pss_KiB=26968 anon_pss_KiB=301248 other_pss_KiB=2217
+stage=active cycle=70 seconds=165.157 rss_KiB=416260 peak_KiB=416260 pss_KiB=372619 graphics_pss_KiB=34918 binary_pss_KiB=26968 anon_pss_KiB=308516 other_pss_KiB=2217
+stage=active cycle=80 seconds=185.904 rss_KiB=421800 peak_KiB=421800 pss_KiB=378159 graphics_pss_KiB=34918 binary_pss_KiB=26968 anon_pss_KiB=314056 other_pss_KiB=2217
+stage=active cycle=90 seconds=207.817 rss_KiB=426988 peak_KiB=426988 pss_KiB=383347 graphics_pss_KiB=34918 binary_pss_KiB=27032 anon_pss_KiB=319180 other_pss_KiB=2217
+stage=active cycle=100 seconds=233.072 rss_KiB=428080 peak_KiB=428080 pss_KiB=384439 graphics_pss_KiB=34918 binary_pss_KiB=27032 anon_pss_KiB=320272 other_pss_KiB=2217
+stage=idle cycle=100 seconds=236.424 rss_KiB=428080 peak_KiB=428080 pss_KiB=384439 graphics_pss_KiB=34918 binary_pss_KiB=27032 anon_pss_KiB=320272 other_pss_KiB=2217
+idle_ticks_over_3s=2
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-series-retest.service cpu.max
+max 100000
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-series-retest.service memory.max
+2147483648
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-series-retest.service memory.peak
+495575040
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-series-retest.service memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+exit=0

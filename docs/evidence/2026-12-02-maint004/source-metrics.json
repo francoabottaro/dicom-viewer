@@ -1,0 +1,38 @@
+[
+  {
+    "Mode": "demand",
+    "Files": 2,
+    "FirstDecodedMS": 0.489294,
+    "IndexWithFirstDecodeMS": 0.634976,
+    "IndexOnlyMS": 0.467799,
+    "NavigationMedianMS": 0.150487,
+    "ImportMS": 1.035471,
+    "ExportMS": 0.454282,
+    "TemporaryPeakBytes": 0,
+    "TemporaryFirstImageBytes": 0,
+    "Archive": "source.zip",
+    "Run": 1,
+    "WallSeconds": 0.03306074000283843,
+    "PeakRSSKiB": 15892,
+    "UserCPUSeconds": 0.011477999999999999,
+    "SystemCPUSeconds": 0.004443
+  },
+  {
+    "Mode": "full",
+    "Files": 2,
+    "FirstDecodedMS": 1.070785,
+    "IndexWithFirstDecodeMS": 1.14378,
+    "IndexOnlyMS": 0.858245,
+    "NavigationMedianMS": 0.070682,
+    "ImportMS": 2.708546,
+    "ExportMS": 1.058836,
+    "TemporaryPeakBytes": 1580,
+    "TemporaryFirstImageBytes": 1580,
+    "Archive": "source.zip",
+    "Run": 1,
+    "WallSeconds": 0.02413556899409741,
+    "PeakRSSKiB": 15892,
+    "UserCPUSeconds": 0.004979,
+    "SystemCPUSeconds": 0.006992
+  }
+]

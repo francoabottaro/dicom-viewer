@@ -1,0 +1,116 @@
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/imaging
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkDisplayTable/8-2      	   25009	      8580 ns/op	     256 B/op	       1 allocs/op
+BenchmarkDisplayTable/8-2      	   32745	      6190 ns/op	     256 B/op	       1 allocs/op
+BenchmarkDisplayTable/8-2      	   20380	      7800 ns/op	     256 B/op	       1 allocs/op
+BenchmarkDisplayTable/12-2     	     100	   1648985 ns/op	   65537 B/op	       1 allocs/op
+BenchmarkDisplayTable/12-2     	     123	   1553704 ns/op	   65536 B/op	       1 allocs/op
+BenchmarkDisplayTable/12-2     	     100	   1555885 ns/op	   65536 B/op	       1 allocs/op
+BenchmarkDisplayTable/16-2     	     120	   1469745 ns/op	   65536 B/op	       1 allocs/op
+BenchmarkDisplayTable/16-2     	     128	   1434400 ns/op	   65536 B/op	       1 allocs/op
+BenchmarkDisplayTable/16-2     	     120	   1470271 ns/op	   65536 B/op	       1 allocs/op
+BenchmarkDisplayTableCache-2   	   91987	      2009 ns/op	     320 B/op	      22 allocs/op
+BenchmarkDisplayTableCache-2   	   27673	      9930 ns/op	     320 B/op	      22 allocs/op
+BenchmarkDisplayTableCache-2   	   64836	      2544 ns/op	     320 B/op	      22 allocs/op
+PASS
+ok  	dicomviewer/internal/imaging	2.320s
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/viewport
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkDisplayRender/512/Gray-2 	     249	   1075818 ns/op	 487.34 MB/s	  270400 B/op	       3 allocs/op
+BenchmarkDisplayRender/512/Gray-2 	     228	    768030 ns/op	 682.64 MB/s	  270400 B/op	       3 allocs/op
+BenchmarkDisplayRender/512/Gray-2 	     244	    773348 ns/op	 677.95 MB/s	  270400 B/op	       3 allocs/op
+BenchmarkDisplayRender/512/RGBA-2 	     100	   2176921 ns/op	 240.84 MB/s	 1056886 B/op	       3 allocs/op
+BenchmarkDisplayRender/512/RGBA-2 	     100	   1648223 ns/op	 318.09 MB/s	 1056833 B/op	       3 allocs/op
+BenchmarkDisplayRender/512/RGBA-2 	     100	   1551898 ns/op	 337.84 MB/s	 1056832 B/op	       3 allocs/op
+BenchmarkDisplayRender/512/GrayReuse-2         	     240	    735206 ns/op	 713.12 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayRender/512/GrayReuse-2         	     229	    690759 ns/op	 759.00 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayRender/512/GrayReuse-2         	     253	    679244 ns/op	 771.87 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayRender/1024/Gray-2             	      79	   3022566 ns/op	 693.83 MB/s	 1056832 B/op	       3 allocs/op
+BenchmarkDisplayRender/1024/Gray-2             	      74	   2852914 ns/op	 735.09 MB/s	 1056832 B/op	       3 allocs/op
+BenchmarkDisplayRender/1024/Gray-2             	      84	   3328009 ns/op	 630.15 MB/s	 1056832 B/op	       3 allocs/op
+BenchmarkDisplayRender/1024/RGBA-2             	      34	   4954981 ns/op	 423.24 MB/s	 4202560 B/op	       3 allocs/op
+BenchmarkDisplayRender/1024/RGBA-2             	      43	   5398061 ns/op	 388.50 MB/s	 4202562 B/op	       3 allocs/op
+BenchmarkDisplayRender/1024/RGBA-2             	      50	   4759193 ns/op	 440.65 MB/s	 4202560 B/op	       3 allocs/op
+BenchmarkDisplayRender/1024/GrayReuse-2        	      60	   2979309 ns/op	 703.91 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayRender/1024/GrayReuse-2        	      58	   2823678 ns/op	 742.70 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayRender/1024/GrayReuse-2        	      69	   2933754 ns/op	 714.84 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayRender/2048/Gray-2             	      13	  12833979 ns/op	 653.62 MB/s	 4202560 B/op	       3 allocs/op
+BenchmarkDisplayRender/2048/Gray-2             	      13	  12756307 ns/op	 657.60 MB/s	 4202560 B/op	       3 allocs/op
+BenchmarkDisplayRender/2048/Gray-2             	      13	  13174992 ns/op	 636.71 MB/s	 4202560 B/op	       3 allocs/op
+BenchmarkDisplayRender/2048/RGBA-2             	       8	  21428056 ns/op	 391.48 MB/s	16785472 B/op	       3 allocs/op
+BenchmarkDisplayRender/2048/RGBA-2             	       8	  21515909 ns/op	 389.88 MB/s	16785472 B/op	       3 allocs/op
+BenchmarkDisplayRender/2048/RGBA-2             	      12	  28929386 ns/op	 289.97 MB/s	16785472 B/op	       3 allocs/op
+BenchmarkDisplayRender/2048/GrayReuse-2        	      13	  18161996 ns/op	 461.88 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayRender/2048/GrayReuse-2        	      13	  13144648 ns/op	 638.18 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayRender/2048/GrayReuse-2        	      16	  11474093 ns/op	 731.09 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayRender/4096/Gray-2             	       4	  49804761 ns/op	 673.72 MB/s	16785472 B/op	       3 allocs/op
+BenchmarkDisplayRender/4096/Gray-2             	       3	  52008908 ns/op	 645.17 MB/s	16785472 B/op	       3 allocs/op
+BenchmarkDisplayRender/4096/Gray-2             	       4	  49280060 ns/op	 680.89 MB/s	16785472 B/op	       3 allocs/op
+BenchmarkDisplayRender/4096/RGBA-2             	       2	  84327476 ns/op	 397.91 MB/s	67117120 B/op	       3 allocs/op
+BenchmarkDisplayRender/4096/RGBA-2             	       2	  82688390 ns/op	 405.79 MB/s	67117120 B/op	       3 allocs/op
+BenchmarkDisplayRender/4096/RGBA-2             	       3	  80210627 ns/op	 418.33 MB/s	67117120 B/op	       3 allocs/op
+BenchmarkDisplayRender/4096/GrayReuse-2        	       4	  47809878 ns/op	 701.83 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayRender/4096/GrayReuse-2        	       4	  49023862 ns/op	 684.45 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayRender/4096/GrayReuse-2        	       3	  56145229 ns/op	 597.64 MB/s	    8192 B/op	       1 allocs/op
+BenchmarkDisplayWindowUpdate-2                 	     100	   2135612 ns/op	   66020 B/op	      25 allocs/op
+BenchmarkDisplayWindowUpdate-2                 	      96	   2012202 ns/op	   66022 B/op	      25 allocs/op
+BenchmarkDisplayWindowUpdate-2                 	     104	   1562903 ns/op	   66018 B/op	      25 allocs/op
+BenchmarkDisplayMultipleViews/1-2              	      60	   8816740 ns/op	 1056832 B/op	       3 allocs/op
+BenchmarkDisplayMultipleViews/1-2              	      55	   3379406 ns/op	 1056832 B/op	       3 allocs/op
+BenchmarkDisplayMultipleViews/1-2              	      56	   9658517 ns/op	 1056832 B/op	       3 allocs/op
+BenchmarkDisplayMultipleViews/4-2              	      18	  18970937 ns/op	 4227328 B/op	      12 allocs/op
+BenchmarkDisplayMultipleViews/4-2              	       9	  23757784 ns/op	 4227328 B/op	      12 allocs/op
+BenchmarkDisplayMultipleViews/4-2              	       9	  17182122 ns/op	 4227328 B/op	      12 allocs/op
+BenchmarkDisplaySeries-2                       	     135	   1311418 ns/op	  271208 B/op	      25 allocs/op
+BenchmarkDisplaySeries-2                       	     171	   1169911 ns/op	  271105 B/op	      25 allocs/op
+BenchmarkDisplaySeries-2                       	     211	    957635 ns/op	  271032 B/op	      25 allocs/op
+PASS
+ok  	dicomviewer/internal/viewport	17.504s
+
+# Aplicación RGB/RGBA con tablas y bucles de stride fijo; sustituye la sonda inicial de stride variable
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/viewport
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkDisplayApply/512/1bytes-2         	     295	    640063 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/512/1bytes-2         	     313	    634652 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/512/1bytes-2         	     313	   1163953 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/512/3bytes-2         	     176	    993267 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/512/3bytes-2         	     171	   1175427 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/512/3bytes-2         	     175	    980737 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/512/4bytes-2         	     196	    909804 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/512/4bytes-2         	     130	   1290962 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/512/4bytes-2         	     204	    840084 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/1024/1bytes-2        	      75	   3352510 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/1024/1bytes-2        	      80	   2255280 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/1024/1bytes-2        	      97	   3374440 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/1024/3bytes-2        	      44	   4008274 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/1024/3bytes-2        	      46	   3796367 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/1024/3bytes-2        	      54	   4399774 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/1024/4bytes-2        	      27	   5954328 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/1024/4bytes-2        	      50	   3396513 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/1024/4bytes-2        	      45	   3349060 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/2048/1bytes-2        	      16	  10201931 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/2048/1bytes-2        	      16	  10859746 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/2048/1bytes-2        	      14	  17748334 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/2048/3bytes-2        	       9	  17056719 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/2048/3bytes-2        	      12	  15439339 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/2048/3bytes-2        	       9	  17797125 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/2048/4bytes-2        	      10	  16055423 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/2048/4bytes-2        	       7	  23020198 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/2048/4bytes-2        	       7	  23433248 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/4096/1bytes-2        	       3	  57889263 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/4096/1bytes-2        	       3	  56649503 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/4096/1bytes-2        	       3	  57886475 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/4096/3bytes-2        	       2	 103130420 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/4096/3bytes-2        	       3	  69593540 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/4096/3bytes-2        	       3	  64364493 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/4096/4bytes-2        	       3	  57946834 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/4096/4bytes-2        	       3	  55500235 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDisplayApply/4096/4bytes-2        	       3	  62199181 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	dicomviewer/internal/viewport	7.144s

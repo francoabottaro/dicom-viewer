@@ -1,0 +1,43 @@
+Selecting previously unselected package dosfstools.
+(Reading database ... 15622 files and directories currently installed.)
+Preparing to unpack .../dosfstools_4.2-1_amd64.deb ...
+Unpacking dosfstools (4.2-1) ...
+Selecting previously unselected package unzip.
+Preparing to unpack .../unzip_6.0-28+deb12u1_amd64.deb ...
+Unpacking unzip (6.0-28+deb12u1) ...
+Setting up dosfstools (4.2-1) ...
+Setting up unzip (6.0-28+deb12u1) ...
+mkfs.fat 4.2 (2021-01-31)
+=== RUN   TestSourceDisappears
+--- PASS: TestSourceDisappears (0.05s)
+=== RUN   TestExportImport
+--- PASS: TestExportImport (0.06s)
+=== RUN   TestSelectionFileSet
+--- PASS: TestSelectionFileSet (0.02s)
+=== RUN   TestPartialConflictCancelAndRemove
+--- PASS: TestPartialConflictCancelAndRemove (0.01s)
+=== RUN   TestSourceReplacement
+--- PASS: TestSourceReplacement (0.01s)
+=== RUN   TestFATFileLimit
+--- PASS: TestFATFileLimit (0.00s)
+PASS
+=== RUN   TestFATSpaceDuringCopy
+=== RUN   TestFATSpaceDuringCopy/import
+=== RUN   TestFATSpaceDuringCopy/folder
+=== RUN   TestFATSpaceDuringCopy/zip
+--- PASS: TestFATSpaceDuringCopy (0.35s)
+    --- PASS: TestFATSpaceDuringCopy/import (0.19s)
+    --- PASS: TestFATSpaceDuringCopy/folder (0.06s)
+    --- PASS: TestFATSpaceDuringCopy/zip (0.10s)
+PASS
+=== RUN   TestFATReadOnlyStudy
+--- PASS: TestFATReadOnlyStudy (0.01s)
+PASS
+fsck.fat 4.2 (2021-01-31)
+/tmp/tmp.EWXIAACood/volumen.img: 8 files, 67636/258078 clusters
+=== RUN   TestFullVolume
+--- PASS: TestFullVolume (0.00s)
+PASS
+=== RUN   TestReadOnlySessionStorage
+--- PASS: TestReadOnlySessionStorage (0.01s)
+PASS

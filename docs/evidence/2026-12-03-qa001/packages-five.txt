@@ -1,0 +1,16 @@
+=== RUN   TestLocalPlatformPackages
+=== RUN   TestLocalPlatformPackages/windows-386
+=== RUN   TestLocalPlatformPackages/windows-amd64
+=== RUN   TestLocalPlatformPackages/linux-amd64
+=== RUN   TestLocalPlatformPackages/linux-386
+=== RUN   TestLocalPlatformPackages/linux-arm64
+--- PASS: TestLocalPlatformPackages (17.24s)
+    --- PASS: TestLocalPlatformPackages/windows-386 (4.38s)
+    --- PASS: TestLocalPlatformPackages/windows-amd64 (4.02s)
+    --- PASS: TestLocalPlatformPackages/linux-amd64 (5.06s)
+    --- PASS: TestLocalPlatformPackages/linux-386 (1.91s)
+    --- PASS: TestLocalPlatformPackages/linux-arm64 (1.87s)
+PASS
+ok  	dicomviewer/internal/transfer	17.297s
+ok  	dicomviewer/internal/transfer	2.990s
+ok  	dicomviewer/internal/transfer	5.207s

@@ -1,0 +1,105 @@
+/lab/build/opt001-artifacts/linux-amd64/dicom-viewer: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=3a95d7ba77964d40ab02348ad334ca1b0f225106, for GNU/Linux 3.2.0, stripped
+Dynamic section at offset 0x1586dc0 contains 27 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libwayland-client.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libGL.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000c (INIT)               0x403000
+ 0x000000000000000d (FINI)               0xdd5748
+ 0x0000000000000019 (INIT_ARRAY)         0x1985190
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x1985198
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x400438
+ 0x0000000000000005 (STRTAB)             0x401430
+ 0x0000000000000006 (SYMTAB)             0x400518
+ 0x000000000000000a (STRSZ)              2015 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x1987fe8
+ 0x0000000000000002 (PLTRELSZ)           3072 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x401f20
+ 0x0000000000000007 (RELA)               0x401e48
+ 0x0000000000000008 (RELASZ)             216 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0x401d58
+ 0x000000006fffffff (VERNEEDNUM)         2
+ 0x000000006ffffff0 (VERSYM)             0x401c10
+ 0x0000000000000000 (NULL)               0x0
+Version symbols section '.gnu.version' contains 161 entries:
+ Addr: 0x0000000000401c10  Offset: 0x00001c10  Link: 7 (.dynsym)
+  000:   0 (*local*)       2 (GLIBC_2.9)     3 (GLIBC_2.2.5)   1 (*global*)   
+  004:   4 (GLIBC_2.27)    5 (GLIBC_2.34)    3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  008:   6 (GLIBC_2.32)    1 (*global*)      3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  00c:   5 (GLIBC_2.34)    3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   5 (GLIBC_2.34) 
+  010:   3 (GLIBC_2.2.5)   7 (GLIBC_2.17)    1 (*global*)      8 (GLIBC_2.7)  
+  014:   1 (*global*)      3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  018:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   9 (GLIBC_2.3.4)
+  01c:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   6 (GLIBC_2.32)    3 (GLIBC_2.2.5)
+  020:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  024:   3 (GLIBC_2.2.5)   a (GLIBC_2.2.5)   b (GLIBC_2.4)     3 (GLIBC_2.2.5)
+  028:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   5 (GLIBC_2.34)    3 (GLIBC_2.2.5)
+  02c:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  030:   1 (*global*)      3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   5 (GLIBC_2.34) 
+  034:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  038:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  03c:   3 (GLIBC_2.2.5)   5 (GLIBC_2.34)    5 (GLIBC_2.34)    3 (GLIBC_2.2.5)
+  040:   3 (GLIBC_2.2.5)   1 (*global*)      8 (GLIBC_2.7)     3 (GLIBC_2.2.5)
+  044:   2 (GLIBC_2.9)     3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  048:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)   
+  04c:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  050:   5 (GLIBC_2.34)    3 (GLIBC_2.2.5)   5 (GLIBC_2.34)    b (GLIBC_2.4)  
+  054:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  058:   5 (GLIBC_2.34)    c (GLIBC_2.3.2)   3 (GLIBC_2.2.5)   1 (*global*)   
+  05c:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  060:   3 (GLIBC_2.2.5)   b (GLIBC_2.4)     3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  064:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   a (GLIBC_2.2.5)   1 (*global*)   
+  068:   3 (GLIBC_2.2.5)   5 (GLIBC_2.34)    3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  06c:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   d (GLIBC_2.8)     3 (GLIBC_2.2.5)
+  070:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   d (GLIBC_2.8)     3 (GLIBC_2.2.5)
+  074:   3 (GLIBC_2.2.5)   5 (GLIBC_2.34)    3 (GLIBC_2.2.5)   c (GLIBC_2.3.2)
+  078:   a (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   e (GLIBC_2.14) 
+  07c:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  080:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   1 (*global*)   
+  084:   5 (GLIBC_2.34)    3 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)   
+  088:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  08c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  090:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  094:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  098:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  09c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0a0:   1 (*global*)   
+
+Version needs section '.gnu.version_r' contains 2 entries:
+ Addr: 0x0000000000401d58  Offset: 0x00001d58  Link: 8 (.dynstr)
+  000000: Version: 1  File: libm.so.6  Cnt: 2
+  0x0010:   Name: GLIBC_2.2.5  Flags: none  Version: 10
+  0x0020:   Name: GLIBC_2.27  Flags: none  Version: 4
+  0x0030: Version: 1  File: libc.so.6  Cnt: 11
+  0x0040:   Name: GLIBC_2.14  Flags: none  Version: 14
+  0x0050:   Name: GLIBC_2.8  Flags: none  Version: 13
+  0x0060:   Name: GLIBC_2.3.2  Flags: none  Version: 12
+  0x0070:   Name: GLIBC_2.4  Flags: none  Version: 11
+  0x0080:   Name: GLIBC_2.3.4  Flags: none  Version: 9
+  0x0090:   Name: GLIBC_2.7  Flags: none  Version: 8
+  0x00a0:   Name: GLIBC_2.17  Flags: none  Version: 7
+  0x00b0:   Name: GLIBC_2.32  Flags: none  Version: 6
+  0x00c0:   Name: GLIBC_2.34  Flags: none  Version: 5
+  0x00d0:   Name: GLIBC_2.2.5  Flags: none  Version: 3
+  0x00e0:   Name: GLIBC_2.9  Flags: none  Version: 2
+/lab/build/opt001-artifacts/windows-386/dicom-viewer.exe: PE32 executable (GUI) Intel 80386 (stripped to external PDB), for MS Windows, 11 sections
+GDI32.dll
+KERNEL32.dll
+msvcrt.dll
+OPENGL32.DLL
+SHELL32.dll
+USER32.dll
+/lab/build/opt001-artifacts/windows-amd64/dicom-viewer.exe: PE32+ executable (GUI) x86-64 (stripped to external PDB), for MS Windows, 12 sections
+GDI32.dll
+KERNEL32.dll
+msvcrt.dll
+OPENGL32.dll
+SHELL32.dll
+USER32.dll

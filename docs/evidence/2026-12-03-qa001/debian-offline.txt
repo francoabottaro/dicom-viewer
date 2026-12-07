@@ -1,0 +1,3 @@
+UID=1000 Debian=12.15
+1440 1000
+Fantoma NATIVE8 verificado en viewport: [0, 0, 20, 64, 143, 144, 236, 255]

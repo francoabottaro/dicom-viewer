@@ -1,0 +1,47 @@
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/transfer
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkSourceDecode/temporary-cache=false-2         	       9	  38205841 ns/op	 471.15 MB/s	18273832 B/op	     825 allocs/op
+BenchmarkSourceDecode/temporary-cache=false-2         	       6	  54686239 ns/op	 329.17 MB/s	18283888 B/op	     827 allocs/op
+BenchmarkSourceDecode/temporary-cache=false-2         	       8	  40715524 ns/op	 442.11 MB/s	18280207 B/op	     827 allocs/op
+BenchmarkSourceDecode/temporary-cache=true-2          	      30	  12035770 ns/op	1495.61 MB/s	18122713 B/op	     675 allocs/op
+BenchmarkSourceDecode/temporary-cache=true-2          	      39	   9651319 ns/op	1865.11 MB/s	18121179 B/op	     674 allocs/op
+BenchmarkSourceDecode/temporary-cache=true-2          	      33	  11143362 ns/op	1615.38 MB/s	18122285 B/op	     675 allocs/op
+BenchmarkExportZIP/Sin_compresión-2                   	     655	    501899 ns/op	   3.15 MB/s	  138935 B/op	    1254 allocs/op
+BenchmarkExportZIP/Sin_compresión-2                   	    1052	    369524 ns/op	   4.28 MB/s	  138935 B/op	    1254 allocs/op
+BenchmarkExportZIP/Sin_compresión-2                   	     871	    387211 ns/op	   4.08 MB/s	  138936 B/op	    1254 allocs/op
+BenchmarkExportZIP/Rápida-2                           	     277	   1515285 ns/op	   1.04 MB/s	 1772691 B/op	    1281 allocs/op
+BenchmarkExportZIP/Rápida-2                           	     204	   2068560 ns/op	   0.76 MB/s	 1771746 B/op	    1281 allocs/op
+BenchmarkExportZIP/Rápida-2                           	     205	   1806401 ns/op	   0.87 MB/s	 1769971 B/op	    1280 allocs/op
+BenchmarkExportZIP/Normal-2                           	     212	   1652025 ns/op	   0.96 MB/s	 2297348 B/op	    1281 allocs/op
+BenchmarkExportZIP/Normal-2                           	     250	   1516509 ns/op	   1.04 MB/s	 2298727 B/op	    1282 allocs/op
+BenchmarkExportZIP/Normal-2                           	     159	   2270957 ns/op	   0.70 MB/s	 2298508 B/op	    1282 allocs/op
+BenchmarkImportFolder-2                               	     651	    636744 ns/op	   2.48 MB/s	  132544 B/op	    1259 allocs/op
+BenchmarkImportFolder-2                               	     686	    515158 ns/op	   3.07 MB/s	  132589 B/op	    1259 allocs/op
+BenchmarkImportFolder-2                               	     265	   1261926 ns/op	   1.25 MB/s	  132648 B/op	    1259 allocs/op
+PASS
+ok  	dicomviewer/internal/transfer	6.737s
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/archive
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkOpenZIP-2   	   27387	      7632 ns/op	    6464 B/op	      36 allocs/op
+PASS
+ok  	dicomviewer/internal/archive	0.216s
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/cache
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkCacheAccess-2   	14964298	        16.50 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	dicomviewer/internal/cache	0.252s
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/filesystem
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkDirectoryScan/0-2 	   13332	     18106 ns/op	    1363 B/op	      28 allocs/op
+BenchmarkDirectoryScan/100-2         	      20	  11944913 ns/op	 2843448 B/op	   52770 allocs/op
+BenchmarkDirectoryScan/1000-2        	       2	 105323850 ns/op	29235368 B/op	  527301 allocs/op
+PASS
+ok  	dicomviewer/internal/filesystem	0.891s

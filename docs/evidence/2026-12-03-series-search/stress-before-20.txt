@@ -1,0 +1,20 @@
+stage=ready cycle=0 seconds=4.799 rss_KiB=339492 peak_KiB=339492 pss_KiB=295848 graphics_pss_KiB=34865 binary_pss_KiB=27020 anon_pss_KiB=231732 other_pss_KiB=2231
+stage=active cycle=10 seconds=30.575 rss_KiB=378204 peak_KiB=378204 pss_KiB=334560 graphics_pss_KiB=34865 binary_pss_KiB=27068 anon_pss_KiB=270396 other_pss_KiB=2231
+stage=active cycle=20 seconds=58.828 rss_KiB=386692 peak_KiB=386692 pss_KiB=343048 graphics_pss_KiB=34865 binary_pss_KiB=26972 anon_pss_KiB=278980 other_pss_KiB=2231
+stage=idle cycle=20 seconds=62.043 rss_KiB=386692 peak_KiB=386692 pss_KiB=343048 graphics_pss_KiB=34865 binary_pss_KiB=26972 anon_pss_KiB=278980 other_pss_KiB=2231
+idle_ticks_over_3s=2
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-series-stress.service cpu.max
+max 100000
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-series-stress.service memory.max
+2147483648
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-series-stress.service memory.peak
+463056896
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-series-stress.service memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+exit=0

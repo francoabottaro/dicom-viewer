@@ -1,0 +1,11 @@
+{
+  "recorded": "2026-12-02T18:06:36.425479-03:00",
+  "system": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+  "cpu": "Intel Pentium Gold G6405, 2 cores / 4 threads",
+  "go": "1.27.4",
+  "fyne": "2.8.3",
+  "display": "private Xvfb 1440x1000x24, FYNE_SCALE=1, 960x640 clinical client",
+  "scope": "Linux amd64 / Mesa software; Windows386 functional tests under Wine11.21; no new native Windows/macOS evidence",
+  "baseline_source_sha256": "9058c26a514121b9157852844a634a3c3fc0c246a8be9fd1a7177c46b3785f3f",
+  "final_source_sha256": "b737af582b69bc9ca48c26460d407ca2caddf4d19a4b1b69574a96456bfcef95"
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "source_sha256": "b737af582b69bc9ca48c26460d407ca2caddf4d19a4b1b69574a96456bfcef95",
+  "builds": {
+    "linux-amd64": {
+      "version": 1,
+      "target": "linux-amd64",
+      "source_sha256": "b737af582b69bc9ca48c26460d407ca2caddf4d19a4b1b69574a96456bfcef95",
+      "files": {
+        "linux-amd64/dicom-viewer": "a77a3e1124048e9457b7481c647edb8b8d3a22d577ec358ac57c9edf57a962a9"
+      }
+    },
+    "windows-386": {
+      "version": 1,
+      "target": "windows-386",
+      "source_sha256": "b737af582b69bc9ca48c26460d407ca2caddf4d19a4b1b69574a96456bfcef95",
+      "files": {
+        "windows-386/dicom-viewer.exe": "a9515ec7f439484bec44bc410dffeb532660a6eee7a084289ed4ca740b70dfdf"
+      }
+    },
+    "windows-amd64": {
+      "version": 1,
+      "target": "windows-amd64",
+      "source_sha256": "b737af582b69bc9ca48c26460d407ca2caddf4d19a4b1b69574a96456bfcef95",
+      "files": {
+        "windows-amd64/dicom-viewer.exe": "72c8a2524cdefdaecfb09826381ff0233eba78eb3120d779745245f52da5485f"
+      }
+    }
+  },
+  "files": {
+    "packages/dicom-viewer-linux-amd64": "a77a3e1124048e9457b7481c647edb8b8d3a22d577ec358ac57c9edf57a962a9",
+    "packages/dicom-viewer-windows-386.exe": "a9515ec7f439484bec44bc410dffeb532660a6eee7a084289ed4ca740b70dfdf",
+    "packages/dicom-viewer-windows-amd64.exe": "72c8a2524cdefdaecfb09826381ff0233eba78eb3120d779745245f52da5485f"
+  }
+}

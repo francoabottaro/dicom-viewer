@@ -1,0 +1,5 @@
+--- FAIL: TestPortablePackage (0.83s)
+    transfer_test.go:252: El destino debe tener un nombre nuevo
+FAIL
+FAIL	dicomviewer/internal/transfer	0.849s
+FAIL

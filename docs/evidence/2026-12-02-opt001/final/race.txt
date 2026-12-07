@@ -1,0 +1,11 @@
+ok  	dicomviewer/internal/session	1.153s
+ok  	dicomviewer/internal/config	1.200s
+?   	dicomviewer/internal/ui	[no test files]
+ok  	dicomviewer/internal/ui/browser	2.004s
+?   	dicomviewer/internal/ui/components	[no test files]
+ok  	dicomviewer/internal/ui/desktop	71.347s
+?   	dicomviewer/internal/ui/mprview	[no test files]
+?   	dicomviewer/internal/ui/picker	[no test files]
+?   	dicomviewer/internal/ui/theme	[no test files]
+ok  	dicomviewer/internal/ui/viewer	1.395s
+ok  	dicomviewer/internal/ui/welcome	4.109s

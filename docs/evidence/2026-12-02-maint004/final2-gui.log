@@ -1,0 +1,29 @@
+stage=ready cycle=0 seconds=4.315 rss_KiB=330680 peak_KiB=330680 pss_KiB=287280 graphics_pss_KiB=34809 binary_pss_KiB=26740 anon_pss_KiB=223536 other_pss_KiB=2195
+stage=idle cycle=2 seconds=11.836 rss_KiB=367816 peak_KiB=367816 pss_KiB=324416 graphics_pss_KiB=34809 binary_pss_KiB=26868 anon_pss_KiB=260544 other_pss_KiB=2195
+idle_ticks_over_3s=60
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-maint004-final2.service cpu.max
+max 100000
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-maint004-final2.service memory.max
+max
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-maint004-final2.service memory.peak
+426491904
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-maint004-final2.service memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+Fantoma NATIVE8 verificado en viewport: [0, 0, 20, 64, 143, 144, 236, 255]
+Traceback (most recent call last):
+  File "/ruta-local/scripts/qa/run_gui.py", line 88, in <module>
+    main()
+    ~~~~^^
+  File "/ruta-local/scripts/qa/run_gui.py", line 66, in main
+    wait_for(displayed,process,'NATIVE8 in clinical viewport',seconds=45,interval=.2)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ruta-local/scripts/qa/desktop.py", line 28, in wait_for
+    raise TimeoutError(description)
+TimeoutError: NATIVE8 in clinical viewport
+FINAL_GUI_EXIT=1

@@ -1,0 +1,5 @@
+--- FAIL: TestSeriesCardKeepsPlaceholderOnStyleChange (0.02s)
+    bench_test.go:118: unchanged placeholder was decoded 3 times
+FAIL
+FAIL	dicomviewer/internal/ui/browser	0.037s
+FAIL

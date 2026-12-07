@@ -1,0 +1,44 @@
+[
+  {
+    "MappedMS": 334.27365199895576,
+    "FirstDisplayedMS": 1081.968254999083,
+    "NavigationMedianMS": 75.77295799910644,
+    "NavigationMaxMS": 132.97169500037853,
+    "IdleCPUOneCorePercent": 0.6666253287858419,
+    "Samples": 20,
+    "RSSKiB": 225104,
+    "PeakRSSKiB": 225104,
+    "ContinuityChecked": true,
+    "ContinuitySamples": 535,
+    "Source": "native",
+    "Run": 1
+  },
+  {
+    "MappedMS": 344.36248800011526,
+    "FirstDisplayedMS": 959.1740040013974,
+    "NavigationMedianMS": 82.04441500038229,
+    "NavigationMaxMS": 176.8038379996142,
+    "IdleCPUOneCorePercent": 0.3333085542865161,
+    "Samples": 20,
+    "RSSKiB": 224748,
+    "PeakRSSKiB": 226356,
+    "ContinuityChecked": true,
+    "ContinuitySamples": 593,
+    "Source": "Store",
+    "Run": 1
+  },
+  {
+    "MappedMS": 364.5258160013327,
+    "FirstDisplayedMS": 953.8706510011252,
+    "NavigationMedianMS": 67.87820899990038,
+    "NavigationMaxMS": 198.1716480004252,
+    "IdleCPUOneCorePercent": 0.666500118062262,
+    "Samples": 20,
+    "RSSKiB": 224960,
+    "PeakRSSKiB": 224960,
+    "ContinuityChecked": true,
+    "ContinuitySamples": 513,
+    "Source": "Deflate",
+    "Run": 1
+  }
+]

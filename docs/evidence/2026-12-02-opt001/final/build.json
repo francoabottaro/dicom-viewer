@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "target": "linux-amd64",
+  "source_sha256": "b737af582b69bc9ca48c26460d407ca2caddf4d19a4b1b69574a96456bfcef95",
+  "files": {
+    "linux-amd64/dicom-viewer": "a77a3e1124048e9457b7481c647edb8b8d3a22d577ec358ac57c9edf57a962a9"
+  }
+}

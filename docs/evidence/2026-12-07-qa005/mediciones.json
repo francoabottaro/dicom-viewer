@@ -1,0 +1,131 @@
+{
+  "package": {
+    "version": "4.8.1-1",
+    "arch": "x86_64",
+    "bytes": 58396203,
+    "sha256": "584f8276a3f6600102c11feab1055a73255e4da673134829ef66396023350b56",
+    "bundled_java": "27.0.1.1"
+  },
+  "study": {
+    "studies": 1,
+    "series": 9,
+    "objects": 1164,
+    "bytes": 615342166,
+    "counts": [
+      361,
+      361,
+      91,
+      68,
+      68,
+      67,
+      50,
+      49,
+      49
+    ],
+    "syntax": {
+      "Explicit VR Little Endian": 1164
+    },
+    "matrices": {
+      "512×512": 1164
+    },
+    "invalid": 0
+  },
+  "runs": [
+    {
+      "mode": "rpm",
+      "run": 1,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 12593.3,
+      "image_ms": 20946.4,
+      "rss_kib": 2710344,
+      "peak_kib": 2710344,
+      "cpu_pct_one_core": 1.0,
+      "wheel_count": 10,
+      "wheel_median_ms": 149.2,
+      "wheel_max_ms": 366.6
+    },
+    {
+      "mode": "go",
+      "run": 2,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 843.3,
+      "image_ms": 1790.7,
+      "rss_kib": 240956,
+      "peak_kib": 240956,
+      "cpu_pct_one_core": 0.67,
+      "wheel_count": 10,
+      "wheel_median_ms": 81.4,
+      "wheel_max_ms": 134.3
+    },
+    {
+      "mode": "go",
+      "run": 3,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 459.4,
+      "image_ms": 1222.2,
+      "rss_kib": 242420,
+      "peak_kib": 242420,
+      "cpu_pct_one_core": 0.67,
+      "wheel_count": 10,
+      "wheel_median_ms": 135.6,
+      "wheel_max_ms": 318.6
+    },
+    {
+      "mode": "rpm",
+      "run": 4,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 13578.2,
+      "image_ms": 23725.5,
+      "rss_kib": 2742484,
+      "peak_kib": 2742484,
+      "cpu_pct_one_core": 0.0,
+      "wheel_count": 10,
+      "wheel_median_ms": 108.3,
+      "wheel_max_ms": 207.9
+    },
+    {
+      "mode": "rpm",
+      "run": 5,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 11278.3,
+      "image_ms": 19499.2,
+      "rss_kib": 1559316,
+      "peak_kib": 1559316,
+      "cpu_pct_one_core": 0.67,
+      "wheel_count": 10,
+      "wheel_median_ms": 78.5,
+      "wheel_max_ms": 217.2
+    },
+    {
+      "mode": "go",
+      "run": 6,
+      "client": [
+        960,
+        640
+      ],
+      "mapped_ms": 466.4,
+      "image_ms": 1188.3,
+      "rss_kib": 239072,
+      "peak_kib": 239072,
+      "cpu_pct_one_core": 0.67,
+      "wheel_count": 10,
+      "wheel_median_ms": 70.7,
+      "wheel_max_ms": 77.5
+    }
+  ]
+}

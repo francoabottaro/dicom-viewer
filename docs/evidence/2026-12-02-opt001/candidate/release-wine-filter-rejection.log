@@ -1,0 +1,10 @@
+16 salidas conocidas actualizadas atómicamente por archivo; estudios/configuración intactos. Copias anteriores conservadas.
+examples/Visor-Linux-x64-fantoma.zip: OK
+examples/Visor-Windows-x86-fantoma.zip: OK
+linux-amd64/dicom-viewer: OK
+packages/dicom-viewer-linux-amd64: OK
+packages/dicom-viewer-windows-386.exe: OK
+packages/dicom-viewer-windows-amd64.exe: OK
+windows-386/dicom-viewer.exe: OK
+windows-amd64/dicom-viewer.exe: OK
+RELEASE_FINAL_EXIT=1

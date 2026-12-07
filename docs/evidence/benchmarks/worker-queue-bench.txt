@@ -1,0 +1,36 @@
+REQ-017/019/020/023/050, RES-001. Fedora45 Linux amd64, Go1.27.4, Pentium G6405, 15.4GiB.
+Command (before/after, three repetitions): GOMAXPROCS=2 go test -tags ci ./internal/ui -run ^$ -bench ^BenchmarkWorkerForegroundReplacement$ -benchmem -benchtime=200ms -count=3
+Reported benchmark parallelism suffix: -4 (as reported by Go; no fixed scheduling guarantee). Interactive host, no isolated CPU guarantee. Queue only, no decode/render/GPU.
+
+BEFORE
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/ui
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkWorkerForegroundReplacement-4   	  189850	      2088 ns/op	     592 B/op	       4 allocs/op
+BenchmarkWorkerForegroundReplacement-4   	  134080	      2403 ns/op	     592 B/op	       4 allocs/op
+BenchmarkWorkerForegroundReplacement-4   	  197811	      1872 ns/op	     592 B/op	       4 allocs/op
+PASS
+ok  	dicomviewer/internal/ui	1.197s
+
+AFTER (exploratory; possible overlap with compilation/race; timing excluded from comparison)
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/ui
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkWorkerForegroundReplacement-4   	  828688	       436.1 ns/op	      96 B/op	       2 allocs/op
+BenchmarkWorkerForegroundReplacement-4   	  642122	       459.5 ns/op	      96 B/op	       2 allocs/op
+BenchmarkWorkerForegroundReplacement-4   	  744807	       543.2 ns/op	      96 B/op	       2 allocs/op
+PASS
+ok  	dicomviewer/internal/ui	1.102s
+
+AFTER (final, no task-owned tests/builds running)
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/ui
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkWorkerForegroundReplacement-4   	  774877	       306.9 ns/op	      96 B/op	       2 allocs/op
+BenchmarkWorkerForegroundReplacement-4   	  698690	       302.7 ns/op	      96 B/op	       2 allocs/op
+BenchmarkWorkerForegroundReplacement-4   	  970836	       459.4 ns/op	      96 B/op	       2 allocs/op
+PASS
+ok  	dicomviewer/internal/ui	0.924s

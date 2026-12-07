@@ -1,0 +1,36 @@
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/ui/desktop
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkReviewNextSeries/100-4         	     705	    315701 ns/op	  363891 B/op	    1588 allocs/op
+BenchmarkReviewNextSeries/100-4         	     759	    319410 ns/op	  363880 B/op	    1588 allocs/op
+BenchmarkReviewNextSeries/100-4         	     835	    313615 ns/op	  363884 B/op	    1588 allocs/op
+BenchmarkReviewNextSeries/100-4         	     729	    314014 ns/op	  363883 B/op	    1588 allocs/op
+BenchmarkReviewNextSeries/100-4         	     718	    458102 ns/op	  363882 B/op	    1588 allocs/op
+BenchmarkReviewNextSeries/1000-4        	      67	   3687042 ns/op	 4031460 B/op	   15716 allocs/op
+BenchmarkReviewNextSeries/1000-4        	      67	   3289870 ns/op	 4031450 B/op	   15716 allocs/op
+BenchmarkReviewNextSeries/1000-4        	      75	   3168138 ns/op	 4031419 B/op	   15716 allocs/op
+BenchmarkReviewNextSeries/1000-4        	      68	   3409393 ns/op	 4031434 B/op	   15716 allocs/op
+BenchmarkReviewNextSeries/1000-4        	      61	   3311838 ns/op	 4031429 B/op	   15716 allocs/op
+BenchmarkReviewNextSeries/10000-4       	       5	  46494090 ns/op	56100721 B/op	  156512 allocs/op
+BenchmarkReviewNextSeries/10000-4       	       6	  50833269 ns/op	56100632 B/op	  156510 allocs/op
+BenchmarkReviewNextSeries/10000-4       	       4	  50844653 ns/op	56100998 B/op	  156514 allocs/op
+BenchmarkReviewNextSeries/10000-4       	       5	  43637451 ns/op	56100777 B/op	  156511 allocs/op
+BenchmarkReviewNextSeries/10000-4       	       5	  45308046 ns/op	56100918 B/op	  156514 allocs/op
+BenchmarkReviewBuildSeries/100-4        	     805	    304494 ns/op	  359279 B/op	    1391 allocs/op
+BenchmarkReviewBuildSeries/100-4        	     811	    301472 ns/op	  359273 B/op	    1391 allocs/op
+BenchmarkReviewBuildSeries/100-4        	     757	    334595 ns/op	  359276 B/op	    1391 allocs/op
+BenchmarkReviewBuildSeries/100-4        	     640	    324287 ns/op	  359273 B/op	    1391 allocs/op
+BenchmarkReviewBuildSeries/100-4        	     751	    422819 ns/op	  359268 B/op	    1391 allocs/op
+BenchmarkReviewBuildSeries/1000-4       	      70	   3281203 ns/op	 3983596 B/op	   13719 allocs/op
+BenchmarkReviewBuildSeries/1000-4       	      76	   3142541 ns/op	 3983638 B/op	   13719 allocs/op
+BenchmarkReviewBuildSeries/1000-4       	      74	   3223089 ns/op	 3983617 B/op	   13719 allocs/op
+BenchmarkReviewBuildSeries/1000-4       	      68	   3109084 ns/op	 3983600 B/op	   13719 allocs/op
+BenchmarkReviewBuildSeries/1000-4       	      64	   3234869 ns/op	 3983635 B/op	   13719 allocs/op
+BenchmarkReviewBuildSeries/10000-4      	       5	  40823194 ns/op	55620932 B/op	  136514 allocs/op
+BenchmarkReviewBuildSeries/10000-4      	       6	  47010221 ns/op	55621010 B/op	  136516 allocs/op
+BenchmarkReviewBuildSeries/10000-4      	       4	  53037138 ns/op	55620998 B/op	  136518 allocs/op
+BenchmarkReviewBuildSeries/10000-4      	       6	  40314424 ns/op	55620941 B/op	  136515 allocs/op
+BenchmarkReviewBuildSeries/10000-4      	       6	  40673698 ns/op	55620978 B/op	  136516 allocs/op
+PASS
+ok  	dicomviewer/internal/ui/desktop	7.373s

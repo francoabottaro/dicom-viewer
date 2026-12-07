@@ -1,0 +1,27 @@
+?   	dicomviewer/assets	[no test files]
+?   	dicomviewer/cmd/viewer	[no test files]
+ok  	dicomviewer/internal/archive	0.021s
+ok  	dicomviewer/internal/cache	0.033s
+ok  	dicomviewer/internal/config	0.094s
+ok  	dicomviewer/internal/dicom	0.119s
+ok  	dicomviewer/internal/filesystem	0.109s
+ok  	dicomviewer/internal/help	0.132s
+ok  	dicomviewer/internal/i18n	0.014s
+ok  	dicomviewer/internal/imaging	0.027s
+ok  	dicomviewer/internal/measurement	0.003s
+ok  	dicomviewer/internal/mpr	1.128s
+ok  	dicomviewer/internal/platform	0.004s
+ok  	dicomviewer/internal/presets	0.017s
+ok  	dicomviewer/internal/session	0.014s
+ok  	dicomviewer/internal/source	0.023s
+ok  	dicomviewer/internal/transfer	0.430s
+?   	dicomviewer/internal/ui	[no test files]
+ok  	dicomviewer/internal/ui/browser	0.379s
+?   	dicomviewer/internal/ui/components	[no test files]
+ok  	dicomviewer/internal/ui/desktop	7.375s
+ok  	dicomviewer/internal/ui/mprview	0.008s
+?   	dicomviewer/internal/ui/picker	[no test files]
+?   	dicomviewer/internal/ui/theme	[no test files]
+ok  	dicomviewer/internal/ui/viewer	0.120s
+ok  	dicomviewer/internal/ui/welcome	0.383s
+ok  	dicomviewer/internal/viewport	0.021s

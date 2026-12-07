@@ -1,0 +1,18 @@
+goos: linux
+goarch: amd64
+pkg: dicomviewer/internal/mpr
+cpu: Intel(R) Pentium(R) Gold G6405 CPU @ 4.10GHz
+BenchmarkVolume/build-2         	      27	  11793458 ns/op	2845.17 MB/s	33982945 B/op	    6022 allocs/op
+BenchmarkVolume/build-2         	      26	  12656331 ns/op	2651.20 MB/s	33982966 B/op	    6022 allocs/op
+BenchmarkVolume/build-2         	      28	  12867028 ns/op	2607.78 MB/s	33982953 B/op	    6022 allocs/op
+BenchmarkVolume/AXIAL-2         	    2712	    120144 ns/op	4363.82 MB/s	  524688 B/op	      15 allocs/op
+BenchmarkVolume/AXIAL-2         	    3375	    105075 ns/op	4989.66 MB/s	  524688 B/op	      15 allocs/op
+BenchmarkVolume/AXIAL-2         	    3889	     83466 ns/op	6281.45 MB/s	  524688 B/op	      15 allocs/op
+BenchmarkVolume/CORONAL-2       	   10000	     32875 ns/op	1993.51 MB/s	   65952 B/op	      18 allocs/op
+BenchmarkVolume/CORONAL-2       	   18338	     18193 ns/op	3602.36 MB/s	   65952 B/op	      18 allocs/op
+BenchmarkVolume/CORONAL-2       	   24838	     13527 ns/op	4844.67 MB/s	   65952 B/op	      18 allocs/op
+BenchmarkVolume/SAGITAL-2       	     514	    775717 ns/op	  84.48 MB/s	   65952 B/op	      18 allocs/op
+BenchmarkVolume/SAGITAL-2       	     415	    920292 ns/op	  71.21 MB/s	   65952 B/op	      18 allocs/op
+BenchmarkVolume/SAGITAL-2       	     466	    808698 ns/op	  81.04 MB/s	   65952 B/op	      18 allocs/op
+PASS
+ok  	dicomviewer/internal/mpr	4.235s

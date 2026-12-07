@@ -1,0 +1,186 @@
+{
+  "baseline": {
+    "catalog": {
+      "NextSeries/100": {
+        "ns_op": 315701.0,
+        "bytes_op": 363883.0,
+        "allocs_op": 1588.0
+      },
+      "NextSeries/1000": {
+        "ns_op": 3311838.0,
+        "bytes_op": 4031434.0,
+        "allocs_op": 15716.0
+      },
+      "NextSeries/10000": {
+        "ns_op": 46494090.0,
+        "bytes_op": 56100777.0,
+        "allocs_op": 156512.0
+      },
+      "BuildSeries/100": {
+        "ns_op": 324287.0,
+        "bytes_op": 359273.0,
+        "allocs_op": 1391.0
+      },
+      "BuildSeries/1000": {
+        "ns_op": 3223089.0,
+        "bytes_op": 3983617.0,
+        "allocs_op": 13719.0
+      },
+      "BuildSeries/10000": {
+        "ns_op": 40823194.0,
+        "bytes_op": 55620978.0,
+        "allocs_op": 136516.0
+      }
+    },
+    "navigation": {
+      "native": {
+        "NavigationMedianMS": 84.69095349937561,
+        "FirstDisplayedMS": 923.6834190014633,
+        "RSSKiB": 222600.0,
+        "PeakRSSKiB": 222600.0
+      },
+      "Store": {
+        "NavigationMedianMS": 116.73031199825346,
+        "FirstDisplayedMS": 1392.5857240028563,
+        "RSSKiB": 222724.0,
+        "PeakRSSKiB": 222748.0
+      },
+      "Deflate": {
+        "NavigationMedianMS": 90.1702600021963,
+        "FirstDisplayedMS": 1093.9758010063088,
+        "RSSKiB": 222912.0,
+        "PeakRSSKiB": 223244.0
+      }
+    },
+    "startup": {
+      "0/empty": {
+        "mapped_ms": 280.0,
+        "painted_ms": 334.5,
+        "rss_kib": 172680.0,
+        "peak_kib": 172680.0
+      },
+      "100/cold": {
+        "mapped_ms": 210.9,
+        "painted_ms": 1321.1,
+        "selected_ms": 1861.2,
+        "rss_kib": 212596.0,
+        "peak_kib": 212596.0
+      },
+      "100/warm": {
+        "mapped_ms": 187.7,
+        "painted_ms": 1373.1,
+        "selected_ms": 1855.7,
+        "rss_kib": 206352.0,
+        "peak_kib": 206352.0
+      },
+      "1000/cold": {
+        "mapped_ms": 333.9,
+        "painted_ms": 1457.5,
+        "selected_ms": 3902.9,
+        "rss_kib": 221324.0,
+        "peak_kib": 221324.0
+      },
+      "1000/warm": {
+        "mapped_ms": 203.6,
+        "painted_ms": 1523.8,
+        "selected_ms": 3754.9,
+        "rss_kib": 220952.0,
+        "peak_kib": 224180.0
+      }
+    }
+  },
+  "final": {
+    "catalog": {
+      "NextSeries/100": {
+        "ns_op": 466.1,
+        "bytes_op": 48.0,
+        "allocs_op": 2.0
+      },
+      "NextSeries/1000": {
+        "ns_op": 552.9,
+        "bytes_op": 52.0,
+        "allocs_op": 2.0
+      },
+      "NextSeries/10000": {
+        "ns_op": 526.7,
+        "bytes_op": 87.0,
+        "allocs_op": 2.0
+      },
+      "BuildSeries/100": {
+        "ns_op": 278965.0,
+        "bytes_op": 144007.0,
+        "allocs_op": 1387.0
+      },
+      "BuildSeries/1000": {
+        "ns_op": 2759141.0,
+        "bytes_op": 1398829.0,
+        "allocs_op": 13709.0
+      },
+      "BuildSeries/10000": {
+        "ns_op": 27663453.0,
+        "bytes_op": 13959526.0,
+        "allocs_op": 136491.0
+      }
+    },
+    "navigation": {
+      "native": {
+        "NavigationMedianMS": 66.84246899749269,
+        "FirstDisplayedMS": 963.1961529958062,
+        "RSSKiB": 221508.0,
+        "PeakRSSKiB": 221508.0
+      },
+      "Store": {
+        "NavigationMedianMS": 65.91920649952954,
+        "FirstDisplayedMS": 935.9579250012757,
+        "RSSKiB": 222768.0,
+        "PeakRSSKiB": 222768.0
+      },
+      "Deflate": {
+        "NavigationMedianMS": 67.82329300040146,
+        "FirstDisplayedMS": 893.9130700018723,
+        "RSSKiB": 223552.0,
+        "PeakRSSKiB": 223552.0
+      }
+    },
+    "startup": {
+      "0/empty": {
+        "mapped_ms": 180.7,
+        "painted_ms": 229.9,
+        "rss_kib": 183084.0,
+        "peak_kib": 183084.0
+      },
+      "100/cold": {
+        "mapped_ms": 238.9,
+        "painted_ms": 1389.4,
+        "selected_ms": 1732.7,
+        "rss_kib": 205724.0,
+        "peak_kib": 205724.0
+      },
+      "100/warm": {
+        "mapped_ms": 308.6,
+        "painted_ms": 1563.7,
+        "selected_ms": 2159.6,
+        "rss_kib": 210616.0,
+        "peak_kib": 210616.0
+      },
+      "1000/cold": {
+        "mapped_ms": 280.8,
+        "painted_ms": 1471.4,
+        "selected_ms": 2839.4,
+        "rss_kib": 221772.0,
+        "peak_kib": 221772.0
+      },
+      "1000/warm": {
+        "mapped_ms": 173.9,
+        "painted_ms": 1339.3,
+        "selected_ms": 2555.8,
+        "rss_kib": 220816.0,
+        "peak_kib": 220816.0
+      }
+    }
+  },
+  "continuity": {
+    "transitions": 60,
+    "samples": 1355
+  }
+}

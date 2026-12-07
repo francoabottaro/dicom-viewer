@@ -1,0 +1,110 @@
+[
+  {
+    "MappedMS": 400.9110420010984,
+    "FirstDisplayedMS": 1024.4596140037174,
+    "NavigationMedianMS": 84.69095349937561,
+    "NavigationMaxMS": 255.7851399978972,
+    "IdleCPUOneCorePercent": 0.6666123408717086,
+    "Samples": 20,
+    "RSSKiB": 222600,
+    "PeakRSSKiB": 222600,
+    "Source": "native",
+    "Run": 1
+  },
+  {
+    "MappedMS": 352.1200109971687,
+    "FirstDisplayedMS": 917.8469050020794,
+    "NavigationMedianMS": 88.61324900499312,
+    "NavigationMaxMS": 191.45826900057727,
+    "IdleCPUOneCorePercent": 0.33331282348491714,
+    "Samples": 20,
+    "RSSKiB": 224764,
+    "PeakRSSKiB": 224764,
+    "Source": "native",
+    "Run": 2
+  },
+  {
+    "MappedMS": 403.14493200276047,
+    "FirstDisplayedMS": 923.6834190014633,
+    "NavigationMedianMS": 73.72943800146459,
+    "NavigationMaxMS": 210.52919200155884,
+    "IdleCPUOneCorePercent": 0.6666170781333361,
+    "Samples": 20,
+    "RSSKiB": 219308,
+    "PeakRSSKiB": 219376,
+    "Source": "native",
+    "Run": 3
+  },
+  {
+    "MappedMS": 435.23735200142255,
+    "FirstDisplayedMS": 1005.1993820015923,
+    "NavigationMedianMS": 116.73031199825346,
+    "NavigationMaxMS": 210.7870030013146,
+    "IdleCPUOneCorePercent": 0.33331139100059587,
+    "Samples": 20,
+    "RSSKiB": 222724,
+    "PeakRSSKiB": 223224,
+    "Source": "Store",
+    "Run": 1
+  },
+  {
+    "MappedMS": 374.2741189998924,
+    "FirstDisplayedMS": 1392.5857240028563,
+    "NavigationMedianMS": 122.98837900016224,
+    "NavigationMaxMS": 500.6063889959478,
+    "IdleCPUOneCorePercent": 0.9999223863583246,
+    "Samples": 20,
+    "RSSKiB": 222748,
+    "PeakRSSKiB": 222748,
+    "Source": "Store",
+    "Run": 2
+  },
+  {
+    "MappedMS": 556.149017997086,
+    "FirstDisplayedMS": 1660.7079800014617,
+    "NavigationMedianMS": 106.66973000115831,
+    "NavigationMaxMS": 237.16810799669474,
+    "IdleCPUOneCorePercent": 0.6666247286383724,
+    "Samples": 20,
+    "RSSKiB": 221780,
+    "PeakRSSKiB": 221780,
+    "Source": "Store",
+    "Run": 3
+  },
+  {
+    "MappedMS": 361.8866250035353,
+    "FirstDisplayedMS": 1093.9758010063088,
+    "NavigationMedianMS": 90.1702600021963,
+    "NavigationMaxMS": 207.0345680040191,
+    "IdleCPUOneCorePercent": 0.6666242311454895,
+    "Samples": 20,
+    "RSSKiB": 222912,
+    "PeakRSSKiB": 223556,
+    "Source": "Deflate",
+    "Run": 1
+  },
+  {
+    "MappedMS": 357.14739299874054,
+    "FirstDisplayedMS": 1054.488638001203,
+    "NavigationMedianMS": 85.83726700089755,
+    "NavigationMaxMS": 314.4382210011827,
+    "IdleCPUOneCorePercent": 0.33330990620158896,
+    "Samples": 20,
+    "RSSKiB": 223244,
+    "PeakRSSKiB": 223244,
+    "Source": "Deflate",
+    "Run": 2
+  },
+  {
+    "MappedMS": 373.7300389984739,
+    "FirstDisplayedMS": 1124.3380239975522,
+    "NavigationMedianMS": 112.88045949913794,
+    "NavigationMaxMS": 270.6260570048471,
+    "IdleCPUOneCorePercent": 0.6666179704448616,
+    "Samples": 20,
+    "RSSKiB": 221784,
+    "PeakRSSKiB": 221784,
+    "Source": "Deflate",
+    "Run": 3
+  }
+]

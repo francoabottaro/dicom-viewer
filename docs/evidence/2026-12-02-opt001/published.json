@@ -1,0 +1,18 @@
+[
+  "packages/dicom-viewer-linux-amd64",
+  "packages/dicom-viewer-windows-386.exe",
+  "packages/dicom-viewer-windows-amd64.exe",
+  "linux-amd64/dicom-viewer",
+  "linux-amd64/build.json",
+  "windows-386/dicom-viewer.exe",
+  "windows-386/build.json",
+  "windows-amd64/dicom-viewer.exe",
+  "windows-amd64/build.json",
+  "examples/Visor-Linux-x64-fantoma.zip",
+  "examples/Visor-Windows-x86-fantoma.zip",
+  "examples/DICOMViewer/DICOMViewer",
+  "examples/Comparar-carpetas/DICOMViewer",
+  "examples/MPR-ortogonal/DICOMViewer",
+  "packages/manifest.json",
+  "SHA256SUMS.txt"
+]

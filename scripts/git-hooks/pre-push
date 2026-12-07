@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [[ $local_ref != '(delete)' ]]; then
+    git rev-parse --verify "$local_sha^{commit}" >> "$work/commits"
+  fi
+done
+
+if [[ ! -s "$work/commits" ]]; then
+  exit 0
+fi
+
+while read -r sha; do
+  tree="$work/$sha"
+  mkdir "$tree"
+  git archive "$sha" | tar -xf - -C "$tree"
+  printf 'Verificando %s antes del push.\n' "$sha"
+  (
+    cd "$tree"
+    go test -tags ci ./...
+    go vet -tags ci ./...
+    make test-scripts
+  )
+done < <(sort -u "$work/commits")

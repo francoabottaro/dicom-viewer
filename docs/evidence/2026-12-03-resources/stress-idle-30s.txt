@@ -1,0 +1,18 @@
+stage=ready cycle=0 seconds=5.307 rss_KiB=320468 peak_KiB=320468 pss_KiB=262496 graphics_pss_KiB=20681 binary_pss_KiB=27024 anon_pss_KiB=212708 other_pss_KiB=2083
+stage=idle cycle=8 seconds=37.589 rss_KiB=375524 peak_KiB=375524 pss_KiB=317552 graphics_pss_KiB=20681 binary_pss_KiB=26736 anon_pss_KiB=268052 other_pss_KiB=2083
+idle_ticks_over_30s=20 elapsed_s=30.000
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-resource-idle-long.service cpu.max
+max 100000
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-resource-idle-long.service memory.max
+2147483648
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-resource-idle-long.service memory.peak
+403456000
+cgroup_scope=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/estudios-resource-idle-long.service memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+exit=0

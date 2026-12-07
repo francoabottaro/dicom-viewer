@@ -1,0 +1,4 @@
+binary,studies,files_bytes,run,cache,pages_before,mapped_ms,painted_ms,selected_ms,rss_kib,peak_kib,io_read_bytes,client_width,client_height,pages_after
+viewer,0,0,1,empty,0,638.6,904.9,,197576,197576,18759680,800,600,0
+viewer,2,140898,1,cold,0,467.5,1698.3,2005.4,218224,218224,18882560,960,640,36
+viewer,2,140898,1,warm,36,658.5,2086.9,2489.7,206256,206256,0,960,640,36

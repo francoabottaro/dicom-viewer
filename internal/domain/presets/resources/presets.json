@@ -1,0 +1,47 @@
+{
+  "Version": 1,
+  "Presets": [
+    {
+      "Name": "Cerebro",
+      "Modality": "CT",
+      "WW": 110,
+      "WC": 35,
+      "Function": "LINEAR"
+    },
+    {
+      "Name": "Abdomen",
+      "Modality": "CT",
+      "WW": 320,
+      "WC": 50,
+      "Function": "LINEAR"
+    },
+    {
+      "Name": "Mediastino",
+      "Modality": "CT",
+      "WW": 400,
+      "WC": 80,
+      "Function": "LINEAR"
+    },
+    {
+      "Name": "Hueso",
+      "Modality": "CT",
+      "WW": 2000,
+      "WC": 350,
+      "Function": "LINEAR"
+    },
+    {
+      "Name": "Pulmón",
+      "Modality": "CT",
+      "WW": 1500,
+      "WC": -500,
+      "Function": "LINEAR"
+    },
+    {
+      "Name": "MIP",
+      "Modality": "CT",
+      "WW": 380,
+      "WC": 120,
+      "Function": "LINEAR"
+    }
+  ]
+}
