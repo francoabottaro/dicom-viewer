@@ -2,7 +2,7 @@
 
 Estados permitidos: BACKLOG, TODO, IN PROGRESS, TESTING, BLOCKED, DONE. P0 crítica, P1 importante, P2 mejora, P3 futura.
 
-**V1 del visor DICOM.** 22 tareas abiertas, con 13 en verificación. Las mejoras terminadas y sus pruebas están en [fix.md](docs/fix.md). [Pendientes actuales](#pendientes-actuales)
+**V1 del visor DICOM.** 22 tareas abiertas, con 13 en verificación. La actualización de los README y la procedencia de las muestras figuran en el [registro de tareas completadas](docs/fix.md#tareas-cerradas). [Pendientes actuales](#pendientes-actuales)
 
 |ID|REQ|Tarea|Prio.|Estado|Depende|Criterio y pruebas requeridas|Resultado / observaciones|
 |---|---|---|---|---|---|---|---|

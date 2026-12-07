@@ -1,6 +1,14 @@
 # DICOM Portable Viewer & Study Library · V1
 
-Visor de radiografías y biblioteca transportable de originales DICOM, escrito en Go y Fyne. Funciona localmente y abre los originales en sólo lectura.
+Visor de imágenes médicas y biblioteca portable de estudios DICOM, escrito en Go y Fyne. Funciona sin conexión y abre los originales en sólo lectura.
+
+[English](README.en.md) · [Guía de uso](docs/user/GUIDE.es.md)
+
+![Radiografía de tórax abierta en el visor 2D, con el explorador de series y la tira de miniaturas](screenshots/dx-torax.png)
+
+Radiografía de tórax de The Cancer Imaging Archive (TCIA), Saltz et al. (2021), [COVID-19-NY-SBU · DOI 10.7937/TCIA.BBAG-2923](https://doi.org/10.7937/TCIA.BBAG-2923) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Los estudios de radiografía, TC y RM de estas capturas se descargaron del catálogo de Saga IT, que redistribuye muestras de NCI Imaging Data Commons con la licencia de cada colección. [Descargar las muestras DICOM en Saga IT](https://saga-it.com/dicom/samples).
 
 ## Windows
 
@@ -30,15 +38,23 @@ La publicación para macOS sigue pendiente de validación gráfica. [Todas las v
 
 Desde la pantalla de bienvenida, elija **Abrir carpeta** para leer un estudio descomprimido o **Abrir ZIP** para abrirlo directamente desde el archivo comprimido. El selector muestra únicamente ZIP válidos, aunque su extensión esté en mayúsculas, y carpetas para navegar. Los estudios abiertos aparecen en **Recientes**, donde se pueden buscar y marcar como favoritos.
 
+<details>
+<summary>Ver Bienvenida y el selector de ZIP</summary>
+
 ![Bienvenida del visor con un estudio sintético en Recientes](screenshots/bienvenida.png)
 
 ![Navegador de ZIP con la carpeta Series y dos archivos ZIP válidos](screenshots/selector-zip.png)
+
+</details>
 
 ### Explorar series y revisar cortes
 
 El **Explorador DICOM** de la izquierda reúne las series y muestra sus miniaturas y cantidades de cortes. Seleccione una serie y recórrala con la rueda o con la tira de miniaturas de la derecha. Use el control inferior para acercar o alejar. El botón **Pacientes y estudios** permite cambiar la selección cuando hay varios estudios abiertos.
 
-![Visor 2D con las dos series del ZIP de ejemplo a la izquierda y los cortes de la serie activa a la derecha](screenshots/explorador-zip.png)
+| TC de abdomen | RM cerebral |
+| --- | --- |
+| ![Corte axial de TC de abdomen con su tira de cortes](screenshots/ct-abdomen.png) | ![Serie axial T2 de RM cerebral y sus miniaturas](screenshots/rm-cerebro.png) |
+| Heller et al. (2019), TCIA, [C4KC-KiTS · DOI 10.7937/TCIA.2019.IX49E8NX](https://doi.org/10.7937/TCIA.2019.IX49E8NX) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | Bakas et al. (2021), TCIA, [UPENN-GBM · DOI 10.7937/TCIA.709X-DN49](https://doi.org/10.7937/TCIA.709X-DN49) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ### Ajustar la imagen, medir y comparar
 
@@ -48,30 +64,28 @@ El **Explorador DICOM** de la izquierda reúne las series y muestra sus miniatur
 
 ### Reconstruir planos con MPR
 
-Con una serie compatible, **MPR 2D** muestra los planos axial, coronal y sagital con líneas de referencia sincronizadas. **MPR 3D** ofrece una vista experimental de esos tres planos en perspectiva isométrica.
+Con una serie compatible, **MPR 2D** muestra los planos axial, coronal y sagital con líneas de referencia sincronizadas. **MPR 3D** muestra esos tres planos en una vista isométrica experimental, con controles para mostrar u ocultar cada plano y mover su corte.
 
-Las dos vistas MPR usan la misma serie axial del fantoma que se muestra en el explorador 2D.
+| MPR 2D con un fantoma sintético | MPR 3D con el mismo fantoma |
+| --- | --- |
+| ![Reconstrucción axial, coronal y sagital con líneas de referencia de colores](screenshots/mpr-zip.png) | ![Tres planos ortogonales en perspectiva con controles de posición](screenshots/mpr-3d.png) |
 
-![MPR 2D del fantoma con los planos axial, coronal y sagital sincronizados](screenshots/mpr-zip.png)
+[Requisitos de la serie y controles de MPR](docs/user/MPR.md).
 
-![MPR 3D del mismo fantoma, con tres planos isométricos y controles para moverlos](screenshots/mpr-3d.png)
+<details>
+<summary>Ver el mismo fantoma en 2D en Linux y Windows</summary>
+
+El ZIP sintético contiene dos series con 53 cortes en total.
+
+![Serie axial del fantoma abierta en el explorador 2D de Linux](screenshots/explorador-zip.png)
+
+![Fantoma sintético abierto en Windows x64 mediante Wine](screenshots/visor-windows.png)
+
+</details>
 
 ### Guardar y transportar estudios
 
 **Mi biblioteca** reúne los estudios almacenados localmente. Desde **Archivo** puede agregar originales a la biblioteca, exportar una selección o crear un **paquete portable** que incluye el visor para el sistema elegido y los estudios seleccionados. Las copias conservan los datos identificables del DICOM.
-
-### Probar con un ZIP de ejemplo
-
-Las capturas del fantoma muestran el visor en Linux abriendo `Fantoma-sintetico-demo.zip` directamente. El ZIP sintético tiene dos series con 53 cortes en total.
-
-<details>
-<summary>Captura adicional en Windows x64, ejecutado con Wine</summary>
-
-![Visor DICOM de Windows en modo 2D con el mismo fantoma sintético](screenshots/visor-windows.png)
-
-</details>
-
-[Guía de uso](docs/user/GUIDE.es.md) · [English](README.en.md)
 
 ## Documentación
 
@@ -83,5 +97,3 @@ El visor está disponible para uso, modificación y redistribución gratuita con
 - [Portabilidad, biblioteca y medios de sólo lectura](docs/reference/PORTABILITY.md).
 - [Pruebas y evidencias](docs/development/TESTING.md).
 - [Tareas abiertas](boards.md) · [Tareas completadas de la V1](docs/fix.md) · [Historial de cambios](docs/CHANGELOG.md).
-
-Los paquetes de Windows de 32 y 64 bits pasaron las pruebas nativas en GitHub Actions. Los requisitos de desarrollo y los de ejecución se detallan en las guías enlazadas.

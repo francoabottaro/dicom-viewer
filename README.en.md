@@ -1,6 +1,14 @@
 # DICOM Portable Viewer & Study Library · V1
 
-Portable offline DICOM viewer and study library written in Go and Fyne. Original medical files are opened read-only.
+Offline medical image viewer and portable DICOM study library written in Go and Fyne. Original medical files are opened read-only.
+
+[Español](README.md) · [User guide](docs/user/GUIDE.en.md)
+
+![Chest radiograph open in the 2D viewer, with the series explorer and thumbnail strip](screenshots/dx-torax.png)
+
+Chest radiograph from The Cancer Imaging Archive (TCIA), Saltz et al. (2021), [COVID-19-NY-SBU · DOI 10.7937/TCIA.BBAG-2923](https://doi.org/10.7937/TCIA.BBAG-2923) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The radiograph, CT, and MRI studies shown here were downloaded from the Saga IT catalog, which redistributes samples from NCI Imaging Data Commons under each collection's license. [Download DICOM samples from Saga IT](https://saga-it.com/dicom/samples).
 
 ## Windows
 
@@ -24,33 +32,60 @@ The viewer uses the system graphics libraries. [Linux runtime requirements](docs
 
 The macOS release is pending native graphics validation. [All releases and SHA-256 checksums](https://github.com/francoabottaro/dicom-viewer/releases).
 
-## Open studies and try the viewer
+## Basic features
 
-- Launch the viewer and choose **Open folder** or **Open ZIP** to view your own studies.
-- The local examples `DICOM/Visor-Windows-x64-Fantoma-V1.zip` and `DICOM/Visor-Linux-x64-Fantoma-V1.zip` include the executable and a 53-slice synthetic study. Extract the full ZIP and run the viewer from the extracted folder. On the welcome screen, choose **Open folder** and select `studies/DICOM` inside the package. The phantom also appears in the viewer's **My library**.
-- Use **File → Create portable package…** to carry the viewer alongside your own studies. Copies retain identifiable DICOM data.
+### Open a study
 
-Window/level, presets, pseudocolor, 2D measurements, comparison and orthogonal MPR are available within the supported format limits. [User guide](docs/user/GUIDE.en.md) · [Español](README.md).
+On the welcome screen, choose **Open folder** for an extracted study or **Open ZIP** to open it directly from the archive. The ZIP picker shows valid ZIP files, including uppercase extensions, and folders for navigation. Opened studies appear under **Recent**, where you can search for them and mark favorites.
 
-## Screenshots
+<details>
+<summary>See the welcome screen and ZIP picker</summary>
 
-These screenshots show the viewers in Linux and Windows using the same synthetic phantom from `Fantoma-sintetico-demo.zip`.
+![Welcome screen with a synthetic study in the recent list](screenshots/bienvenida.png)
 
-**Linux x64**
+![ZIP picker showing the Series folder and two valid ZIP files](screenshots/selector-zip.png)
 
-![DICOM viewer welcome screen](screenshots/bienvenida.png)
+</details>
 
-![DICOM viewer in 2D mode with a synthetic phantom](screenshots/visor-2d.png)
+### Browse series and review slices
 
-The same axial phantom series appears below in orthogonal MPR. MPR 2D links the axial, coronal and sagittal views. Experimental MPR 3D shows those planes in an isometric view.
+The **DICOM Explorer** on the left shows each series with a thumbnail and slice count. Select a series and browse it with the mouse wheel or the thumbnail strip on the right. Use the controls below the image to zoom. Use **Patients and studies** to switch between open studies.
 
-![MPR 2D with linked axial, coronal and sagittal views of the phantom](screenshots/mpr-zip.png)
+| Abdominal CT | Brain MRI |
+| --- | --- |
+| ![Axial abdominal CT slice and its thumbnail strip](screenshots/ct-abdomen.png) | ![Axial T2 brain MRI series and its thumbnails](screenshots/rm-cerebro.png) |
+| Heller et al. (2019), TCIA, [C4KC-KiTS · DOI 10.7937/TCIA.2019.IX49E8NX](https://doi.org/10.7937/TCIA.2019.IX49E8NX) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | Bakas et al. (2021), TCIA, [UPENN-GBM · DOI 10.7937/TCIA.709X-DN49](https://doi.org/10.7937/TCIA.709X-DN49) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-![Isometric MPR 3D planes and slice controls for the same synthetic phantom](screenshots/mpr-3d.png)
+### Adjust, measure and compare images
 
-**Windows x64 (running under Wine)**
+- Use **Window/level** and drag on the image to adjust brightness and contrast. Use a preset for a predefined setting or **LUT** to change the display palette. **REST** restores the initial presentation.
+- Use **Measurements** for distances, angles, and rectangular areas, or to add arrows and text. Confirmed marks are kept per slice during the session. Press **Delete** to clear marks on the active slice.
+- Use **Layout** to compare series side by side. Select a pane, then choose the series to display there.
 
-![Windows DICOM viewer in 2D mode with the same synthetic phantom](screenshots/visor-windows.png)
+### Reconstruct planes with MPR
+
+With a compatible series, **MPR 2D** displays the axial, coronal, and sagittal planes with linked crosshairs. **MPR 3D** displays those planes in an experimental isometric view, with controls to show or hide each plane and move its slice.
+
+| MPR 2D with a synthetic phantom | MPR 3D with the same phantom |
+| --- | --- |
+| ![Axial, coronal, and sagittal reconstructions with colored reference lines](screenshots/mpr-zip.png) | ![Three orthogonal planes in perspective with position controls](screenshots/mpr-3d.png) |
+
+[MPR series requirements and controls](docs/user/MPR.md).
+
+<details>
+<summary>See the same phantom in 2D on Linux and Windows</summary>
+
+The synthetic ZIP contains two series with 53 slices in total.
+
+![Axial phantom series open in the Linux 2D viewer](screenshots/explorador-zip.png)
+
+![Synthetic phantom open in the Windows x64 viewer under Wine](screenshots/visor-windows.png)
+
+</details>
+
+### Store and carry studies
+
+**My library** lists studies stored locally. In the **File** menu, you can add originals to the library, export selected studies, or create a **portable package** with the viewer for the chosen platform and the selected studies. DICOM copies retain identifiable data.
 
 ## Documentation
 
@@ -63,4 +98,4 @@ The viewer is available for noncommercial use, modification, and free redistribu
 - [Tests and evidence](docs/development/TESTING.md).
 - [Open tasks](boards.md) · [Completed V1 tasks](docs/fix.md) · [Change history](docs/CHANGELOG.md).
 
-The 32-bit and 64-bit Windows packages passed native tests in GitHub Actions. The linked guides distinguish development dependencies from runtime requirements. Technical reference documents are in Spanish.
+Technical reference documents are in Spanish.
