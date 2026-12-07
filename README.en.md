@@ -38,13 +38,9 @@ These screenshots show the viewers from the ZIPs in `DICOM/` with the synthetic 
 
 **Linux x64**
 
-**Linux x64**
-
 ![DICOM viewer welcome screen](screenshots/bienvenida.png)
 
 ![DICOM viewer in 2D mode with a synthetic phantom](screenshots/visor-2d.png)
-
-**Windows x64 (running under Wine)**
 
 **Windows x64 (running under Wine)**
 
