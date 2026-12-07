@@ -4,10 +4,11 @@ La V1 es la primera entrega pública del programa. En GitHub se publicó con la 
 
 ## Tareas cerradas
 
-137 tareas completadas con sus requisitos y resultados.
+138 tareas completadas con sus requisitos y resultados.
 
 |ID|REQ|Tarea|Prio.|Estado|Depende|Criterio y pruebas requeridas|Resultado / observaciones|
 |---|---|---|---|---|---|---|---|
+|UI-080|004–006,024,036|Actualizar el lanzador local con el filtro ZIP vigente|P1|DONE|UI-079|Reproducir con el ejecutable de Escritorio y comprobar Bienvenida y Archivo con archivos mezclados.|El acceso local apuntaba a un binario de la publicación anterior. En Fedora/Xvfb, la revisión `53f569f` mostró dos ZIP válidos y una carpeta en ambos selectores y abrió el fantoma. Se actualizó el enlace de Escritorio y se verificó su ejecutable. Pruebas del selector y Bienvenida en verde.|
 |DOC-004|007,009,010,036,040,042,070|Explicar las funciones del visor en el README con capturas|P1|DONE|DOC-003|Documentar funciones vigentes y verificar las capturas con datos sintéticos cargados desde ZIP.|README en español ampliado con el selector ZIP, el explorador de dos series y MPR 2D. El fantoma local de 53 cortes se abrió directamente desde el ZIP. Enlaces locales e integridad del ZIP verificados.|
 |UI-079|004–006,036|Ocultar archivos con extensión ZIP cuyo contenido no es ZIP|P1|DONE|UI-078|Probar ZIP válidos, archivos renombrados y cambios después de seleccionar.|En Xvfb se mostraron dos ZIP válidos y una carpeta, y se abrió el fantoma seleccionado. Pruebas Go y vet nativas, carreras focales y compilación de las pruebas para Windows 386 en verde.|
 |DOC-003|036,040|Tomar las capturas de los README desde los ZIP locales de DICOM|P1|DONE|DOC-002|Extraer ambos ZIP y capturar el visor con el fantoma incluido.|Tres PNG en ambos README. Los visores extraídos de los ZIP de `DICOM/` mostraron las dos series del fantoma en Fedora/Xvfb, Linux nativo y Windows mediante Wine.|
