@@ -10,7 +10,7 @@ Download the latest ZIP for your computer and extract the full package.
 |---|---|
 +| Windows | [x64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-amd64.zip) · [x86 (32-bit)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-386.zip) |
 | Linux | [x64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-amd64.zip) · [ARM64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-arm64.zip) · [x86 (32-bit)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-386.zip) |
-| macOS | [Apple Silicon](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-macos-arm64.zip) · [Intel](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-macos-amd64.zip) |
+| macOS | Release pending native graphics validation on Apple Silicon and Intel. |
 
 [All releases and SHA-256 checksums](https://github.com/francoabottaro/dicom-viewer/releases)
 

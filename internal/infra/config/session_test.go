@@ -58,7 +58,10 @@ func TestReadOnlySessionStorage(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("POSIX permission test; native Windows ACL/media require their platform")
 	}
-	root := t.TempDir()
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
 	exe := filepath.Join(root, "viewer")
 	os.WriteFile(exe, nil, 0700)
 	studies := filepath.Join(root, "studies")

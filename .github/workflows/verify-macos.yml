@@ -1,0 +1,42 @@
+name: Validar macOS
+on: workflow_dispatch
+permissions:
+  contents: read
+env:
+  GOAMD64: v1
+  GOFLAGS: -trimpath
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-15-intel, arch: amd64 }
+          - { runner: macos-15, arch: arm64 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-go@7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5
+        with:
+          go-version: '1.27.4'
+      - name: Pruebas y bundle nativo
+        run: |
+          go test ./...
+          make tools build-macos-${{ matrix.arch }} audit-deps
+          app="dist/macos-${{ matrix.arch }}/DICOM Viewer.app"
+          plutil -lint "$app/Contents/Info.plist"
+          "$app/Contents/MacOS/dicom-viewer" "$PWD/testdata/dicom/NATIVE16" > "$RUNNER_TEMP/viewer.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          sleep 3
+          if ! kill -0 "$pid" 2>/dev/null; then
+            cat "$RUNNER_TEMP/viewer.log"
+            exit 1
+          fi
+          make package
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: macos-${{ matrix.arch }}
+          path: |
+            dist/packages/
+            dist/SHA256SUMS.txt

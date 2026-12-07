@@ -26,13 +26,9 @@ class ReleaseTests(unittest.TestCase):
         for target, artifact in release.TARGETS.items():
             folder = self.root / "inputs" / artifact / "packages"
             folder.mkdir(parents=True, exist_ok=True)
-            suffix = ".zip" if target.startswith("macos-") else ".exe" if target.startswith("windows-") else ""
+            suffix = ".exe" if target.startswith("windows-") else ""
             binary = folder / f"dicom-viewer-{target}{suffix}"
-            if suffix == ".zip":
-                with zipfile.ZipFile(binary, "w") as bundle:
-                    bundle.writestr("DICOM Viewer.app/Contents/MacOS/DICOMViewer", b"test")
-            else:
-                binary.write_bytes(b"test")
+            binary.write_bytes(b"test")
             (folder / "unrelated.dcm").write_bytes(b"Excluded")
             manifest = manifests.setdefault(folder, dict(version=1, source_sha256="test-source", builds={}, files={}))
             manifest["builds"][target] = {}
@@ -46,9 +42,6 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(len(list(out.glob("*.zip"))), len(release.TARGETS))
         with zipfile.ZipFile(out / "dicom-viewer-windows-386.zip") as archive:
             self.assertEqual(archive.namelist(), ["DICOMViewer.exe", "LICENSE", "THIRD_PARTY.txt"])
-        with zipfile.ZipFile(out / "dicom-viewer-macos-arm64.zip") as archive:
-            self.assertIn("DICOM Viewer.app/Contents/MacOS/DICOMViewer", archive.namelist())
-            self.assertIn("LICENSE", archive.namelist())
         with zipfile.ZipFile(out / "dicom-viewer-linux-amd64.zip") as archive:
             self.assertEqual(archive.getinfo("DICOMViewer").external_attr >> 16 & 0o777, 0o755)
         self.assertEqual(len((out / "SHA256SUMS.txt").read_text().splitlines()), len(release.TARGETS))

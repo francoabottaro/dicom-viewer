@@ -4,9 +4,11 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -127,6 +129,26 @@ class Outputs(unittest.TestCase):
 
 
 class Benchmarks(unittest.TestCase):
+    def measured_after_child_is_ready(self, command, pidfile, timeout):
+        popen = subprocess.Popen
+
+        def start_and_wait(*args, **kwargs):
+            child = popen(*args, **kwargs)
+            deadline = time.monotonic() + 10
+            while child.poll() is None and time.monotonic() < deadline:
+                if pidfile.exists() and pidfile.stat().st_size:
+                    return child
+                time.sleep(.01)
+            try:
+                os.killpg(child.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            child.wait()
+            self.fail("Child did not install its signal handler")
+
+        with mock.patch.object(common.subprocess, "Popen", side_effect=start_and_wait):
+            return common.measured(command, dict(os.environ), timeout)
+
     def test_metrics_require_the_expected_measured_benchmark(self):
         valid='BenchmarkDisplaySeries-2 5 12.5 ns/op 16 B/op 1 allocs/op\nPASS\n'
         self.assertEqual(common.benchmark_record(valid,'BenchmarkDisplaySeries')['iterations'],5)
@@ -149,14 +171,12 @@ class Benchmarks(unittest.TestCase):
             pidfile=Path(temp)/'pid'
             code="import os,signal,time,pathlib; signal.signal(signal.SIGTERM,signal.SIG_IGN); pathlib.Path("+repr(str(pidfile))+").write_text(str(os.getpid())); time.sleep(60)"
             with self.assertRaises(TimeoutError):
-                common.measured([sys.executable,'-c',code],dict(os.environ),.2)
+                self.measured_after_child_is_ready([sys.executable, '-c', code], pidfile, .2)
             pid=int(pidfile.read_text())
             with self.assertRaises(ProcessLookupError):os.kill(pid,0)
 
     @unittest.skipUnless(sys.platform=='linux','Linux process groups')
     def test_timeout_retires_descendants_after_parent_exits(self):
-        import signal
-        import time
         with tempfile.TemporaryDirectory() as directory:
             pidfile=Path(directory)/'descendant'
             code="""import os,signal,time,sys
@@ -170,7 +190,7 @@ else:
             pid=None
             try:
                 with self.assertRaises(TimeoutError):
-                    common.measured([sys.executable,'-c',code,str(pidfile)],dict(os.environ),.3)
+                    self.measured_after_child_is_ready([sys.executable, '-c', code, str(pidfile)], pidfile, .3)
                 pid=int(pidfile.read_text())
                 deadline=time.monotonic()+2
                 while time.monotonic()<deadline:

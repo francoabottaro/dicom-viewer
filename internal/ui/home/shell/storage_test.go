@@ -22,7 +22,10 @@ func TestTemporaryLibraryImport(t *testing.T) {
 	fyne.SetCurrentApp(app)
 	defer fyne.SetCurrentApp(native)
 	defer app.Quit()
-	root := t.TempDir()
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
 	exe := filepath.Join(root, "viewer")
 	os.WriteFile(exe, nil, 0700)
 	original := filepath.Join(root, "studies")
