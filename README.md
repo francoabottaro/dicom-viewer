@@ -2,25 +2,35 @@
 
 Visor de radiografías y biblioteca transportable de originales DICOM, escrito en Go y Fyne. Funciona localmente y abre los originales en sólo lectura. Esta versión carece de validación para diagnóstico clínico.
 
-## Descargas
+## Windows
 
-Descargue el ZIP de la última versión para su equipo y descomprímalo completo.
+Descargas: [Windows de 64 bits (x64)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-amd64.zip) · [Windows de 32 bits (x86)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-386.zip).
 
-| Sistema | Descarga |
-|---|---|
-| Windows | [Windows de 64 bits (x64)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-amd64.zip) · [Windows de 32 bits (x86)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-386.zip) |
-| Linux | [x64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-amd64.zip) · [ARM64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-arm64.zip) · [x86 (32 bits)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-386.zip) |
-| macOS | Publicación pendiente de validación gráfica nativa en Apple Silicon e Intel. |
+1. Pulse con el botón derecho sobre el ZIP y elija **Extraer todo**.
+2. Abra `DICOMViewer.exe` desde la carpeta extraída. El programa viene dentro del ZIP y se ejecuta sin instalador.
 
-[Todas las versiones y sumas SHA-256](https://github.com/francoabottaro/dicom-viewer/releases)
+## Linux
 
-## Inicio rápido
+Descargas: [Linux de 64 bits (x64)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-amd64.zip) · [Linux ARM64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-arm64.zip) · [Linux de 32 bits (x86)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-386.zip).
 
-1. Descomprima la descarga de la tabla. En Windows, abra `DICOMViewer.exe` desde la carpeta extraída. En Linux, conserve el permiso de ejecución del visor.
-2. Ejecute el visor y elija **Abrir carpeta** o **Abrir ZIP**. Para el estudio incluido en un paquete de muestra, seleccione **Mi biblioteca** y su tarjeta de serie.
-3. Para transportar sus propios estudios, use **Archivo → Agregar a biblioteca** o **Exportar estudio**. Las copias conservan los datos identificables del DICOM.
+Descomprima el ZIP completo y abra `DICOMViewer`. Desde una terminal en la carpeta extraída:
 
-La aplicación ofrece ventana/nivel, presets, pseudocolor, mediciones2D, comparación y MPR ortogonal dentro de los formatos admitidos. [Guía de uso](docs/user/GUIDE.es.md) · [English](README.en.md).
+```sh
+chmod +x DICOMViewer
+./DICOMViewer
+```
+
+El visor usa las bibliotecas gráficas del sistema. [Requisitos de ejecución en Linux](docs/reference/COMPATIBILITY.md).
+
+La publicación para macOS sigue pendiente de validación gráfica. [Todas las versiones y sumas SHA-256](https://github.com/francoabottaro/dicom-viewer/releases).
+
+## Abrir estudios y probar el visor
+
+- Para sus propios estudios, ejecute el visor y elija **Abrir carpeta** o **Abrir ZIP**.
+- Los ejemplos locales `DICOM/Visor-Windows-x64-Fantoma-V1.zip` y `DICOM/Visor-Linux-x64-Fantoma-V1.zip` traen el ejecutable y un estudio sintético de 53 cortes. Extraiga el ZIP completo y ejecute el visor dentro de la carpeta extraída. Desde Bienvenida, use **Abrir carpeta** y seleccione `studies/DICOM` dentro del paquete. El fantoma también aparece en **Mi biblioteca** del visor.
+- Para llevarse el visor junto con sus propios estudios, use **Archivo → Crear paquete portable…**. Las copias conservan los datos identificables del DICOM.
+
+La aplicación ofrece ventana/nivel, presets, pseudocolor, mediciones 2D, comparación y MPR ortogonal dentro de los formatos admitidos. [Guía de uso](docs/user/GUIDE.es.md) · [English](README.en.md).
 
 ## Documentación
 

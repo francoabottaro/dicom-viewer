@@ -2,25 +2,35 @@
 
 Portable offline DICOM viewer and study library written in Go and Fyne. Original medical files are opened read-only. This software is not validated for clinical diagnosis.
 
-## Downloads
+## Windows
 
-Download the latest ZIP for your computer and extract the full package.
+Downloads: [64-bit Windows (x64)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-amd64.zip) · [32-bit Windows (x86)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-386.zip).
 
-| Operating system | Download |
-|---|---|
-| Windows | [64-bit Windows (x64)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-amd64.zip) · [32-bit Windows (x86)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-386.zip) |
-| Linux | [x64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-amd64.zip) · [ARM64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-arm64.zip) · [x86 (32-bit)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-386.zip) |
-| macOS | Release pending native graphics validation on Apple Silicon and Intel. |
+1. Right-click the ZIP and choose **Extract All**.
+2. Run `DICOMViewer.exe` from the extracted folder. The program is included in the ZIP and runs without an installer.
 
-[All releases and SHA-256 checksums](https://github.com/francoabottaro/dicom-viewer/releases)
+## Linux
 
-## Quick start
+Downloads: [64-bit Linux (x64)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-amd64.zip) · [Linux ARM64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-arm64.zip) · [32-bit Linux (x86)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-386.zip).
 
-1. Extract the download from the table. On Windows, run `DICOMViewer.exe` from the extracted folder. On Linux, preserve the viewer’s executable permissions.
-2. Launch the viewer and choose **Open folder** or **Open ZIP**. To open the study included in a sample package, select **My library** and its series card.
-3. Use **File → Add to library** or **Export study** to transport your studies. Copies retain identifiable DICOM data.
+Extract the full ZIP and run `DICOMViewer`. From a terminal in the extracted folder:
 
-Window/level, presets, pseudocolor,2D measurements, comparison and orthogonal MPR are available within the supported format limits. [User guide](docs/user/GUIDE.en.md) · [Español](README.md).
+```sh
+chmod +x DICOMViewer
+./DICOMViewer
+```
+
+The viewer uses the system graphics libraries. [Linux runtime requirements](docs/reference/COMPATIBILITY.md).
+
+The macOS release is pending native graphics validation. [All releases and SHA-256 checksums](https://github.com/francoabottaro/dicom-viewer/releases).
+
+## Open studies and try the viewer
+
+- Launch the viewer and choose **Open folder** or **Open ZIP** to view your own studies.
+- The local examples `DICOM/Visor-Windows-x64-Fantoma-V1.zip` and `DICOM/Visor-Linux-x64-Fantoma-V1.zip` include the executable and a 53-slice synthetic study. Extract the full ZIP and run the viewer from the extracted folder. On the welcome screen, choose **Open folder** and select `studies/DICOM` inside the package. The phantom also appears in the viewer's **My library**.
+- Use **File → Create portable package…** to carry the viewer alongside your own studies. Copies retain identifiable DICOM data.
+
+Window/level, presets, pseudocolor, 2D measurements, comparison and orthogonal MPR are available within the supported format limits. [User guide](docs/user/GUIDE.en.md) · [Español](README.md).
 
 ## Documentation
 
