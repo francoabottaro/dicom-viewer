@@ -8,7 +8,7 @@ Download the latest ZIP for your computer and extract the full package.
 
 | Operating system | Download |
 |---|---|
-+| Windows | [x64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-amd64.zip) · [x86 (32-bit)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-386.zip) |
+| Windows | [64-bit Windows (x64)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-amd64.zip) · [32-bit Windows (x86)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-windows-386.zip) |
 | Linux | [x64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-amd64.zip) · [ARM64](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-arm64.zip) · [x86 (32-bit)](https://github.com/francoabottaro/dicom-viewer/releases/latest/download/dicom-viewer-linux-386.zip) |
 | macOS | Release pending native graphics validation on Apple Silicon and Intel. |
 
@@ -16,7 +16,7 @@ Download the latest ZIP for your computer and extract the full package.
 
 ## Quick start
 
-1. Extract the download from the table. Preserve the viewer’s executable permissions on Linux.
+1. Extract the download from the table. On Windows, run `DICOMViewer.exe` from the extracted folder. On Linux, preserve the viewer’s executable permissions.
 2. Launch the viewer and choose **Open folder** or **Open ZIP**. To open the study included in a sample package, select **My library** and its series card.
 3. Use **File → Add to library** or **Export study** to transport your studies. Copies retain identifiable DICOM data.
 
@@ -33,4 +33,4 @@ The viewer is available for noncommercial use, modification, and free redistribu
 - [Tests and evidence](docs/development/TESTING.md).
 - [Task board](boards.md) · [Change history](docs/CHANGELOG.md).
 
-Windows was exercised under Wine; native Windows/macOS validation remains pending. The linked guides distinguish development dependencies from runtime requirements. Technical reference documents are in Spanish.
+The 32-bit and 64-bit Windows packages passed native tests in GitHub Actions. The linked guides distinguish development dependencies from runtime requirements. Technical reference documents are in Spanish.
