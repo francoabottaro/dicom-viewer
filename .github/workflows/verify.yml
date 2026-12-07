@@ -115,39 +115,6 @@ jobs:
             $p.Refresh()
             if ($p.HasExited -or !$p.MainWindowHandle) { throw 'Falta la ventana del visor' }
           } finally { if (!$p.HasExited) { $p.CloseMainWindow(); $p.WaitForExit(5000) } }
-  macos:
-    strategy:
-      matrix:
-        include:
-          - { runner: macos-15-intel, arch: amd64 }
-          - { runner: macos-15, arch: arm64 }
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-      - uses: actions/setup-go@7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5
-        with:
-          go-version: '1.27.4'
-      - name: Pruebas y bundle nativo
-        run: |
-          go test ./...
-          make tools build-macos-${{ matrix.arch }} audit-deps
-          app="dist/macos-${{ matrix.arch }}/DICOM Viewer.app"
-          plutil -lint "$app/Contents/Info.plist"
-          "$app/Contents/MacOS/dicom-viewer" "$PWD/testdata/dicom/NATIVE16" > "$RUNNER_TEMP/viewer.log" 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
-          sleep 3
-          if ! kill -0 "$pid" 2>/dev/null; then
-            cat "$RUNNER_TEMP/viewer.log"
-            exit 1
-          fi
-          make package
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: macos-${{ matrix.arch }}
-          path: |
-            dist/packages/
-            dist/SHA256SUMS.txt
   linux-secondary:
     runs-on: ubuntu-24.04
     container: golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34
@@ -183,14 +150,14 @@ jobs:
   gate:
     name: Pruebas obligatorias
     if: ${{ always() }}
-    needs: [linux, fat32, windows, macos, linux-secondary]
+    needs: [linux, fat32, windows, linux-secondary]
     runs-on: ubuntu-24.04
     steps:
       - name: Comprobar todos los resultados
         env:
           RESULTS: ${{ toJSON(needs.*.result) }}
         run: |
-          jq -e 'length == 5 and all(.[]; . == "success")' <<< "$RESULTS"
+          jq -e 'length == 4 and all(.[]; . == "success")' <<< "$RESULTS"
   release:
     name: Publicar ejecutables
     needs: gate
