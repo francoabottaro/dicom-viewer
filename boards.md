@@ -2,11 +2,11 @@
 
 Estados permitidos: BACKLOG, TODO, IN PROGRESS, TESTING, BLOCKED, DONE. P0 crítica, P1 importante, P2 mejora, P3 futura.
 
-**Estado actual.** 130 tareas completadas y 13 en verificación. MPR 2D y MPR 3D se abren en pestañas independientes. La meta de memoria con cuatro originales sigue abierta. [Pendientes actuales](#pendientes-actuales)
+**Estado actual.** 131 tareas completadas y 13 en verificación. MPR 2D y MPR 3D se abren en pestañas independientes. La meta de memoria con cuatro originales sigue abierta. [Pendientes actuales](#pendientes-actuales)
 
 |ID|REQ|Tarea|Prio.|Estado|Depende|Criterio y pruebas requeridas|Resultado / observaciones|
 |---|---|---|---|---|---|---|---|
-|REL-001|002–003,021,024–026|Publicar ejecutables de Linux y Windows con pruebas obligatorias|P0|TESTING|TASK-004|Verificar protección de la rama principal, control local de push, descargas por sistema y publicación sólo tras superar la matriz.|Fuentes públicas y rama protegida. macOS tiene verificación independiente y descarga pendiente por el fallo de arranque OpenGL en el ejecutor Intel.|
+|REL-001|002–003,021,024–026|Publicar ejecutables de Linux y Windows con pruebas obligatorias|P0|DONE|TASK-004|Verificar protección de la rama principal, control local de push, descargas por sistema y publicación sólo tras superar la matriz.|[Versión v0.1.0](https://github.com/francoabottaro/dicom-viewer/releases/tag/v0.1.0) publicada con cinco ZIP y SHA-256 tras superar las [pruebas obligatorias](https://github.com/francoabottaro/dicom-viewer/actions/runs/47905669173). macOS permanece pendiente de validación gráfica.|
 |UI-074|009,015,063,067,070|Añadir medición de área con elipses y círculos|P1|TODO|UI-023|Verificar geometría con distinto espaciado por eje, selección, transformaciones y conservación por corte.|Pendiente.|
 |UI-075|015,017,047,054,067|Mostrar estadísticas de píxeles dentro de una región|P1|TODO|UI-074|Verificar mínimo, máximo, media y desviación estándar con muestras conocidas, unidades correctas y exclusión del padding.|Pendiente.|
 |UI-076|009,033–036,063|Exportar la vista activa en PNG y JPEG|P1|TODO|UI-023|Verificar coincidencia con la presentación visible, selección de destino, cancelación y tratamiento explícito de las anotaciones.|Nuevo formato de salida por especificar.|
