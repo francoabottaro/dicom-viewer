@@ -185,7 +185,7 @@ func TestTemporaryFallback(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer r.Close()
-	if !c.Stats().Fallback || called != 1 || filepath.Dir(c.root) != os.TempDir() {
+	if !c.Stats().Fallback || called != 1 || filepath.Dir(c.root) != filepath.Clean(os.TempDir()) {
 		t.Fatal("unsafe fallback", c.root, c.Stats())
 	}
 	if mode, err := os.Stat(c.root); err != nil || runtime.GOOS != "windows" && mode.Mode().Perm()&0077 != 0 {

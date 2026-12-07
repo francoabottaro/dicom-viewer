@@ -33,6 +33,9 @@ func (s *Store) Remember(path, kind string, recursive bool) {
 	if err != nil {
 		return
 	}
+	if s.base != "" {
+		absolute = resolveRecentPath(absolute)
+	}
 	ref := absolute
 	if s.base != "" {
 		if relative, err := filepath.Rel(s.base, absolute); err == nil {
@@ -63,6 +66,19 @@ func (s *Store) Remember(path, kind string, recursive bool) {
 	}
 	s.Recents = append([]Recent{r}, s.Recents...)
 	slices.SortStableFunc(s.Recents, func(a, b Recent) int { return b.OpenedAt.Compare(a.OpenedAt) })
+}
+
+// The portable base is already physical. Resolve existing aliases before
+// making a recent relative, including paths with a missing final component.
+func resolveRecentPath(path string) string {
+	if real, err := filepath.EvalSymlinks(path); err == nil {
+		return real
+	}
+	parent := filepath.Dir(path)
+	if parent == path {
+		return path
+	}
+	return filepath.Join(resolveRecentPath(parent), filepath.Base(path))
 }
 
 func (s *Store) loadRecents() error {

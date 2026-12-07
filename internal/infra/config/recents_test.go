@@ -4,9 +4,37 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"time"
 )
+
+func TestRecentThroughDirectoryAlias(t *testing.T) {
+	root := t.TempDir()
+	portable := filepath.Join(root, "portable")
+	if err := os.Mkdir(portable, 0700); err != nil {
+		t.Fatal(err)
+	}
+	alias := filepath.Join(root, "alias")
+	if err := os.Symlink(portable, alias); err != nil {
+		if runtime.GOOS == "windows" {
+			t.Skipf("directory symlink not available: %v", err)
+		}
+		t.Fatal(err)
+	}
+	exe := filepath.Join(portable, "viewer")
+	if err := os.WriteFile(exe, nil, 0700); err != nil {
+		t.Fatal(err)
+	}
+	store, err := Open(exe)
+	if err != nil {
+		t.Fatal(err)
+	}
+	store.Remember(filepath.Join(alias, "studies", "pending.dcm"), "dicom", false)
+	if len(store.Recents) != 1 || store.Recents[0].Path != "studies/pending.dcm" {
+		t.Fatalf("portable reference did not survive the alias: %v", store.Recents)
+	}
+}
 
 // REQ-041. Relative accesses survive moving the portable directory with their aliases.
 func TestRecentRelocation(t *testing.T) {
@@ -32,7 +60,11 @@ func TestRecentRelocation(t *testing.T) {
 	if err := s.SaveRecents(s.Recents); err != nil {
 		t.Fatal(err)
 	}
-	moved := filepath.Join(t.TempDir(), "USB Ñ")
+	parent, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	moved := filepath.Join(parent, "USB Ñ")
 	if err := os.Rename(root, moved); err != nil {
 		t.Fatal(err)
 	}

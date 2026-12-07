@@ -8,7 +8,10 @@ import (
 )
 
 func TestPortableRelocation(t *testing.T) {
-	parent := t.TempDir()
+	parent, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
 	dir := filepath.Join(parent, "Unidad A")
 	os.Mkdir(dir, 0700)
 	exe := filepath.Join(dir, "viewer")
