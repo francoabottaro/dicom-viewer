@@ -195,7 +195,13 @@ else:
                 deadline=time.monotonic()+2
                 while time.monotonic()<deadline:
                     status=Path(f'/proc/{pid}/stat')
-                    if not status.exists() or status.read_text().rsplit(')',1)[1].split()[0]=='Z':
+                    try:
+                        process_state = status.read_text().rsplit(')', 1)[1].split()[0]
+                    except (FileNotFoundError, ProcessLookupError):
+                        pid = None
+                        break
+                    if process_state == 'Z':
+                        pid = None
                         break
                     time.sleep(.01)
                 else:
