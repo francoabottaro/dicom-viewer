@@ -4,10 +4,11 @@ La V1 es la primera entrega pública del programa. En GitHub se publicó con la 
 
 ## Tareas cerradas
 
-138 tareas completadas con sus requisitos y resultados.
+139 tareas completadas con sus requisitos y resultados.
 
 |ID|REQ|Tarea|Prio.|Estado|Depende|Criterio y pruebas requeridas|Resultado / observaciones|
 |---|---|---|---|---|---|---|---|
+|UI-081|001,024,036,063|Dejar el aviso de validación clínica en la licencia|P1|DONE|UI-071|Comprobar la barra ES/EN, el archivo LICENSE del paquete portable y las capturas vigentes.|Se retira el aviso visible por pedido del usuario. El LICENSE conserva el texto original y se incluye por separado en los paquetes. Pruebas Go y vet nativas, detector de carreras focal, compilación Windows 386 y pruebas de exportación de los cinco destinos. Capturas sintéticas actualizadas en Linux y Windows mediante Wine.|
 |UI-080|004–006,024,036|Actualizar el lanzador local con el filtro ZIP vigente|P1|DONE|UI-079|Reproducir con el ejecutable de Escritorio y comprobar Bienvenida y Archivo con archivos mezclados.|El acceso local apuntaba a un binario de la publicación anterior. En Fedora/Xvfb, la revisión `53f569f` mostró dos ZIP válidos y una carpeta en ambos selectores y abrió el fantoma. Se actualizó el enlace de Escritorio y se verificó su ejecutable. Pruebas del selector y Bienvenida en verde.|
 |UI-079|004–006,036|Ocultar archivos con extensión ZIP cuyo contenido no es ZIP|P1|DONE|UI-078|Probar ZIP válidos, archivos renombrados y cambios después de seleccionar.|En Xvfb se mostraron dos ZIP válidos y una carpeta, y se abrió el fantoma seleccionado. Pruebas Go y vet nativas, carreras focales y compilación de las pruebas para Windows 386 en verde.|
 |DOC-004|007,009,010,036,040,042,070|Explicar las funciones del visor en el README con capturas|P1|DONE|DOC-003|Documentar funciones vigentes y verificar las capturas con datos sintéticos cargados desde ZIP.|README en español ampliado con el selector ZIP, el explorador de dos series y MPR 2D. El fantoma local de 53 cortes se abrió directamente desde el ZIP. Enlaces locales e integridad del ZIP verificados.|

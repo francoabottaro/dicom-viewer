@@ -2,7 +2,7 @@
 
 [English](GUIDE.en.md) · [Índice de documentación](../README.md)
 
-El visor abre originales DICOM en lectura y funciona offline. Esta versión carece de validación para diagnóstico clínico. Para los formatos y plataformas verificados consulte [compatibilidad y limitaciones](../reference/COMPATIBILITY.md).
+El visor abre originales DICOM en lectura y funciona offline. Para los formatos y plataformas verificados consulte [compatibilidad y limitaciones](../reference/COMPATIBILITY.md).
 
 ## Bienvenida y recientes
 

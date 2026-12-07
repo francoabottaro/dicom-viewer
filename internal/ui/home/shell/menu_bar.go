@@ -27,8 +27,5 @@ func (a *Desktop) newMenuBar() fyne.CanvasObject {
 	}
 	// A window menu makes the Fyne desktop driver append a quit command.
 	// Mount the bar in the content so Archivo contains only its file actions.
-	notice := a.newLabel("Sin validación para diagnóstico clínico")
-	notice.Alignment = fyne.TextAlignTrailing
-	notice.Truncation = fyne.TextTruncateEllipsis
-	return surface(container.NewBorder(nil, nil, bar, nil, notice), "menubar")
+	return surface(container.NewBorder(nil, nil, bar, nil), "menubar")
 }

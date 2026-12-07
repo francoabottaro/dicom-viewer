@@ -1,6 +1,6 @@
 # DICOM Portable Viewer & Study Library · V1
 
-Visor de radiografías y biblioteca transportable de originales DICOM, escrito en Go y Fyne. Funciona localmente y abre los originales en sólo lectura. Esta versión carece de validación para diagnóstico clínico.
+Visor de radiografías y biblioteca transportable de originales DICOM, escrito en Go y Fyne. Funciona localmente y abre los originales en sólo lectura.
 
 ## Windows
 
@@ -58,7 +58,7 @@ Con una serie compatible, **MPR 2D** muestra los planos axial, coronal y sagital
 
 ### Probar con un ZIP de ejemplo
 
-Las capturas 2D y MPR se tomaron en Linux con el visor extraído de `dicom-viewer-linux-amd64.zip`. El visor abrió `Fantoma-sintetico-demo.zip` directamente y mostró sus dos series con 53 cortes en total. En la copia local, ambos ZIP están en `DICOM/`.
+Las capturas 2D y MPR muestran el visor en Linux abriendo `Fantoma-sintetico-demo.zip` directamente. El estudio de ejemplo tiene dos series con 53 cortes en total.
 
 <details>
 <summary>Captura adicional en Windows x64, ejecutado con Wine</summary>

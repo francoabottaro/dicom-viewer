@@ -1,6 +1,6 @@
 # DICOM Portable Viewer & Study Library · V1
 
-Portable offline DICOM viewer and study library written in Go and Fyne. Original medical files are opened read-only. This software is not validated for clinical diagnosis.
+Portable offline DICOM viewer and study library written in Go and Fyne. Original medical files are opened read-only.
 
 ## Windows
 
@@ -34,7 +34,7 @@ Window/level, presets, pseudocolor, 2D measurements, comparison and orthogonal M
 
 ## Screenshots
 
-These screenshots show the viewers from the ZIPs in `DICOM/` with the synthetic phantom included in each package.
+These screenshots show the viewers in Linux and Windows using the same synthetic phantom from `Fantoma-sintetico-demo.zip`.
 
 **Linux x64**
 

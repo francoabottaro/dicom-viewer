@@ -105,6 +105,13 @@ func viewerFiles(o Options) ([]payload, error) {
 		p.mode = 0755
 		out = append(out, p)
 	}
-	out = append(out, fromBytes("DICOMViewer/README.txt", []byte("DICOM Portable Viewer "+Version+"\nPlataforma: "+target+"\nDescomprima la carpeta completa, ejecute el visor y seleccione un estudio en Mi biblioteca.\nContiene información médica identificable. Sin validación para diagnóstico clínico.\n\n"+dicomviewer.License+"\nLicencias de componentes\n"+assets.Notices)))
+	readme := "DICOM Portable Viewer " + Version + "\nPlataforma: " + target + "\n" +
+		"Descomprima la carpeta completa, ejecute el visor y seleccione un estudio en Mi biblioteca.\n" +
+		"Contiene información médica identificable. Consulte el archivo LICENSE.\n\n" +
+		"Licencias de componentes\n" + assets.Notices
+	out = append(out,
+		fromBytes("DICOMViewer/README.txt", []byte(readme)),
+		fromBytes("DICOMViewer/LICENSE", []byte(dicomviewer.License)),
+	)
 	return out, nil
 }
