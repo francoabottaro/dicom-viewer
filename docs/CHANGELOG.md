@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.1.1
+
+- **Abrir ZIP** comprueba la extensión y la estructura del archivo en Bienvenida y Archivo. Mantiene la navegación por carpetas y oculta los archivos renombrados y los ZIP dañados.
+- Los README separan las instrucciones de Windows y Linux. El README en español explica las funciones básicas y muestra capturas con un estudio sintético.
+- Paquetes portables para Linux x64, x86 y ARM64, y Windows x64 y x86. Cada descarga incluye el visor, sus licencias y la suma de verificación publicada.
+
 ## 0.1.0 · Versión en validación
 
 - UI-031/REQ-072 retira el indicador visual del atajo de búsqueda del pie de Bienvenida e Inicio. Ctrl+F o ⌘F sigue enfocando la búsqueda.
