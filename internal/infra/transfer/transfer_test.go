@@ -262,7 +262,7 @@ func TestPortablePackage(t *testing.T) {
 		t.Fatal(e)
 	}
 	defer z.Close()
-	if len(z.File) != 3 {
+	if len(z.File) != 4 {
 		t.Fatal(len(z.File))
 	}
 	readme, e := z.Open("DICOMViewer/README.txt")
@@ -271,8 +271,20 @@ func TestPortablePackage(t *testing.T) {
 	}
 	content, e := io.ReadAll(readme)
 	readme.Close()
-	if e != nil || !bytes.Contains(content, []byte(dicomviewer.License)) || !bytes.Contains(content, []byte(assets.Notices)) {
-		t.Fatal("portable README must retain viewer and third-party licenses", e)
+	if e != nil || !bytes.Contains(content, []byte(assets.Notices)) ||
+		!bytes.Contains(content, []byte("Consulte el archivo LICENSE.")) ||
+		bytes.Contains(content, []byte("diagnóstico clínico")) {
+		t.Fatal("portable README must reference the viewer license and retain third-party notices", e)
+	}
+	license, e := z.Open("DICOMViewer/LICENSE")
+	if e != nil {
+		t.Fatal(e)
+	}
+	content, e = io.ReadAll(license)
+	license.Close()
+	if e != nil || string(content) != dicomviewer.License ||
+		!bytes.Contains(content, []byte("Carece de validación para diagnóstico")) {
+		t.Fatal("portable LICENSE must retain the clinical notice", e)
 	}
 	for _, f := range z.File {
 		if f.Name == "DICOMViewer/DICOMViewer" && f.Mode().Perm()&0111 == 0 {

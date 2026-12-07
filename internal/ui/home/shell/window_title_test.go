@@ -7,14 +7,22 @@ import (
 	"fyne.io/fyne/v2/widget"
 )
 
-// UI-071 / REQ-001,005,007,009,042,063. Titles follow the active view, and
-// the clinical notice stays visible outside the title bar.
+// UI-071/081 / REQ-001,005,007,009,042,063. Titles follow the active view.
 func TestStudyWindowTitle(t *testing.T) {
 	a, idle := optimizationDesktop(t)
 	check := func(want string) {
 		t.Helper()
 		if got := a.win.Title(); got != want {
 			t.Fatalf("title = %q, want %q", got, want)
+		}
+	}
+	checkNoNotice := func() {
+		t.Helper()
+		for _, obj := range test.LaidOutObjects(a.win.Canvas().Content()) {
+			if label, ok := obj.(*widget.Label); ok && label.Visible() &&
+				(label.Text == "Sin validación para diagnóstico clínico" || label.Text == "Not validated for clinical diagnosis") {
+				t.Fatal("the clinical notice belongs in the license")
+			}
 		}
 	}
 	mprTitle := a.win.Title()
@@ -53,18 +61,11 @@ func TestStudyWindowTitle(t *testing.T) {
 	p.Item.Patient, p.Item.StudyDescription = "", ""
 	a.status()
 	check("Paciente sin identificar - Estudio")
+	checkNoNotice()
 	test.Tap(a.welcome.Languages[1])
 	idle()
 	check("Unidentified patient - Study")
-	notice := false
-	for _, obj := range test.LaidOutObjects(a.win.Canvas().Content()) {
-		if label, ok := obj.(*widget.Label); ok && label.Text == "Not validated for clinical diagnosis" {
-			notice = label.Visible()
-		}
-	}
-	if !notice {
-		t.Fatal("the localized clinical notice is missing")
-	}
+	checkNoNotice()
 	a.closeMPR(m)
 	for id := range a.openPatients {
 		a.closePatient(id)

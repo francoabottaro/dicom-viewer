@@ -56,7 +56,7 @@ Las compilaciones y pruebas nativas de Windows pasaron en GitHub Actions. Queda 
 
 ## Deuda técnica
 
-Verificar posición de ventana, varias pantallas y presentación en un monitor 4K real. Completar el catálogo de traducciones y ampliar cobertura de perfiles DICOM. Ampliar perfiles DICOMDIR e interoperabilidad de objetos no visualizables. La validación clínica requiere un proceso independiente.
+Verificar posición de ventana, varias pantallas y presentación en un monitor 4K real. Completar el catálogo de traducciones y ampliar cobertura de perfiles DICOM. Ampliar perfiles DICOMDIR e interoperabilidad de objetos no visualizables.
 
 ## Decisiones pendientes
 

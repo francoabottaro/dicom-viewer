@@ -2,7 +2,7 @@
 
 ## Qué hace el programa
 
-**DICOM Portable Viewer & Study Library** es una aplicación de escritorio escrita en Go con Fyne. Sirve para consultar, comparar y transportar estudios DICOM sin conexión. Abre los originales en sólo lectura. La versión actual carece de validación para diagnóstico clínico. [Guía de uso](../user/GUIDE.es.md).
+**DICOM Portable Viewer & Study Library** es una aplicación de escritorio escrita en Go con Fyne. Sirve para consultar, comparar y transportar estudios DICOM sin conexión. Abre los originales en sólo lectura. [Guía de uso](../user/GUIDE.es.md).
 
 - **Abrir y encontrar estudios.** Desde Bienvenida se pueden abrir carpetas y ZIP, buscar accesos recientes y guardar favoritos. El visor también admite archivos individuales, DICOMDIR y rutas por argumentos o arrastre. El catálogo agrupa los objetos por paciente, estudio y serie mientras avanza el escaneo.
 - **Ver y comparar imágenes.** El explorador lateral muestra series y el panel derecho permite recorrer sus cortes. Se pueden comparar hasta cuatro paneles, desplazar y ampliar la imagen, ajustar ventana y nivel, usar presets y tablas de color, invertir, rotar y voltear. Las herramientas 2D incluyen distancia, ángulo, flecha y texto. Las marcas quedan asociadas al corte durante la sesión.

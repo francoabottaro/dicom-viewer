@@ -6,7 +6,7 @@ Fuente de verdad del producto. La prioridad de diseño es fidelidad, estabilidad
 
 | ID | Requisito de aceptación |
 |---|---|
-| REQ-001 | Visor local de radiografías, completamente offline, sin telemetría, servicios, actualizaciones automáticas ni servidor HTTP. Identificación visible como software sin validación para diagnóstico clínico. |
+| REQ-001 | Visor local de radiografías, completamente offline, sin telemetría, servicios, actualizaciones automáticas ni servidor HTTP. La falta de validación para diagnóstico clínico se indica en LICENSE, también en los paquetes portables. |
 | REQ-002 | Windows 386 y amd64, Linux amd64, macOS Intel y Apple Silicon obligatorios. Linux 386 y arm64 secundarios hasta validación. GOAMD64=v1, sin requisitos AVX. Documentar mínimos reales de SO, memoria de 32 bits, CGO y gráficos. Windows 386 no implica Windows 7. |
 | REQ-003 | Descargar, descomprimir y ejecutar sin administración, instaladores, runtimes, códecs o herramientas de desarrollo. Integrar recursos, códecs y bibliotecas de terceros. Admitir sólo componentes del SO y pila gráfica. Auditar dependencias y separar compilación de ejecución. |
 | REQ-004 | Abrir uno o varios archivos, carpetas y subcarpetas opcionales, desde diálogo, argumentos, explorador y arrastre donde se admita. Rutas relativas, espacios, Unicode, UNC, red, USB y discos externos. Detectar por estructura, incluso sin extensión. |
@@ -302,7 +302,7 @@ UI-069 / REQ-005,008,063,072 retira el tema claro y el automático por petición
 
 UI-070 / REQ-005,009,010,036,063 monta Archivo, Imagen y Ver en la barra del visor. Archivo agrupa apertura, biblioteca y estudios, y retira Quitar referencia, Eliminar copia local, Recursos, Licencia del visor, Licencias de componentes y Salir. El cierre se hace desde el marco de la ventana. Imagen comparte las acciones agrupadas del menú contextual y Ver mantiene paneles, comparación, reconstrucciones y ajustes de vista. Se conservan ES/EN, teclado y la licencia en el repositorio y los paquetes portables.
 
-UI-071 / REQ-001,005,007,009,042,063 muestra «Paciente - Estudio» en el título nativo del visor. Se usa el nombre DICOM y la descripción del estudio del panel 2D activo o de la fuente MPR. Cuando faltan campos se muestran «Paciente sin identificar» o «Estudio». El visor sin selección se titula DICOM Viewer y el aviso de falta de validación clínica se mantiene a la derecha de la barra de menús. Los metadatos del título no se guardan en preferencias ni se incluyen en los logs.
+UI-071 / REQ-001,005,007,009,042,063 muestra «Paciente - Estudio» en el título nativo del visor. Se usa el nombre DICOM y la descripción del estudio del panel 2D activo o de la fuente MPR. Cuando faltan campos se muestran «Paciente sin identificar» o «Estudio». En UI-071 el visor sin selección se titula DICOM Viewer. UI-081 retira el aviso de la barra de menús y mantiene la declaración en LICENSE. Los metadatos del título no se guardan en preferencias ni se incluyen en los logs.
 
 UI-072 / REQ-005,009,033–036,063 aplica el marco modal compartido a Exportar selección. La ruta editable y Elegir comparten fila, el resumen y el aviso de privacidad están separados del formulario, y Cancelar y Exportar comparten el pie. En ventanas compactas se desplazan los campos y la lista de estudios, con el pie visible. Los controles se localizan en ES/EN y conservan la selección, los formatos, la compresión, la validación y la transferencia existentes.
 

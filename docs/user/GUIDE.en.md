@@ -2,7 +2,7 @@
 
 [Español](GUIDE.es.md) · [Documentation index](../README.md)
 
-The viewer opens original DICOM files read-only and works offline. This version is not validated for clinical diagnosis. See [compatibility and limitations](../reference/COMPATIBILITY.md) for verified platforms and formats.
+The viewer opens original DICOM files read-only and works offline. See [compatibility and limitations](../reference/COMPATIBILITY.md) for verified platforms and formats.
 
 ## Welcome and recent studies
 

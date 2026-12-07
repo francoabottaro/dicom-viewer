@@ -11,6 +11,7 @@ import (
 	"strings"
 	"testing"
 
+	"dicomviewer"
 	"dicomviewer/internal/infra/archive"
 )
 
@@ -102,7 +103,7 @@ func TestLocalPlatformPackages(t *testing.T) {
 				t.Fatal(e)
 			}
 			defer zr.Close()
-			expected := map[string]string{member: bin, "DICOMViewer/studies/DICOM/IM000001": items[0].Key(), "DICOMViewer/README.txt": ""}
+			expected := map[string]string{member: bin, "DICOMViewer/studies/DICOM/IM000001": items[0].Key(), "DICOMViewer/README.txt": "", "DICOMViewer/LICENSE": ""}
 			for _, f := range zr.File {
 				src, ok := expected[f.Name]
 				if !ok {
@@ -127,10 +128,15 @@ func TestLocalPlatformPackages(t *testing.T) {
 					if e != nil || !bytes.Equal(h1.Sum(nil), h2.Sum(nil)) {
 						t.Fatal("payload changed", e)
 					}
-				} else {
+				} else if f.Name == "DICOMViewer/README.txt" {
 					b, e := io.ReadAll(rc)
 					if e != nil || !bytes.Contains(b, []byte(target)) {
 						t.Fatal("platform README")
+					}
+				} else {
+					b, e := io.ReadAll(rc)
+					if e != nil || string(b) != dicomviewer.License {
+						t.Fatal("platform LICENSE did not retain the viewer license", e)
 					}
 				}
 				rc.Close()
