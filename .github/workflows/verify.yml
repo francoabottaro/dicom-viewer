@@ -133,9 +133,14 @@ jobs:
           make tools build-macos-${{ matrix.arch }} audit-deps
           app="dist/macos-${{ matrix.arch }}/DICOM Viewer.app"
           plutil -lint "$app/Contents/Info.plist"
-          open -n "$app" --args "$PWD/testdata/dicom/NATIVE16"
+          "$app/Contents/MacOS/dicom-viewer" "$PWD/testdata/dicom/NATIVE16" > "$RUNNER_TEMP/viewer.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
           sleep 3
-          pgrep -f "$app/Contents/MacOS/"
+          if ! kill -0 "$pid" 2>/dev/null; then
+            cat "$RUNNER_TEMP/viewer.log"
+            exit 1
+          fi
           make package
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
