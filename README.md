@@ -50,7 +50,11 @@ El **Explorador DICOM** de la izquierda reúne las series y muestra sus miniatur
 
 Con una serie compatible, **MPR 2D** muestra los planos axial, coronal y sagital con líneas de referencia sincronizadas. **MPR 3D** ofrece una vista experimental de esos tres planos en perspectiva isométrica.
 
-![MPR 2D del estudio sintético con los planos axial, coronal y sagital](screenshots/mpr-zip.png)
+Las dos vistas MPR usan la misma serie axial del fantoma que se muestra en el explorador 2D.
+
+![MPR 2D del fantoma con los planos axial, coronal y sagital sincronizados](screenshots/mpr-zip.png)
+
+![MPR 3D del mismo fantoma, con tres planos isométricos y controles para moverlos](screenshots/mpr-3d.png)
 
 ### Guardar y transportar estudios
 
@@ -58,7 +62,7 @@ Con una serie compatible, **MPR 2D** muestra los planos axial, coronal y sagital
 
 ### Probar con un ZIP de ejemplo
 
-Las capturas 2D y MPR muestran el visor en Linux abriendo `Fantoma-sintetico-demo.zip` directamente. El estudio de ejemplo tiene dos series con 53 cortes en total.
+Las capturas del fantoma muestran el visor en Linux abriendo `Fantoma-sintetico-demo.zip` directamente. El ZIP sintético tiene dos series con 53 cortes en total.
 
 <details>
 <summary>Captura adicional en Windows x64, ejecutado con Wine</summary>

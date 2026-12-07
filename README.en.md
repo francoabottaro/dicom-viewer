@@ -42,6 +42,12 @@ These screenshots show the viewers in Linux and Windows using the same synthetic
 
 ![DICOM viewer in 2D mode with a synthetic phantom](screenshots/visor-2d.png)
 
+The same axial phantom series appears below in orthogonal MPR. MPR 2D links the axial, coronal and sagittal views. Experimental MPR 3D shows those planes in an isometric view.
+
+![MPR 2D with linked axial, coronal and sagittal views of the phantom](screenshots/mpr-zip.png)
+
+![Isometric MPR 3D planes and slice controls for the same synthetic phantom](screenshots/mpr-3d.png)
+
 **Windows x64 (running under Wine)**
 
 ![Windows DICOM viewer in 2D mode with the same synthetic phantom](screenshots/visor-windows.png)
