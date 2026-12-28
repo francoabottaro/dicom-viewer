@@ -664,7 +664,7 @@ func TestLUTMenuCascadeScrollsLongLists(t *testing.T) {
 	}
 }
 
-// UI-054 / REQ-004,005,006. Keep folder navigation and actions aligned.
+// UI-054, UI-083 / REQ-004,005,006,036. Keep folder navigation and actions aligned.
 func TestFolderModalLayoutAndSelection(t *testing.T) {
 	a, idle := optimizationDesktop(t)
 	a.win.Resize(fyne.NewSize(800, 600))
@@ -673,7 +673,7 @@ func TestFolderModalLayoutAndSelection(t *testing.T) {
 	if err := os.Mkdir(sub, 0700); err != nil {
 		t.Fatal(err)
 	}
-	for _, action := range []string{"cancel", "open"} {
+	for _, action := range []string{"cancel", "selected", "current"} {
 		t.Run(action, func(t *testing.T) {
 			var accepted []string
 			a.choose("Abrir carpeta", true, func(paths []string) { accepted = paths })
@@ -702,10 +702,11 @@ func TestFolderModalLayoutAndSelection(t *testing.T) {
 			if entry == nil || list == nil || count == nil || close == nil || subdirs == nil {
 				t.Fatal("incomplete folder modal")
 			}
-			open, cancel := dialogButton(t, a, "Abrir"), dialogButton(t, a, "Cancelar")
+			open, cancel := dialogButton(t, a, "Abrir carpeta actual"), dialogButton(t, a, "Cancelar")
+			selected := dialogButton(t, a, "Abrir seleccionada")
 			position := a.fyne.Driver().AbsolutePositionForObject
 			midpoint := func(o fyne.CanvasObject) float32 { return position(o).Y + o.Size().Height/2 }
-			for _, o := range []fyne.CanvasObject{count, subdirs, cancel} {
+			for _, o := range []fyne.CanvasObject{count, subdirs, cancel, selected} {
 				if math.Abs(float64(midpoint(o)-midpoint(open))) > 4 {
 					t.Fatal("folder actions must fit in the same footer row")
 				}
@@ -713,21 +714,32 @@ func TestFolderModalLayoutAndSelection(t *testing.T) {
 			if open.Icon == nil || position(cancel).X >= position(open).X || position(close).Y >= position(entry).Y {
 				t.Fatal("missing primary icon or misaligned actions")
 			}
+			if !selected.Disabled() || position(selected).X+selected.Size().Width > position(open).X {
+				t.Fatal("the child action must be separate and disabled until a folder is selected")
+			}
 			entry.OnSubmitted(root)
 			idle()
 			list.Select(0)
 			if count.Text != "1 seleccionados" {
 				t.Fatal("folder selection did not update the count", count.Text)
 			}
+			if selected.Disabled() {
+				t.Fatal("the selected folder action was not enabled")
+			}
 			if action == "cancel" {
 				test.Tap(cancel)
 				if len(accepted) != 0 {
 					t.Fatal("Cancel opened a folder")
 				}
-			} else {
-				test.Tap(open)
+			} else if action == "selected" {
+				test.Tap(selected)
 				if !reflect.DeepEqual(accepted, []string{sub}) {
 					t.Fatal("the selected folder was not opened")
+				}
+			} else {
+				test.Tap(open)
+				if !reflect.DeepEqual(accepted, []string{root}) {
+					t.Fatal("the highlighted child replaced the current folder")
 				}
 			}
 			if a.win.Canvas().Overlays().Top() != nil {

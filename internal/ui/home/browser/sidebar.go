@@ -17,26 +17,41 @@ import (
 )
 
 type SeriesSidebar struct {
-	translate    func(string) string
-	View         fyne.CanvasObject
-	Container    *fyne.Container
-	Search       *widget.Entry
-	count        *widget.Label
-	Scroll       *container.Scroll
-	Content      *fyne.Container
-	Visible      []SeriesItem
-	Cards        map[string]*SeriesCard
-	slots        map[string]*seriesSlot
-	rebuilding   bool
-	activeSeries string
-	onSelected   func(SeriesItem)
-	onVisible    func()
+	translate       func(string) string
+	View            fyne.CanvasObject
+	Container       *fyne.Container
+	Search          *widget.Entry
+	Folders         *widget.Select
+	OnFolderChanged func()
+	folder          string
+	folderPaths     map[string]string
+	count           *widget.Label
+	Scroll          *container.Scroll
+	Content         *fyne.Container
+	Visible         []SeriesItem
+	Cards           map[string]*SeriesCard
+	slots           map[string]*seriesSlot
+	rebuilding      bool
+	activeSeries    string
+	onSelected      func(SeriesItem)
+	onVisible       func()
 }
 
 func NewSeriesSidebar(selected func(SeriesItem), visible func()) *SeriesSidebar {
 	s := &SeriesSidebar{rebuilding: true, Cards: make(map[string]*SeriesCard), onSelected: selected, onVisible: visible}
 	s.Search = widget.NewEntry()
 	s.Search.PlaceHolder = "Buscar paciente, fecha o estudio"
+	s.Folders = widget.NewSelect(nil, func(label string) {
+		if s.rebuilding || s.folder == s.folderPaths[label] {
+			return
+		}
+		s.folder = s.folderPaths[label]
+		if s.OnFolderChanged != nil {
+			s.OnFolderChanged()
+		}
+	})
+	s.Folders.PlaceHolder = "Carpetas"
+	s.Folders.Hide()
 	s.count = widget.NewLabel("")
 	s.Content = container.New(layout.NewCustomPaddedVBoxLayout(6))
 	s.Scroll = container.NewVScroll(s.Content)
@@ -50,7 +65,7 @@ func NewSeriesSidebar(selected func(SeriesItem), visible func()) *SeriesSidebar 
 			s.onVisible()
 		}
 	})
-	header := container.New(layout.NewCustomPaddedLayout(10, 6, 10, 10), container.New(layout.NewCustomPaddedVBoxLayout(2), s.Search, s.count))
+	header := container.New(layout.NewCustomPaddedLayout(10, 6, 10, 10), container.New(layout.NewCustomPaddedVBoxLayout(2), s.Search, s.Folders, s.count))
 	body := container.New(layout.NewCustomPaddedLayout(0, 10, 10, 10), viewport)
 	s.Container = container.NewBorder(header, nil, nil, nil, body)
 	s.View = container.NewThemeOverride(container.NewStack(canvas.NewRectangle(color.NRGBA{R: 20, G: 20, B: 20, A: 255}), s.Container), &uitheme.SeriesSidebar{Theme: uitheme.DarkBase()})
@@ -62,12 +77,15 @@ func (s *SeriesSidebar) Rebuild(catalog []filesystem.Item, query string) []files
 }
 func (s *SeriesSidebar) RebuildModels(models []SeriesItem, query string) []filesystem.Item {
 	s.rebuilding = true
+	s.updateFolders(models)
 	s.Visible = nil
 	var items []filesystem.Item
 	for _, model := range models {
 		if model.Matches(query) {
-			s.Visible = append(s.Visible, model)
 			items = append(items, model.Items...)
+			if _, belongs := model.folders[s.folder]; s.folder == "" || belongs {
+				s.Visible = append(s.Visible, model)
+			}
 		}
 	}
 	cards := make(map[string]*SeriesCard)
@@ -146,6 +164,9 @@ func (s *SeriesSidebar) Clear() {
 	s.Cards = make(map[string]*SeriesCard)
 	s.slots = nil
 	s.Content.RemoveAll()
+	s.rebuilding = true
+	s.updateFolders(nil)
+	s.rebuilding = false
 }
 
 // ResetStudyScroll reuses the series cards but gives the scroller a new content

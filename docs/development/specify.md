@@ -156,6 +156,8 @@ UI-040 / REQ-007,009,017,020 presenta las series de un estudio directamente en e
 
 UI-050 / REQ-007,009,013,017 sustituye las filas compactas de UI-040 por una columna de tarjetas de la misma altura, incluso si queda una sola serie. Cada tarjeta muestra una miniatura cuadrada de hasta 132 puntos, la cantidad de cortes en la esquina inferior izquierda de la imagen y hasta dos líneas del nombre debajo. Se conservan los encabezados por fecha, el borde de selección, la búsqueda y la carga diferida de las miniaturas visibles.
 
+UI-082 / REQ-004,007,009,036 recupera el acceso a las subcarpetas del disco y de los ZIP mediante un selector en el Explorador DICOM. El selector aparece cuando el catálogo del estudio abarca varias ubicaciones y permite mostrar las series presentes en una carpeta o sus descendientes. El recuento y la navegación siguen usando la serie DICOM completa. Al activar una tarjeta se elige una instancia de la carpeta seleccionada. La comparación por carpetas conserva su catálogo completo.
+
 ### Refresco conservando zoom (UI-016)
 
 Por pedido del usuario, REQ-011/013/014/028 conservan el zoom y encuadre geométrico de cada viewport al cambiar de imagen o refrescar una versión del original. La selección repetida redibuja la imagen sin reiniciar la vista. La primera carga de un visor vacío y Restaurar mantienen el ajuste inicial. El refresco sigue invalidando los píxeles anteriores y las marcas asociadas al original sustituido; no se añade actualización periódica ni se comparten los ajustes entre visores.
@@ -263,6 +265,8 @@ UI-052 / REQ-010,061,065 usa los símbolos + y - en los botones del zoom del pie
 UI-053 / REQ-009,010,061,065,068–069 sustituye las etiquetas de las barras y los símbolos de UI-052 por iconos SVG de color. La barra superior tiene cuatro grupos con tres separadores. El desplegable DICOM, los menús de texto y el deslizador azul conservan su presentación. Los botones de 40 × 32 puntos muestran un icono de 20 puntos. El tooltip de cada botón muestra su nombre localizado en la capa de ayuda existente.
 
 UI-054 / REQ-004,005,006,036,041,059 aplica el mismo marco con encabezado, cierre × y pie separado a Editar estudio, Editar paciente y Abrir carpeta. Los editores muestran el valor original en una pastilla de solo lectura, reservan la izquierda para Eliminar y colocan Cancelar y Guardar a la derecha. Abrir carpeta agrupa Subir, ruta y Ubicaciones arriba. Abajo reúne la inclusión de subcarpetas, el contador, Cancelar y Abrir en una fila. La paleta se ajusta al tema y se conservan las confirmaciones y la navegación.
+
+UI-083 / REQ-004,005,006,036 distingue las dos acciones de Abrir carpeta. **Abrir carpeta actual** abre la ruta que figura arriba aunque una subcarpeta esté resaltada. **Abrir seleccionada** se habilita al resaltar una subcarpeta y abre esa ubicación. Ambas aplican la opción Incluir subcarpetas.
 
 UI-055 / REQ-004,005,006,036 extiende a Abrir ZIP, desde Bienvenida y el menú Archivo, el diseño de Abrir carpeta. El pie mantiene el contador, Cancelar y Abrir en una fila. La casilla de subcarpetas es exclusiva de la selección de carpetas. Se conserva la selección de varios archivos y la detección del formato por contenido.
 

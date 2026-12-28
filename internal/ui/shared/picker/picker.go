@@ -54,7 +54,7 @@ func Show(opts Options, title string, mode Mode, accept func([]string)) {
 	var entries []os.DirEntry
 	chosen := map[string]bool{}
 	var list *components.ActivationList
-	var open *widget.Button
+	var open, openSelected *widget.Button
 	selectedID := -1
 	selectedDirectory := ""
 	var modal *components.Modal
@@ -66,8 +66,13 @@ func Show(opts Options, title string, mode Mode, accept func([]string)) {
 	epoch := 0
 	updateCount := func() {
 		count := len(chosen)
-		if folder && selectedDirectory != "" {
-			count++
+		if folder {
+			if selectedDirectory == "" {
+				openSelected.Disable()
+			} else {
+				count++
+				openSelected.Enable()
+			}
 		}
 		note.SetText(fmt.Sprintf(tr("%d seleccionados"), count))
 	}
@@ -108,6 +113,10 @@ func Show(opts Options, title string, mode Mode, accept func([]string)) {
 		if !filepath.IsAbs(path) {
 			path = filepath.Join(current, path)
 		}
+		if folder {
+			updateCount()
+			open.Disable()
+		}
 		note.SetText(tr("Leyendo carpeta…"))
 		activity.Show()
 		activity.Start()
@@ -122,6 +131,9 @@ func Show(opts Options, title string, mode Mode, accept func([]string)) {
 				}
 				activity.Stop()
 				activity.Hide()
+				if folder {
+					open.Enable()
+				}
 				if e != nil {
 					note.SetText(tr("Carpeta inaccesible"))
 					return
@@ -207,13 +219,14 @@ func Show(opts Options, title string, mode Mode, accept func([]string)) {
 		modal.Hide()
 		accept(paths)
 	}
-	open = opts.NewButton("Abrir", func() {
+	openLabel := "Abrir"
+	if folder {
+		openLabel = "Abrir carpeta actual"
+	}
+	open = opts.NewButton(openLabel, func() {
 		var paths []string
 		if folder {
 			paths = []string{current}
-			if selectedDirectory != "" {
-				paths = []string{selectedDirectory}
-			}
 		} else {
 			for p := range chosen {
 				paths = append(paths, p)
@@ -281,14 +294,23 @@ func Show(opts Options, title string, mode Mode, accept func([]string)) {
 	open.Importance = widget.HighImportance
 	open.SetIcon(theme.FolderOpenIcon())
 	var footer []fyne.CanvasObject
+	actions := []fyne.CanvasObject{cancel}
 	if folder {
+		openSelected = opts.NewButton("Abrir seleccionada", func() {
+			if selectedDirectory != "" && !activity.Visible() {
+				acceptSelection([]string{selectedDirectory})
+			}
+		})
+		openSelected.Disable()
+		actions = append(actions, openSelected)
 		subdirs := widget.NewCheck(tr("Incluir subcarpetas"), func(on bool) { recursive = on })
 		subdirs.Checked = recursive
 		footer = append(footer, components.ModalCheck(subdirs))
 	}
 	footer = append(footer, components.ModalPill(note), activity)
+	actions = append(actions, open)
 	modal = components.NewModal(opts.Window, tr(selectorTitle), tr("Cerrar"), body,
-		container.NewHBox(footer...), container.NewHBox(cancel, open), closed)
+		container.NewHBox(footer...), container.NewHBox(actions...), closed)
 	modal.BindTooltip(up, tr("Subir"))
 	modal.Show(fyne.NewSize(620, 400))
 	opts.Window.Canvas().Focus(entry)

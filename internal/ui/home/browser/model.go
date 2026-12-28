@@ -18,6 +18,7 @@ type SeriesItem struct {
 	Local                                  bool
 	Slices                                 int64
 	Items                                  []filesystem.Item
+	folders                                map[string]string
 }
 
 func OriginID(item filesystem.Item) string { return filesystem.OriginID(item) }
@@ -50,9 +51,22 @@ func BuildSeriesGroups(groups [][]filesystem.Item) []SeriesItem {
 			study = "Estudio " + item.StudyID
 		}
 		originID := OriginID(item)
-		model := SeriesItem{ID: SeriesID(item), OriginID: originID, StudyID: originID + "\x00" + item.Study, Name: name, Date: item.Date, Patient: strings.Trim(item.Patient, "^ "), Origin: origin, StudyName: strings.TrimSpace(study), Local: item.Local, Items: items}
+		model := SeriesItem{ID: SeriesID(item), OriginID: originID, StudyID: originID + "\x00" + item.Study, Name: name, Date: item.Date, Patient: strings.Trim(item.Patient, "^ "), Origin: origin, StudyName: strings.TrimSpace(study), Local: item.Local, Items: items, folders: make(map[string]string)}
 		for _, i := range items {
 			model.Slices += int64(max(1, i.Frames))
+			for dir := filepath.Dir(filesystem.SourceName(i)); ; dir = filepath.Dir(dir) {
+				if _, exists := model.folders[dir]; exists {
+					break
+				}
+				relative, err := filepath.Rel(i.Root, dir)
+				if err != nil || !filepath.IsLocal(relative) {
+					break
+				}
+				model.folders[dir] = filepath.Join(filepath.Base(i.Root), relative)
+				if relative == "." {
+					break
+				}
+			}
 		}
 		out = append(out, model)
 	}

@@ -18,7 +18,7 @@ import (
 	"dicomviewer/internal/ui/shared/picker"
 )
 
-// REQ-004,007,011,014,028,036. Exercise both the picker and the two layouts
+// REQ-004,007,009,011,014,028,036. Exercise the explorer, picker and both layouts
 // through their UI actions, with real files and different decoded pixels.
 func TestFolderNavigationAndLayouts(t *testing.T) {
 	native := test.NewApp()
@@ -91,6 +91,34 @@ func TestFolderNavigationAndLayouts(t *testing.T) {
 	wait()
 	if len(a.items) != 5 {
 		t.Fatalf("expected five visible images, found %d", len(a.items))
+	}
+	choices := a.browser.Folders
+	zipFolder := filepath.Join(filepath.Base(library), "Sala Ñ", "Serie C.zip", "lote")
+	folderB := filepath.Join(filepath.Base(library), "Sala Ñ", "Serie B")
+	if !choices.Visible() || !slices.Contains(choices.Options, zipFolder) || !slices.Contains(choices.Options, folderB) {
+		t.Fatalf("missing local or ZIP subfolder: %v", choices.Options)
+	}
+	choices.SetSelected(folderB)
+	if len(a.browser.Visible) != 1 || len(a.browser.Visible[0].Items) != 4 || len(a.items) != 5 {
+		t.Fatal("folder selection should narrow the cards and keep the whole series")
+	}
+	a.selectSeries(a.browser.Visible[0])
+	wait()
+	if item := a.panes[a.active].Item; item == nil || item.Name != filepath.FromSlash("Sala Ñ/Serie B/1") {
+		t.Fatal("series in two folders opened outside the selected folder")
+	}
+	choices.SetSelected(zipFolder)
+	if len(a.browser.Visible) != 1 {
+		t.Fatal("nested ZIP folder did not expose its series")
+	}
+	a.selectSeries(a.browser.Visible[0])
+	wait()
+	if item := a.panes[a.active].Item; item == nil || item.Member != "lote/instancia" {
+		t.Fatal("ZIP folder did not open its member")
+	}
+	choices.SetSelected("Todas las carpetas")
+	if len(a.browser.Visible) != 2 {
+		t.Fatal("clearing the folder filter did not restore all series")
 	}
 	// UI-037 exposes REQ-036 in View → Compare folders, alongside the layout menu.
 	var comparisonMenu *fyne.Menu
@@ -301,6 +329,13 @@ func TestFolderNavigationAndLayouts(t *testing.T) {
 	wait()
 	assertPane(3, "Sala Ñ/Serie A/5", "", 16)
 
+	choices.SetSelected(folderB)
+	a.Open([]string{filepath.Join(library, "Sala Ñ")})
+	wait()
+	nested := filepath.Join("Sala Ñ", "Serie E")
+	if choices.Selected != "Todas las carpetas" || !slices.Contains(choices.Options, nested) {
+		t.Fatalf("opening the parent should clear the folder filter and expose its subfolders: %q, %v", choices.Selected, choices.Options)
+	}
 }
 
 // REQ-004,011. Equal folder names in independent external roots stay distinct.

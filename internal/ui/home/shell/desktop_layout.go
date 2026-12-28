@@ -36,6 +36,7 @@ func (a *Desktop) buildViewer() {
 	a.medical = container.NewBorder(a.patientBar, nil, nil, a.filmstrip.View, a.area)
 	a.center = container.NewStack()
 	a.browser = browser.NewSeriesSidebar(a.selectSeries, a.requestSeriesThumbnails)
+	a.browser.OnFolderChanged = a.filter
 	a.search = a.browser.Search
 	a.search.OnChanged = func(q string) { a.query = strings.ToLower(q); a.filter() }
 	a.browser.SetTranslator(a.tr)
