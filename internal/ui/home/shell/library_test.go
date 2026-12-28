@@ -88,7 +88,7 @@ func TestLibraryDialogs(t *testing.T) {
 	entry.SetText(dir)
 	entry.OnSubmitted(dir)
 	idle()
-	test.Tap(dialogButton(t, desk, "Abrir"))
+	test.Tap(dialogButton(t, desk, "Abrir carpeta actual"))
 	if chosen != dir {
 		t.Fatal(chosen, dir)
 	}

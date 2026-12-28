@@ -15,7 +15,7 @@ import (
 	"dicomviewer/internal/infra/platform"
 )
 
-const Version = "0.1.1"
+const Version = "0.1.2"
 
 func viewerFiles(o Options) ([]payload, error) {
 	target := o.Target

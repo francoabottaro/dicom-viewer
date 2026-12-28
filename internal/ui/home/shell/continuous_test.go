@@ -67,8 +67,8 @@ func TestContinuousWheelNavigation(t *testing.T) {
 		t.Fatal("missing ready presentation controls")
 	}
 	for _, obj := range test.LaidOutObjects(a.sidebar) {
-		if _, filter := obj.(*widget.Select); filter {
-			t.Fatal("the explorer should only expose its search field")
+		if filter, ok := obj.(*widget.Select); ok && filter.Visible() {
+			t.Fatal("the explorer should hide the folder selector for a single folder")
 		}
 	}
 	counters := &repaintCounter{watched: make(map[fyne.CanvasObject]int)}

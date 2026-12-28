@@ -54,16 +54,21 @@ func (a *Desktop) refreshSeriesActive() {
 
 func (a *Desktop) selectSeries(series browser.SeriesItem) {
 	p := a.panes[a.active]
-	if p.Item != nil {
-		for _, item := range series.Items {
-			if item.RecordKey() == p.Item.RecordKey() {
-				a.selectRecord(item.RecordKey())
-				return
-			}
+	var first *filesystem.Item
+	for _, item := range series.Items {
+		if !a.browser.IncludesFolder(item) {
+			continue
+		}
+		if p.Item != nil && item.RecordKey() == p.Item.RecordKey() {
+			a.selectRecord(item.RecordKey())
+			return
+		}
+		if first == nil || first.Opaque && !item.Opaque {
+			first = &item
 		}
 	}
-	if len(series.Items) > 0 {
-		a.selectRecord(series.Representative().RecordKey())
+	if first != nil {
+		a.selectRecord(first.RecordKey())
 	}
 }
 

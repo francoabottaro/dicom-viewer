@@ -35,6 +35,8 @@ In **Layout** or **View → Layout**, each 2D layout name has a diagram next to 
 
 The **DICOM Explorer** on the left shows how many series match the current filters. Each series has a vertical card with a thumbnail from a central slice, the slice count on the image and the name below. Cards are grouped by date in a scrollable list. Search includes metadata and paths, including ZIP members. Click a destination pane, then a series to load it there. The left arrow hides the explorer, and the right arrow shows it. Select slices in the right filmstrip. The Up and Down buttons scroll the filmstrip.
 
+When series are found in subfolders, use **All folders** to choose a location on disk or inside a ZIP. Selecting a series opens an image from that folder and lets you browse the entire series. To discover all subfolders on disk, navigate to the parent folder, check **Include subfolders**, and click **Open current folder**. Use **Open selected folder** to open a highlighted subfolder.
+
 Use **View → Compare folders → Choose comparison folder…** to select the root. **Compare subfolders** shows one image per subfolder, up to four. **Compare images in folder** shows up to four images from that level in study and series order. Two images use two panes, and three or four use a 2 × 2 grid. Each pane identifies the folder and file. Use the mouse wheel or arrow keys to browse the assigned group or, outside folder comparison, the active series.
 
 Navigation preserves zoom, pan, manual window/level and inversion for that series, keeping the previous image visible until the next is ready. **Reset** restores the initial presentation. There is no autoplay. Low power mode disables neighboring-slice preparation.

@@ -33,8 +33,9 @@ func (a *Desktop) openPaths(paths []string, recursive bool) {
 			a.continueToViewer()
 		}
 		wasScoped := a.studyScope != ""
+		hadFolder := a.browser.ResetFolder()
 		a.studyScope = ""
-		if wasScoped && a.search.Text == "" {
+		if (wasScoped || hadFolder) && a.search.Text == "" {
 			a.filter()
 		}
 		a.search.SetText("")

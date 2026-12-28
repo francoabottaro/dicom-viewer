@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.1.2
+
+- **Abrir carpeta actual** abre la ruta que muestra el diálogo y aplica **Incluir subcarpetas**. **Abrir seleccionada** abre la subcarpeta resaltada. [UI-083](fix.md#tareas-cerradas)
+- **Todas las carpetas** en el Explorador DICOM permite elegir subcarpetas del disco o de un ZIP. Cada tarjeta conserva el recuento de la serie completa y abre un corte de la carpeta elegida. [UI-082](fix.md#tareas-cerradas)
+
 ## 0.1.1
 
 - **Abrir ZIP** comprueba la extensión y la estructura del archivo en Bienvenida y Archivo. Mantiene la navegación por carpetas y oculta los archivos renombrados y los ZIP dañados.
